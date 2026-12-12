@@ -1,0 +1,40 @@
+# Copias de seguridad y comprimidos (no se publican)
+*.zip
+
+# Salida de la compilación, dependencias y cachés
+/dist/
+/build/
+node_modules/
+.cache/
+
+# Claves y variables locales: nunca al repositorio (la plantilla .env.example sí se sube)
+.env
+.env.*
+!.env.example
+*.pem
+
+# Archivo personal con cuentas y contraseñas: nunca se sube ni lo lee Claude
+CUENTAS*.md
+
+# Copia del marco de la página de TemplateMonster (trae rastreadores de terceros y no el
+# diseño): solo es referencia local del usuario. El diseño está en docs/referencia-diseno.md.
+codigo plantilla.md
+
+# Originales grandes de fotos y logos que entrega la artista (las versiones optimizadas
+# van en public/img/)
+/originales/
+
+# Ajustes personales de Claude Code y del editor (no se comparten)
+.claude/settings.local.json
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Sistema y registros
+*.log
+.DS_Store
+Thumbs.db

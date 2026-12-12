@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+# Páginas privadas (panel de la artista): fuera de los buscadores.
+Disallow: /panel
+
+# Sitemap: se activa cuando haya dominio (por definir con el usuario).
+# Sitemap: https://dominio-por-definir/sitemap.xml
