@@ -288,32 +288,42 @@ img {
   position: relative;
 }
 
-/* Líneas guía verticales: borde izq contenedor + centro */
-.container::before,
-.container::after {
+/* Líneas guía verticales de DarkInk: dos líneas finas (blanco al 6 %) que recorren TODA la
+   página sin cortarse: una en el borde izquierdo del contenido y otra en el centro.
+   Corrección 2026-12-13: antes eran ::before/::after de cada .container y se cortaban entre
+   secciones; ahora son un solo bloque fijo (.guias, primer elemento del <body>). */
+.guias {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.guias .container {
+  height: 100%;
+}
+
+.guias .container::before,
+.guias .container::after {
   content: '';
   position: absolute;
   top: 0;
   bottom: 0;
   width: 1px;
   background: var(--color-line-guide);
-  pointer-events: none;
-  z-index: var(--z-bg);
 }
 
-.container::before {
+.guias .container::before {
   left: var(--container-gutter);
 }
 
-.container::after {
+.guias .container::after {
   left: 50%;
-  transform: translateX(-50%);
 }
 
-/* Ocultar líneas guía en móvil (< 992px) */
+/* En celular y tableta (< 992 px) DarkInk no muestra las líneas guía. */
 @media (max-width: 991px) {
-  .container::before,
-  .container::after {
+  .guias {
     display: none;
   }
 }
@@ -368,15 +378,16 @@ img {
 
 .section__title {
   position: relative;
-  padding-left: 38px; /* espacio para barra roja pegada al texto */
+  padding-left: 25px; /* DarkInk: el título queda 25 px a la derecha de la línea guía */
 }
 
+/* Barrita roja vertical junto al título (DarkInk: 1 × 35 px, 12 px bajo el borde superior,
+   sobre la línea guía). Arriba y no centrada, para que en títulos de 2 líneas quede en la primera. */
 .section__title::before {
   content: '';
   position: absolute;
   left: 0;
-  top: 50%;
-  transform: translateY(-50%);
+  top: 0.25em;
   width: 1px;
   height: 35px;
   background: var(--color-accent);  /* barra decorativa */
@@ -387,7 +398,7 @@ img {
     height: 24px;
   }
   .section__title {
-    padding-left: 28px;
+    padding-left: 16px;
   }
 }
 
@@ -541,14 +552,9 @@ img {
 /* Transform */
 .scale-105 { transform: scale(1.05); }
 
-/* B/N para fotos */
+/* Fotos en blanco y negro (DarkInk las deja siempre en B/N, también al pasar el cursor). */
 .grayscale {
   filter: grayscale(100%);
-  transition: filter 0.5s ease;
-}
-
-.grayscale:hover {
-  filter: grayscale(0%);
 }
 
 /* -------- 9. SVG ICONS (símbolos inline) -------- */

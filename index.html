@@ -5,417 +5,289 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Estudio de tatuajes en Barranquilla. Tatuajes, maquillaje permanente, cubrir tatuajes, diseño a medida y borrado. Pide tu cita.">
   <meta name="theme-color" content="#1b1b1b">
-  <title>Estudio de Tatuajes — Inicio</title>
+  <title>Estudio de tatuajes en Barranquilla — Inicio</title>
 
-  <!-- Open Graph / Redes sociales -->
+  <!-- Redes sociales (og:image se agrega con dirección completa cuando haya dominio e imagen real) -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Estudio de Tatuajes — Inicio">
+  <meta property="og:title" content="Estudio de tatuajes en Barranquilla">
   <meta property="og:description" content="Tatuajes, maquillaje permanente, cubrir tatuajes, diseño a medida y borrado en Barranquilla. Pide tu cita.">
-  <!-- og:image: se agrega con dirección completa (https://dominio/…) cuando haya dominio e imagen real. -->
   <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Favicon -->
+  <!-- Ícono provisional (apple-touch-icon se agrega cuando exista el logo definitivo) -->
   <link rel="icon" type="image/svg+xml" href="/public/img/favicon.svg">
-  <!-- apple-touch-icon (PNG 180×180): se agrega cuando exista el logo definitivo. -->
 
-  <!-- CSS -->
-  <link rel="stylesheet" href="/public/css/design-system.css?v=2">
-  <link rel="stylesheet" href="/public/css/components.css?v=3">
-  <link rel="stylesheet" href="/public/css/pages/index.css?v=2">
+  <link rel="preload" href="/public/fonts/montserrat/Montserrat-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/public/css/design-system.css?v=3">
+  <link rel="stylesheet" href="/public/css/components.css?v=4">
+  <link rel="stylesheet" href="/public/css/pages/index.css?v=3">
 </head>
 <body>
-  <!-- SVG Sprites (iconos inline) -->
-  <svg class="svg-sprites" aria-hidden="true">
-    <symbol id="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <line x1="4" y1="6" x2="20" y2="6"></line>
-      <line x1="4" y1="12" x2="16" y2="12"></line>
-      <line x1="4" y1="18" x2="12" y2="18"></line>
+  <!-- Íconos de línea propios (se usan con <use href="#...">) -->
+  <svg class="svg-sprites" aria-hidden="true" focusable="false">
+    <symbol id="i-persona" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="7" r="4"></circle><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"></path>
     </symbol>
-    <symbol id="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <line x1="18" y1="6" x2="6" y2="18"></line>
-      <line x1="6" y1="6" x2="18" y2="18"></line>
+    <symbol id="i-sobre" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="5" width="20" height="14"></rect><path d="M2 6l10 7 10-7"></path>
     </symbol>
-    <symbol id="icon-whatsapp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+    <symbol id="i-telefono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"></path>
     </symbol>
-    <symbol id="icon-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+    <symbol id="i-lapiz" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 3l5 5L8 21H3v-5z"></path><path d="M13 6l5 5"></path>
     </symbol>
-    <symbol id="icon-facebook" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+    <!-- Servicios -->
+    <symbol id="i-maquina" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="22" y="6" width="16" height="12" rx="2"></rect><circle cx="27" cy="12" r="3"></circle><circle cx="34" cy="12" r="3"></circle>
+      <path d="M24 18l-8 8"></path><path d="M13 23l9 9"></path><path d="M14 30l-8 8"></path><path d="M6 38l-2 4 4-2"></path>
     </symbol>
-    <symbol id="icon-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <polyline points="18 15 12 9 6 15"></polyline>
-      <line x1="12" y1="9" x2="12" y2="20"></line>
+    <symbol id="i-ceja" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 20c8-8 26-10 36-2"></path><path d="M10 30c4-5 10-7 14-7s10 2 14 7c-4 5-10 7-14 7s-10-2-14-7z"></path><circle cx="24" cy="30" r="4"></circle>
     </symbol>
-    <symbol id="icon-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+    <symbol id="i-capas" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 6l18 9-18 9-18-9z"></path><path d="M6 24l18 9 18-9"></path><path d="M6 33l18 9 18-9"></path>
     </symbol>
-    <symbol id="icon-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-      <circle cx="12" cy="10" r="3"></circle>
+    <symbol id="i-boceto" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M30 6l12 12-22 22H8V28z"></path><path d="M26 10l12 12"></path><path d="M8 40h32"></path>
     </symbol>
-    <symbol id="icon-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="12" cy="12" r="10"></circle>
-      <polyline points="12 6 12 12 16 14"></polyline>
-    </symbol>
-    <symbol id="icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-      <polyline points="22,6 12,13 2,6"></polyline>
-    </symbol>
-    <symbol id="icon-quote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V21c0 3 4 8 7 8z"></path>
-    </symbol>
-    <symbol id="icon-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <polyline points="9 18 15 12 9 6"></polyline>
-    </symbol>
-    <symbol id="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="11" cy="11" r="8"></circle>
-      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-    </symbol>
-    <symbol id="icon-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
-      <line x1="7" y1="7" x2="7.01" y2="7"></line>
-    </symbol>
-    <symbol id="icon-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-      <circle cx="12" cy="12" r="4"></circle>
+    <symbol id="i-borrado" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="24" cy="24" r="17"></circle><path d="M14 14l20 20"></path><path d="M24 7v4M24 37v4M7 24h4M37 24h4"></path>
     </symbol>
   </svg>
 
-  <!-- Encabezado fijo (solo logo + botón menú, estilo DarkInk) -->
-  <header class="header" role="banner">
-    <div class="container header__inner">
-      <!-- Logo / Nombre del estudio -->
-      <a href="/index.html" class="header__logo" aria-label="Ir al inicio">
-        <span class="header__logo-text">[PROVISIONAL] Nombre del estudio</span>
-        <span class="header__logo-tagline" aria-hidden="true">[PROVISIONAL] Tatuajes &amp; Arte</span>
-      </a>
+  <!-- Pantalla de carga (solo CSS; se oculta sola) -->
+  <div class="cargador" aria-hidden="true">
+    <span class="logo"><span class="logo__a">tat</span><span class="logo__b">oo</span></span>
+    <span class="cargador__barra"></span>
+  </div>
 
-      <!-- Botón menú hamburguesa (3 rayas rojas escalonadas) -->
-      <button class="header__menu-btn" aria-label="Abrir menú lateral" aria-expanded="false" aria-controls="side-menu" type="button">
-        <svg class="icon" aria-hidden="true"><use href="#icon-menu"></use></svg>
+  <!-- Líneas guía verticales de toda la página -->
+  <div class="guias" aria-hidden="true"><div class="container"></div></div>
+
+  <!-- Encabezado fijo: solo logo y botón del menú (DarkInk) -->
+  <header class="header">
+    <div class="container header__inner">
+      <!-- Nombre PROVISIONAL del proyecto; se cambia por el del estudio cuando exista -->
+      <a href="/index.html" class="logo" aria-label="tatoo, ir al inicio">
+        <span class="logo__a">tat</span><span class="logo__b">oo</span>
+      </a>
+      <button class="menu-boton" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="side-menu">
+        <span></span><span></span><span></span>
       </button>
     </div>
   </header>
 
-  <!-- Menú lateral (off-canvas) -->
-  <aside id="side-menu" class="side-menu" role="dialog" aria-label="Menú lateral" aria-modal="true" hidden>
-    <div class="side-menu__backdrop" tabindex="-1" aria-hidden="true"></div>
+  <!-- Menú lateral -->
+  <div id="side-menu" class="side-menu" role="dialog" aria-modal="true" aria-label="Menú" hidden>
+    <div class="side-menu__fondo"></div>
     <div class="side-menu__panel">
-      <button class="side-menu__close" aria-label="Cerrar menú" type="button">
-        <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
-      </button>
-      <nav class="side-menu__nav" aria-label="Navegación principal">
-        <ul class="side-menu__list">
-          <li><a href="/index.html" class="side-menu__link" aria-current="page">Inicio</a></li>
-          <li><a href="/sobre-mi.html" class="side-menu__link">Sobre mí</a></li>
-          <li><a href="/servicios.html" class="side-menu__link">Servicios</a></li>
-          <li><a href="/galeria.html" class="side-menu__link">Galería</a></li>
-          <li><a href="/blog.html" class="side-menu__link">Blog</a></li>
-          <li><a href="/precios.html" class="side-menu__link">Precios</a></li>
-          <li><a href="/preguntas.html" class="side-menu__link">Preguntas</a></li>
-          <li><a href="/contacto.html" class="side-menu__link">Contacto</a></li>
-          <li><a href="/privacidad.html" class="side-menu__link">Política de privacidad</a></li>
+      <button class="side-menu__cerrar" type="button" aria-label="Cerrar menú">✕</button>
+      <nav aria-label="Navegación principal">
+        <ul class="side-menu__lista">
+          <li><a class="side-menu__enlace" href="/index.html" aria-current="page">Inicio</a></li>
+          <li><a class="side-menu__enlace" href="/sobre-mi.html">Sobre mí</a></li>
+          <li><a class="side-menu__enlace" href="/servicios.html">Servicios</a></li>
+          <li><a class="side-menu__enlace" href="/galeria.html">Galería</a></li>
+          <li><a class="side-menu__enlace" href="/precios.html">Precios</a></li>
+          <li><a class="side-menu__enlace" href="/blog.html">Blog</a></li>
+          <li><a class="side-menu__enlace" href="/preguntas.html">Preguntas y cuidados</a></li>
+          <li><a class="side-menu__enlace" href="/cita.html">Pide tu cita</a></li>
+          <li><a class="side-menu__enlace" href="/contacto.html">Contacto</a></li>
         </ul>
       </nav>
-      <div class="side-menu__cta">
-        <a href="/cita.html" class="btn btn--primary btn--block">Pide tu cita</a>
-        <a href="https://wa.me/57XXXXXXXXXX" class="btn btn--outline btn--block" target="_blank" rel="noopener noreferrer">
-          <svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
-          <span>WhatsApp</span>
-        </a>
-      </div>
-      <div class="side-menu__contact">
-        <p class="side-menu__contact-label">Escríbenos</p>
-        <a href="mailto:correo@ejemplo.com" class="side-menu__contact-link">correo@ejemplo.com</a>
-        <p class="side-menu__contact-label">[PROVISIONAL] Barrio, Barranquilla</p>
-        <p class="side-menu__contact-label">[PROVISIONAL] Horario por definir</p>
-      </div>
-      <div class="side-menu__social">
-        <a href="https://instagram.com" class="side-menu__social-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-          <svg class="icon" aria-hidden="true"><use href="#icon-instagram"></use></svg>
-        </a>
-        <a href="https://facebook.com" class="side-menu__social-link" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-          <svg class="icon" aria-hidden="true"><use href="#icon-facebook"></use></svg>
-        </a>
-      </div>
     </div>
-  </aside>
+  </div>
 
-  <!-- Contenido principal -->
-  <main id="main" role="main">
-    <!-- SECCIÓN 1: Hero (pantalla completa con fondo, palabra gigante, título, texto, CTA) -->
-    <section class="hero" aria-labelledby="hero-title">
-      <!-- Fondo: placeholder generado localmente (sin atribución falsa). Cuando la artista envíe su foto, reemplazar. -->
-      <div class="hero__bg" aria-hidden="true">
-        <img src="/public/img/provisional/heroe.jpg" alt="" loading="eager" fetchpriority="high">
-        <div class="hero__overlay"></div>
-      </div>
-
-      <!-- Contenido del héroe -->
-      <div class="container hero__content">
-        <!-- Sin líneas guía horizontales en el héroe para no cruzar el texto -->
-
-        <header class="section__header">
-          <!-- Palabra gigante decorativa (estilo DarkInk) -->
-          <p class="hero__giant-word" aria-hidden="true">TATUAJE</p>
-
-          <h1 id="hero-title" class="section__title hero__title">
-            Arte en la piel, historias para siempre
-          </h1>
-        </header>
-
-        <div class="hero__text">
-          <p class="lead">
-            Estudio privado en Barranquilla. Tatuajes a medida, maquillaje permanente,
-            cubrir tatuajes y borrado.
+  <main id="contenido">
+    <!-- 1. PORTADA -->
+    <section class="portada" aria-labelledby="portada-titulo">
+      <div class="container portada__contenido">
+        <div class="portada__texto">
+          <p class="portada__marca entrada entrada--1" aria-hidden="true">
+            <span class="portada__gigante">Arte</span><span class="portada__girada">piel</span>
           </p>
+          <h1 id="portada-titulo" class="portada__titulo entrada entrada--1">Estudio de tatuajes</h1>
+          <p class="portada__bajada entrada entrada--2">Estudio privado en Barranquilla. Tatuajes a medida, maquillaje permanente, cubrir y borrar tatuajes.</p>
+          <a href="/cita.html" class="boton entrada entrada--3">Pide tu cita</a>
         </div>
-
-        <div class="hero__cta">
-          <a href="/cita.html" class="btn btn--primary btn--lg">Pide tu cita</a>
-          <a href="https://wa.me/57XXXXXXXXXX" class="btn btn--outline btn--lg" target="_blank" rel="noopener noreferrer">
-            <svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
-            <span>WhatsApp</span>
-          </a>
-        </div>
+        <dl class="portada__datos entrada entrada--3">
+          <div><dt>WhatsApp:</dt><dd>[PROVISIONAL] número por definir</dd></div>
+          <div><dt>Horario:</dt><dd>[PROVISIONAL] por definir</dd></div>
+        </dl>
       </div>
-
-      <!-- Indicador de scroll (fijo al fondo del héroe, fuera del área de botones) -->
-      <div class="hero__scroll" aria-hidden="true">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="6 9 12 15 18 9"></polyline>
-        </svg>
-        <span>Explorar</span>
+      <div class="portada__retrato entrada" aria-hidden="true">
+        <img src="/public/img/provisional/portada-retrato.jpg" alt="" width="760" height="900" fetchpriority="high">
       </div>
     </section>
 
-    <!-- SECCIÓN 2: Servicios destacados (5 servicios, 2 columnas en desktop como DarkInk) -->
-    <section class="services" aria-labelledby="services-title">
-      <div class="container">
-        <div class="section__guides" aria-hidden="true">
-          <div class="section__guide-line section__guide-line--pos-1"></div>
-          <div class="section__guide-line section__guide-line--pos-2"></div>
-          <div class="section__guide-line section__guide-line--pos-3"></div>
+    <!-- 2. SOBRE LA ARTISTA (dos fotos escalonadas + palabra vertical + texto) -->
+    <section class="estudio" aria-labelledby="estudio-titulo">
+      <span class="rayita" aria-hidden="true"></span>
+      <div class="container estudio__rejilla">
+        <div class="estudio__fotos aparecer">
+          <img src="/public/img/provisional/estudio-1.jpg" alt="Foto provisional del estudio" width="440" height="640" loading="lazy">
+          <img src="/public/img/provisional/estudio-2.jpg" alt="Foto provisional de la artista" width="440" height="640" loading="lazy">
+          <a class="estudio__vertical" href="/galeria.html">Nuestra galería</a>
         </div>
-
-        <header class="section__header">
-          <h2 id="services-title" class="section__title">Servicios</h2>
-        </header>
-
-        <div class="services__grid grid-3">
-          <!-- Tarjeta 1: Tatuajes -->
-          <article class="service-card">
-            <div class="service-card__icon" aria-hidden="true">
-              <svg class="icon icon--linea" viewBox="0 0 24 24">
-                <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"></path>
-                <path d="M12 6v6l4 2"></path>
-                <path d="M17 17l-5-5"></path>
-              </svg>
-            </div>
-            <h3 class="service-card__title">Tatuajes</h3>
-            <p class="service-card__text">[PROVISIONAL] Diseños a medida, línea fina y distintos estilos. Trabajamos tu idea desde el boceto hasta la sesión final.</p>
-            <a href="/servicios.html#tatuajes" class="service-card__link">
-              Ver detalles
-              <svg class="icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg>
-            </a>
-          </article>
-
-          <!-- Tarjeta 2: Maquillaje permanente -->
-          <article class="service-card">
-            <div class="service-card__icon" aria-hidden="true">
-              <svg class="icon icon--linea" viewBox="0 0 24 24">
-                <path d="M12 15c3.31 0 6-2.69 6-6s-2.69-6-6-6-6 2.69-6 6 2.69 6 6 6z"></path>
-                <path d="M9 12c0-1.66 1.34-3 3-3s3 1.34 3 3-1.34 3-3 3"></path>
-                <path d="M12 9v6"></path>
-              </svg>
-            </div>
-            <h3 class="service-card__title">Maquillaje permanente</h3>
-            <p class="service-card__text">[PROVISIONAL] Micropigmentación de cejas, delineado de ojos y labios. Resultado natural.</p>
-            <a href="/servicios.html#maquillaje-permanente" class="service-card__link">
-              Ver detalles
-              <svg class="icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg>
-            </a>
-          </article>
-
-          <!-- Tarjeta 3: Cubrir tatuajes -->
-          <article class="service-card">
-            <div class="service-card__icon" aria-hidden="true">
-              <svg class="icon icon--linea" viewBox="0 0 24 24">
-                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-                <path d="M9 15l6-6M15 15l-6-6"></path>
-                <path d="M9 9l6 6M15 9l-6 6" stroke-width="1" opacity="0.5"></path>
-              </svg>
-            </div>
-            <h3 class="service-card__title">Cubrir tatuajes</h3>
-            <p class="service-card__text">[PROVISIONAL] Cubrimos o integramos tatuajes antiguos con un diseño nuevo.</p>
-            <a href="/servicios.html#cubrir-tatuajes" class="service-card__link">
-              Ver detalles
-              <svg class="icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg>
-            </a>
-          </article>
-
-          <!-- Tarjeta 4: Diseño a medida -->
-          <article class="service-card">
-            <div class="service-card__icon" aria-hidden="true">
-              <svg class="icon icon--linea" viewBox="0 0 24 24">
-                <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
-                <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5 5z"></path>
-                <path d="M2 2l7.586 7.586"></path>
-                <circle cx="11" cy="11" r="2"></circle>
-              </svg>
-            </div>
-            <h3 class="service-card__title">Diseño a medida</h3>
-            <p class="service-card__text">[PROVISIONAL] Creación de diseños únicos a partir de tu idea. Bocetos, revisiones y archivo final listo para tatuar.</p>
-            <a href="/servicios.html#diseno-a-medida" class="service-card__link">
-              Ver detalles
-              <svg class="icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg>
-            </a>
-          </article>
-
-          <!-- Tarjeta 5: Borrado de tatuajes -->
-          <article class="service-card">
-            <div class="service-card__icon" aria-hidden="true">
-              <svg class="icon icon--linea" viewBox="0 0 24 24">
-                <circle cx="12" cy="12" r="10"></circle>
-                <path d="M12 8v8M8 12h8"></path>
-                <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z" stroke-width="0.5" opacity="0.3"></path>
-              </svg>
-            </div>
-            <h3 class="service-card__title">Borrado de tatuajes</h3>
-            <p class="service-card__text">[PROVISIONAL] Borrado de tatuajes. [PROVISIONAL: técnica por confirmar con la artista]</p>
-            <a href="/servicios.html#borrado" class="service-card__link">
-              Ver detalles
-              <svg class="icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg>
-            </a>
-          </article>
-        </div>
-
-        <div class="services__cta">
-          <a href="/servicios.html" class="btn btn--outline">Ver todos los servicios</a>
+        <div class="estudio__texto aparecer">
+          <h2 id="estudio-titulo" class="section__title">Sobre<br>la artista</h2>
+          <p class="big">[PROVISIONAL] Frase de presentación de la artista, por escribir con ella.</p>
+          <p>Un estudio privado en casa, en Barranquilla: trabajo con cita previa, para atenderte con calma y diseñar juntos lo que quieres llevar en la piel.</p>
+          <a class="enlace-flecha" href="/sobre-mi.html">Conóceme</a>
         </div>
       </div>
     </section>
 
-    <!-- SECCIÓN 3: Sobre la artista (foto + texto + CTA) -->
-    <section class="about" aria-labelledby="about-title">
-      <div class="container">
-        <div class="about__grid">
-          <div class="about__image" aria-hidden="true">
-            <div class="about__image-wrapper">
-              <img src="/public/img/provisional/artista.jpg" alt="" class="about__photo" width="540" height="720" loading="lazy">
-            </div>
-          </div>
-          <div class="about__content">
-            <h2 id="about-title" class="section__title">Sobre la artista</h2>
-            <div class="about__text">
-              <p>[PROVISIONAL] Texto de presentación de la artista, por escribir con sus datos reales.</p>
-            </div>
-            <div class="about__cta">
-              <a href="/sobre-mi.html" class="btn btn--primary">Conóceme mejor</a>
-              <a href="/cita.html" class="btn btn--outline">Pide tu cita</a>
-            </div>
-          </div>
+    <!-- 3. QUÉ HAGO (5 servicios con ícono de línea + foto que se funde) -->
+    <section class="servicios" aria-labelledby="servicios-titulo">
+      <div class="container servicios__rejilla">
+        <div>
+          <h2 id="servicios-titulo" class="section__title aparecer">Qué hago</h2>
+          <ul class="servicios__lista">
+            <li class="aparecer">
+              <div class="servicio__cabeza">
+                <svg class="servicio__icono" aria-hidden="true"><use href="#i-maquina"></use></svg>
+                <h3 class="servicio__titulo">Tatuajes</h3>
+              </div>
+              <p class="servicio__texto">[PROVISIONAL] Diseños a medida en distintos estilos, desde el boceto hasta la sesión final.</p>
+            </li>
+            <li class="aparecer">
+              <div class="servicio__cabeza">
+                <svg class="servicio__icono" aria-hidden="true"><use href="#i-ceja"></use></svg>
+                <h3 class="servicio__titulo">Maquillaje permanente</h3>
+              </div>
+              <p class="servicio__texto">[PROVISIONAL] Micropigmentación con resultado natural. Técnicas por confirmar con la artista.</p>
+            </li>
+            <li class="aparecer">
+              <div class="servicio__cabeza">
+                <svg class="servicio__icono" aria-hidden="true"><use href="#i-capas"></use></svg>
+                <h3 class="servicio__titulo">Cubrir tatuajes</h3>
+              </div>
+              <p class="servicio__texto">[PROVISIONAL] ¿Un tatuaje que ya no te gusta? Lo cubrimos o lo integramos en un diseño nuevo.</p>
+            </li>
+            <li class="aparecer">
+              <div class="servicio__cabeza">
+                <svg class="servicio__icono" aria-hidden="true"><use href="#i-boceto"></use></svg>
+                <h3 class="servicio__titulo">Diseño a medida</h3>
+              </div>
+              <p class="servicio__texto">[PROVISIONAL] Creamos un diseño único a partir de tu idea, con bocetos y ajustes.</p>
+            </li>
+            <li class="aparecer">
+              <div class="servicio__cabeza">
+                <svg class="servicio__icono" aria-hidden="true"><use href="#i-borrado"></use></svg>
+                <h3 class="servicio__titulo">Borrado de tatuajes</h3>
+              </div>
+              <p class="servicio__texto">[PROVISIONAL] Técnica, sesiones y cuidados por confirmar con la artista.</p>
+            </li>
+            <li class="servicios__todos aparecer">
+              <a class="enlace-flecha" href="/servicios.html">Ver todos los servicios</a>
+            </li>
+          </ul>
+        </div>
+        <div class="servicios__foto aparecer aparecer--fundido" aria-hidden="true">
+          <img src="/public/img/provisional/servicios-torso.jpg" alt="" width="620" height="820" loading="lazy">
         </div>
       </div>
     </section>
 
-    <!-- SECCIÓN 4: Galería previa (mosaico 4 fotos + ver más) -->
-    <!-- SECCIÓN 5: Testimonios (oculto hasta tener datos reales) -->
-    <!-- SECCIÓN 6: Últimas entradas del blog (3 tarjetas + ver blog) -->
-    <!-- SECCIÓN 7: CTA final (banner con WhatsApp y formulario rápido) -->
+    <!-- 4. GALERÍA (carrusel a todo el ancho, visor al hacer clic) -->
+    <section class="galeria-inicio" aria-labelledby="galeria-titulo">
+      <div class="container galeria-inicio__cabeza">
+        <h2 id="galeria-titulo" class="section__title">Galería</h2>
+        <a class="enlace-flecha" href="/galeria.html">Ver toda la galería</a>
+      </div>
+      <div class="carrusel" role="region" aria-roledescription="carrusel" aria-label="Trabajos recientes">
+        <button class="carrusel__flecha carrusel__flecha--anterior" type="button" aria-label="Fotos anteriores">←</button>
+        <ul class="carrusel__pista">
+          <li class="carrusel__elemento"><button class="foto-galeria" type="button" data-titulo="Imagen provisional 1"><img src="/public/img/provisional/galeria-1.jpg" alt="Imagen provisional 1 de la galería" width="1000" height="640" loading="lazy"><span class="foto-galeria__titulo" aria-hidden="true">Imagen provisional 1</span><span class="foto-galeria__mas" aria-hidden="true"></span></button></li>
+          <li class="carrusel__elemento"><button class="foto-galeria" type="button" data-titulo="Imagen provisional 2"><img src="/public/img/provisional/galeria-2.jpg" alt="Imagen provisional 2 de la galería" width="1000" height="640" loading="lazy"><span class="foto-galeria__titulo" aria-hidden="true">Imagen provisional 2</span><span class="foto-galeria__mas" aria-hidden="true"></span></button></li>
+          <li class="carrusel__elemento"><button class="foto-galeria" type="button" data-titulo="Imagen provisional 3"><img src="/public/img/provisional/galeria-3.jpg" alt="Imagen provisional 3 de la galería" width="1000" height="640" loading="lazy"><span class="foto-galeria__titulo" aria-hidden="true">Imagen provisional 3</span><span class="foto-galeria__mas" aria-hidden="true"></span></button></li>
+          <li class="carrusel__elemento"><button class="foto-galeria" type="button" data-titulo="Imagen provisional 4"><img src="/public/img/provisional/galeria-4.jpg" alt="Imagen provisional 4 de la galería" width="1000" height="640" loading="lazy"><span class="foto-galeria__titulo" aria-hidden="true">Imagen provisional 4</span><span class="foto-galeria__mas" aria-hidden="true"></span></button></li>
+          <li class="carrusel__elemento"><button class="foto-galeria" type="button" data-titulo="Imagen provisional 5"><img src="/public/img/provisional/galeria-5.jpg" alt="Imagen provisional 5 de la galería" width="1000" height="640" loading="lazy"><span class="foto-galeria__titulo" aria-hidden="true">Imagen provisional 5</span><span class="foto-galeria__mas" aria-hidden="true"></span></button></li>
+          <li class="carrusel__elemento"><button class="foto-galeria" type="button" data-titulo="Imagen provisional 6"><img src="/public/img/provisional/galeria-6.jpg" alt="Imagen provisional 6 de la galería" width="1000" height="640" loading="lazy"><span class="foto-galeria__titulo" aria-hidden="true">Imagen provisional 6</span><span class="foto-galeria__mas" aria-hidden="true"></span></button></li>
+        </ul>
+        <button class="carrusel__flecha carrusel__flecha--siguiente" type="button" aria-label="Fotos siguientes">→</button>
+      </div>
+    </section>
+
+    <!-- 5. ESCRÍBENOS (retrato + formulario con íconos) -->
+    <section class="contacto-inicio" aria-labelledby="contacto-titulo">
+      <span class="rayita" aria-hidden="true"></span>
+      <div class="container contacto-inicio__rejilla">
+        <div class="contacto-inicio__foto aparecer aparecer--fundido" aria-hidden="true">
+          <img src="/public/img/provisional/contacto-retrato.jpg" alt="" width="560" height="760" loading="lazy">
+        </div>
+        <div class="contacto-inicio__texto aparecer">
+          <h2 id="contacto-titulo" class="section__title">Escríbenos</h2>
+          <p>¿Tienes una idea o una pregunta? Escríbenos y te respondemos lo antes posible. Para cotizar un tatuaje usa <a href="/cita.html">Pide tu cita</a>.</p>
+          <!-- El envío se conecta a Supabase en la Fase 3; mientras tanto app.js valida y avisa. -->
+          <form class="formulario" id="form-contacto" novalidate>
+            <div class="campo">
+              <svg class="campo__icono" aria-hidden="true"><use href="#i-persona"></use></svg>
+              <label class="visually-hidden" for="c-nombre">Tu nombre</label>
+              <input class="campo__control" id="c-nombre" name="nombre" type="text" placeholder="Tu nombre" autocomplete="name" maxlength="80" required>
+            </div>
+            <div class="campo">
+              <svg class="campo__icono" aria-hidden="true"><use href="#i-sobre"></use></svg>
+              <label class="visually-hidden" for="c-correo">Tu correo</label>
+              <input class="campo__control" id="c-correo" name="correo" type="email" placeholder="Tu correo" autocomplete="email" maxlength="120" required>
+            </div>
+            <div class="campo">
+              <svg class="campo__icono" aria-hidden="true"><use href="#i-telefono"></use></svg>
+              <label class="visually-hidden" for="c-telefono">Tu celular (opcional)</label>
+              <input class="campo__control" id="c-telefono" name="telefono" type="tel" placeholder="Tu celular (opcional)" autocomplete="tel" maxlength="20" inputmode="tel">
+            </div>
+            <div class="campo">
+              <svg class="campo__icono" aria-hidden="true"><use href="#i-lapiz"></use></svg>
+              <label class="visually-hidden" for="c-mensaje">Tu mensaje</label>
+              <textarea class="campo__control" id="c-mensaje" name="mensaje" placeholder="Tu mensaje" maxlength="1500" required></textarea>
+            </div>
+            <label class="casilla">
+              <input type="checkbox" name="datos" required>
+              <span>Autorizo el tratamiento de mis datos según la Ley 1581 de 2012 y la <a href="/privacidad.html">Política de privacidad</a>.</span>
+            </label>
+            <div><button class="boton" type="submit">Enviar mensaje</button></div>
+            <p class="formulario__estado" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- Pie de página -->
-  <footer class="footer" role="contentinfo">
+  <!-- Pie de página (DarkInk: logo y menú en una fila; debajo los derechos) -->
+  <footer class="footer">
     <div class="container">
-      <div class="footer__grid">
-        <!-- Columna 1: Info del estudio -->
-        <div class="footer__col footer__col--brand">
-          <p class="footer__logo">[PROVISIONAL] Nombre del estudio</p>
-          <p class="footer__tagline">[PROVISIONAL] Tatuajes &amp; Arte en Barranquilla</p>
-          <p class="footer__text">Estudio privado en casa. Trabajos a medida y trato personalizado.</p>
-          <div class="footer__social">
-            <a href="https://instagram.com" class="footer__social-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-              <svg class="icon" aria-hidden="true"><use href="#icon-instagram"></use></svg>
-            </a>
-            <a href="https://facebook.com" class="footer__social-link" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-              <svg class="icon" aria-hidden="true"><use href="#icon-facebook"></use></svg>
-            </a>
-          </div>
-        </div>
-
-        <!-- Columna 2: Enlaces rápidos -->
-        <nav class="footer__col" aria-label="Enlaces rápidos">
-          <h3 class="footer__title">Navegación</h3>
-          <ul class="footer__links">
-            <li><a href="/index.html">Inicio</a></li>
+      <div class="footer__fila">
+        <a href="/index.html" class="logo" aria-label="tatoo, ir al inicio"><span class="logo__a">tat</span><span class="logo__b">oo</span></a>
+        <nav aria-label="Enlaces del pie">
+          <ul class="footer__menu">
+            <li><a href="/index.html" aria-current="page">Inicio</a></li>
             <li><a href="/sobre-mi.html">Sobre mí</a></li>
             <li><a href="/servicios.html">Servicios</a></li>
             <li><a href="/galeria.html">Galería</a></li>
             <li><a href="/blog.html">Blog</a></li>
-            <li><a href="/precios.html">Precios</a></li>
-            <li><a href="/preguntas.html">Preguntas</a></li>
+            <li><a href="/cita.html">Pide tu cita</a></li>
             <li><a href="/contacto.html">Contacto</a></li>
-            <li><a href="/privacidad.html">Política de privacidad</a></li>
           </ul>
         </nav>
-
-        <!-- Columna 3: Servicios (anclas en español) -->
-        <nav class="footer__col" aria-label="Servicios">
-          <h3 class="footer__title">Servicios</h3>
-          <ul class="footer__links">
-            <li><a href="/servicios.html#tatuajes">Tatuajes</a></li>
-            <li><a href="/servicios.html#maquillaje-permanente">Maquillaje permanente</a></li>
-            <li><a href="/servicios.html#cubrir-tatuajes">Cubrir tatuajes</a></li>
-            <li><a href="/servicios.html#diseno-a-medida">Diseño a medida</a></li>
-            <li><a href="/servicios.html#borrado">Borrado de tatuajes</a></li>
-          </ul>
-        </nav>
-
-        <!-- Columna 4: Contacto -->
-        <div class="footer__col">
-          <h3 class="footer__title">Contacto</h3>
-          <ul class="footer__contact">
-            <li>
-              <svg class="icon footer__contact-icon" aria-hidden="true"><use href="#icon-map-pin"></use></svg>
-              <span>[PROVISIONAL] Barrio, Barranquilla (dirección exacta por WhatsApp al confirmar)</span>
-            </li>
-            <li>
-              <svg class="icon footer__contact-icon" aria-hidden="true"><use href="#icon-phone"></use></svg>
-              <a href="tel:+57XXXXXXXXXX">+57 XXX XXX XXX</a>
-            </li>
-            <li>
-              <svg class="icon footer__contact-icon" aria-hidden="true"><use href="#icon-mail"></use></svg>
-              <a href="mailto:correo@ejemplo.com">correo@ejemplo.com</a>
-            </li>
-            <li>
-              <svg class="icon footer__contact-icon" aria-hidden="true"><use href="#icon-clock"></use></svg>
-              <span>[PROVISIONAL] Horario por definir</span>
-            </li>
-          </ul>
-        </div>
       </div>
-
-      <!-- Línea divisoria + copyright (año lo pondrá app.js) -->
-      <div class="footer__bottom">
-        <p class="footer__copyright">© <span id="year"></span> [PROVISIONAL] Nombre del estudio. Todos los derechos reservados.</p>
-        <p class="footer__legal">
-          <a href="/privacidad.html">Política de privacidad</a> · Ley 1581/2012
-        </p>
-      </div>
+      <p class="footer__abajo">© <span id="anio">2026</span> tatoo · Barranquilla, Colombia · <a href="/privacidad.html">Política de privacidad</a></p>
     </div>
   </footer>
 
-  <!-- Botón volver arriba -->
-  <button class="scroll-top" aria-label="Volver arriba" type="button">
-    <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up"></use></svg>
-  </button>
+  <button class="scroll-top" type="button" aria-label="Volver arriba">↑</button>
 
-  <!-- JavaScript -->
-  <script src="/public/js/app.js?v=4" defer></script>
+  <!-- Visor de fotos de la galería -->
+  <dialog class="visor" aria-label="Visor de fotos">
+    <div class="visor__contenido">
+      <img class="visor__imagen" src="/public/img/provisional/galeria-1.jpg" alt="">
+      <p class="visor__titulo"></p>
+      <button class="visor__boton visor__boton--cerrar" type="button" aria-label="Cerrar visor">✕</button>
+      <button class="visor__boton visor__boton--anterior" type="button" aria-label="Foto anterior">←</button>
+      <button class="visor__boton visor__boton--siguiente" type="button" aria-label="Foto siguiente">→</button>
+    </div>
+  </dialog>
+
+  <script src="/public/js/app.js?v=5" defer></script>
 </body>
 </html>

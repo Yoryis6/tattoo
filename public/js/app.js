@@ -1,35 +1,44 @@
 /* ============================================================
-   APP.JS — Funcionalidad base compartida por todas las páginas
-   - Menú lateral (off-canvas) con foco atrapado y tecla Esc
-   - Botón volver arriba (visible tras scroll)
-   - Año actual en el pie de página
+   APP.JS — Funciones compartidas por todas las páginas (estilo DarkInk)
+   1. Marca de JavaScript activo y año del pie
+   2. Menú lateral con foco atrapado, tecla Esc y cierre al tocar el fondo
+   3. Encabezado sólido al bajar y botón «volver arriba»
+   4. Apariciones al bajar
+   5. Carrusel de la galería (flechas)
+   6. Visor de fotos
+   7. Formulario de contacto (validación en español)
+   Todo el texto que se pinta usa textContent, nunca innerHTML.
    ============================================================ */
 
 (function () {
   'use strict';
 
   // ---------- Utilidades ----------
-  function $(selector, ctx = document) {
-    return ctx.querySelector(selector);
+  function $(selector, ctx) {
+    return (ctx || document).querySelector(selector);
   }
 
-  function $all(selector, ctx = document) {
-    return Array.from(ctx.querySelectorAll(selector));
+  function $all(selector, ctx) {
+    return Array.from((ctx || document).querySelectorAll(selector));
   }
 
-  // ---------- 1. Año actual en el pie ----------
-  const yearEl = $('#year');
-  if (yearEl) {
-    yearEl.textContent = new Date().getFullYear();
+  function prefersReducedMotion() {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
 
-  // ---------- 2. Menú lateral (off-canvas) ----------
-  const menuBtn = $('.header__menu-btn');
+  // ---------- 1. JavaScript activo y año ----------
+  // Las apariciones solo se esconden con .con-js; sin JavaScript todo se ve.
+  document.documentElement.classList.add('con-js');
+
+  const yearEl = $('#anio');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  // ---------- 2. Menú lateral ----------
+  const menuBtn = $('.menu-boton');
   const sideMenu = $('#side-menu');
-  const closeBtn = $('.side-menu__close');
-  const backdrop = $('.side-menu__backdrop');
-  const menuLinks = $all('.side-menu__link');
   const panel = $('.side-menu__panel');
+  const closeBtn = $('.side-menu__cerrar');
+  const backdrop = $('.side-menu__fondo');
 
   let lastFocusedElement = null;
   let focusableElements = [];
@@ -39,12 +48,11 @@
     focusableElements = $all(
       'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
       sideMenu
-    ).filter(el => el.offsetParent !== null); // solo visibles
+    ).filter(function (el) { return el.offsetParent !== null; });
   }
 
   function trapFocus(e) {
     if (e.key !== 'Tab') return;
-    // Sin elementos enfocables no hay a dónde mover el foco (evita un error al pulsar Tab).
     if (focusableElements.length === 0) {
       e.preventDefault();
       return;
@@ -60,40 +68,31 @@
     }
   }
 
-  function prefersReducedMotion() {
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  }
-
   function openMenu() {
     if (isAnimating) return;
     lastFocusedElement = document.activeElement;
-    // 1) Mostrar el contenedor (el panel sigue fuera de la pantalla, a la derecha).
     sideMenu.hidden = false;
-    // 2) Leer offsetWidth obliga al navegador a calcular la posición inicial (fuera de la
-    //    pantalla); recién entonces se pone .is-open y la transición del CSS sí se ve.
-    //    (No se usa requestAnimationFrame: no corre si la pestaña está en segundo plano.)
+    // Leer offsetWidth obliga a calcular la posición inicial (fuera de la pantalla);
+    // después se pone .is-open y la transición del CSS sí se ve.
     void (panel || sideMenu).offsetWidth;
     sideMenu.classList.add('is-open');
     menuBtn.setAttribute('aria-expanded', 'true');
-    menuBtn.setAttribute('aria-label', 'Cerrar menú lateral');
+    menuBtn.setAttribute('aria-label', 'Cerrar menú');
     getFocusableElements();
     document.addEventListener('keydown', trapFocus);
     document.body.style.overflow = 'hidden';
-    // Foco al primer elemento enfocable del menú
-    setTimeout(() => {
+    setTimeout(function () {
       if (focusableElements.length > 0) focusableElements[0].focus();
     }, 50);
   }
 
   function closeMenu() {
-    if (isAnimating) return;
+    if (isAnimating || sideMenu.hidden) return;
 
     menuBtn.setAttribute('aria-expanded', 'false');
-    menuBtn.setAttribute('aria-label', 'Abrir menú lateral');
+    menuBtn.setAttribute('aria-label', 'Abrir menú');
     document.removeEventListener('keydown', trapFocus);
     document.body.style.overflow = '';
-
-    // Quitar .is-open arranca la salida del panel hacia la derecha (transición del CSS).
     sideMenu.classList.remove('is-open');
 
     function finishClose() {
@@ -103,23 +102,21 @@
     }
 
     if (prefersReducedMotion() || !panel) {
-      // Sin animación («reducir movimiento»): ocultar enseguida.
       finishClose();
       return;
     }
 
-    // Con animación: ocultar el contenedor cuando el panel termina de salir.
     isAnimating = true;
 
     function onTransitionEnd(e) {
       if (e.target !== panel || e.propertyName !== 'transform') return;
       panel.removeEventListener('transitionend', onTransitionEnd);
-      clearTimeout(transitionTimeout);
+      clearTimeout(respaldo);
       finishClose();
     }
 
-    // Respaldo por si «transitionend» no llega: 0,1 s de retraso + 0,5 s de salida + margen.
-    const transitionTimeout = setTimeout(() => {
+    // Respaldo por si «transitionend» no llega (0,1 s de retraso + 0,5 s + margen).
+    const respaldo = setTimeout(function () {
       panel.removeEventListener('transitionend', onTransitionEnd);
       finishClose();
     }, 700);
@@ -128,67 +125,219 @@
   }
 
   if (menuBtn && sideMenu) {
-    menuBtn.addEventListener('click', () => {
+    menuBtn.addEventListener('click', function () {
       if (sideMenu.hidden) openMenu();
       else closeMenu();
     });
-
     if (closeBtn) closeBtn.addEventListener('click', closeMenu);
     if (backdrop) backdrop.addEventListener('click', closeMenu);
 
-    // Cerrar con tecla Esc
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !sideMenu.hidden) {
-        closeMenu();
-      }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !sideMenu.hidden) closeMenu();
     });
 
-    // Cerrar al hacer clic en un enlace del menú (en móvil)
-    menuLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        if (window.innerWidth < 992) closeMenu();
-      });
+    // Un enlace a la misma página (o a un ancla) debe cerrar el menú.
+    $all('.side-menu__enlace', sideMenu).forEach(function (link) {
+      link.addEventListener('click', closeMenu);
     });
   }
 
-  // ---------- 3. Botón volver arriba ----------
+  // ---------- 3. Encabezado sólido y «volver arriba» ----------
+  const header = $('.header');
   const scrollTopBtn = $('.scroll-top');
-  let scrollTimer = null;
+  let scrollPendiente = false;
 
-  function toggleScrollTop() {
-    if (!scrollTopBtn) return;
-    if (window.scrollY > 300) {
-      scrollTopBtn.classList.add('visible');
+  function alBajar() {
+    scrollPendiente = false;
+    const y = window.scrollY;
+    if (header) header.classList.toggle('header--solido', y > 50);
+    if (scrollTopBtn) scrollTopBtn.classList.toggle('visible', y > 300);
+  }
+
+  window.addEventListener('scroll', function () {
+    if (scrollPendiente) return;
+    scrollPendiente = true;
+    setTimeout(alBajar, 100);
+  }, { passive: true });
+  alBajar();
+
+  if (scrollTopBtn) {
+    scrollTopBtn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+      // Devolver el foco al inicio para quien navega con teclado.
+      const logo = $('.header .logo');
+      if (logo) logo.focus({ preventScroll: true });
+    });
+  }
+
+  // ---------- 4. Apariciones al bajar ----------
+  const aparecer = $all('.aparecer');
+  if (aparecer.length) {
+    if ('IntersectionObserver' in window && !prefersReducedMotion()) {
+      const observador = new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (entrada) {
+          if (entrada.isIntersecting) {
+            entrada.target.classList.add('visible');
+            observador.unobserve(entrada.target);
+          }
+        });
+      }, { rootMargin: '0px 0px -10% 0px', threshold: 0.1 });
+      aparecer.forEach(function (el) { observador.observe(el); });
     } else {
-      scrollTopBtn.classList.remove('visible');
+      aparecer.forEach(function (el) { el.classList.add('visible'); });
     }
   }
 
-  // Scroll suave al hacer clic
-  if (scrollTopBtn) {
-    scrollTopBtn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+  // ---------- 5. Carrusel ----------
+  $all('.carrusel').forEach(function (carrusel) {
+    const pista = $('.carrusel__pista', carrusel);
+    const anterior = $('.carrusel__flecha--anterior', carrusel);
+    const siguiente = $('.carrusel__flecha--siguiente', carrusel);
+    if (!pista) return;
+
+    function paso() {
+      const elemento = $('.carrusel__elemento', pista);
+      return elemento ? elemento.getBoundingClientRect().width : pista.clientWidth;
+    }
+
+    function mover(direccion) {
+      pista.scrollBy({
+        left: direccion * paso(),
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth'
+      });
+    }
+
+    if (anterior) anterior.addEventListener('click', function () { mover(-1); });
+    if (siguiente) siguiente.addEventListener('click', function () { mover(1); });
+  });
+
+  // ---------- 6. Visor de fotos ----------
+  const visor = $('.visor');
+  const fotos = $all('.foto-galeria');
+  if (visor && fotos.length && typeof visor.showModal === 'function') {
+    const visorImg = $('.visor__imagen', visor);
+    const visorTitulo = $('.visor__titulo', visor);
+    let indice = 0;
+    let origen = null;
+
+    function mostrar(i) {
+      indice = (i + fotos.length) % fotos.length;
+      const img = $('img', fotos[indice]);
+      const titulo = fotos[indice].getAttribute('data-titulo') || '';
+      if (img) {
+        visorImg.src = img.currentSrc || img.src;
+        visorImg.alt = img.alt;
+      }
+      visorTitulo.textContent = titulo;
+    }
+
+    fotos.forEach(function (foto, i) {
+      foto.addEventListener('click', function () {
+        origen = foto;
+        mostrar(i);
+        visor.showModal();
+      });
+    });
+
+    $('.visor__boton--cerrar', visor).addEventListener('click', function () { visor.close(); });
+    $('.visor__boton--anterior', visor).addEventListener('click', function () { mostrar(indice - 1); });
+    $('.visor__boton--siguiente', visor).addEventListener('click', function () { mostrar(indice + 1); });
+
+    // Flechas del teclado dentro del visor.
+    visor.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') mostrar(indice - 1);
+      if (e.key === 'ArrowRight') mostrar(indice + 1);
+    });
+
+    // Clic fuera de la foto (sobre el fondo del diálogo) cierra.
+    visor.addEventListener('click', function (e) {
+      if (e.target === visor) visor.close();
+    });
+
+    // Al cerrar (botón, Esc o fondo) el foco vuelve a la foto que se abrió.
+    visor.addEventListener('close', function () {
+      if (origen) origen.focus();
     });
   }
 
-  // Throttle del scroll para rendimiento
-  window.addEventListener('scroll', () => {
-    if (scrollTimer) return;
-    scrollTimer = setTimeout(() => {
-      toggleScrollTop();
-      scrollTimer = null;
-    }, 100);
-  }, { passive: true });
+  // ---------- 7. Formulario de contacto ----------
+  const form = $('#form-contacto');
+  if (form) {
+    const estado = $('.formulario__estado', form);
+    const boton = $('button[type="submit"]', form);
+    const correoValido = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    const telefonoValido = /^[0-9 +()-]{7,20}$/;
 
-  // Comprobación inicial
-  toggleScrollTop();
+    function ponerError(control, mensaje) {
+      // En la casilla (etiqueta en fila) el aviso va debajo, después de la etiqueta.
+      const casilla = control.closest('.casilla');
+      const campo = control.closest('.campo') || control.parentElement;
+      let error = casilla
+        ? (casilla.nextElementSibling && casilla.nextElementSibling.classList.contains('campo__error') ? casilla.nextElementSibling : null)
+        : $('.campo__error', campo);
+      if (mensaje) {
+        if (!error) {
+          error = document.createElement('p');
+          error.className = 'campo__error';
+          error.id = (control.id || control.name) + '-error';
+          if (casilla) casilla.insertAdjacentElement('afterend', error);
+          else campo.appendChild(error);
+        }
+        error.textContent = mensaje;
+        control.setAttribute('aria-invalid', 'true');
+        control.setAttribute('aria-describedby', error.id);
+      } else {
+        if (error) error.remove();
+        control.removeAttribute('aria-invalid');
+        control.removeAttribute('aria-describedby');
+      }
+    }
 
-  // ---------- 4. Respetar "reducir movimiento" ----------
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (prefersReduced.matches) {
-    document.documentElement.style.setProperty('--transition-fast', '0.01ms');
-    document.documentElement.style.setProperty('--transition-base', '0.01ms');
-    document.documentElement.style.setProperty('--transition-slow', '0.01ms');
+    function validar() {
+      const nombre = form.elements.nombre;
+      const correo = form.elements.correo;
+      const telefono = form.elements.telefono;
+      const mensaje = form.elements.mensaje;
+      const datos = form.elements.datos;
+      const errores = [];
+
+      const n = nombre.value.trim();
+      ponerError(nombre, n.length < 2 ? 'Escribe tu nombre.' : '');
+      if (n.length < 2) errores.push(nombre);
+
+      const c = correo.value.trim();
+      const cMal = !correoValido.test(c);
+      ponerError(correo, cMal ? 'Escribe un correo válido, por ejemplo nombre@correo.com.' : '');
+      if (cMal) errores.push(correo);
+
+      const t = telefono.value.trim();
+      const tMal = t !== '' && !telefonoValido.test(t);
+      ponerError(telefono, tMal ? 'Escribe solo números (puedes usar +, espacios o guiones).' : '');
+      if (tMal) errores.push(telefono);
+
+      const m = mensaje.value.trim();
+      ponerError(mensaje, m.length < 10 ? 'Cuéntanos un poco más (mínimo 10 letras).' : '');
+      if (m.length < 10) errores.push(mensaje);
+
+      ponerError(datos, datos.checked ? '' : 'Debes autorizar el tratamiento de tus datos para enviar el mensaje.');
+      if (!datos.checked) errores.push(datos);
+
+      return errores;
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (boton.disabled) return; // evita el doble clic
+      const errores = validar();
+      if (errores.length) {
+        estado.textContent = 'Revisa los campos marcados.';
+        errores[0].focus();
+        return;
+      }
+      boton.disabled = true;
+      // Todavía no hay base de datos: el envío real se conecta en la Fase 3 (Supabase).
+      estado.textContent = 'Gracias. El envío de mensajes aún no está activo; por ahora usa «Pide tu cita» para escribirnos.';
+      setTimeout(function () { boton.disabled = false; }, 1500);
+    });
   }
-
 })();
