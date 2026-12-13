@@ -38,3 +38,6 @@ venv/
 *.log
 .DS_Store
 Thumbs.db
+
+# Capturas de revisión (se generan en tests manuales)
+capturas/

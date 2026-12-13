@@ -6,16 +6,18 @@ Resumen corto para orientarse. La fuente completa y obligatoria es `CLAUDE.md` (
 Sitio web del estudio de tatuajes en casa de una artista de Barranquilla: muestra sus trabajos, servicios, precios y blog, y recibe pedidos de cita de personas mayores de 18 años. El diseño reproduce la plantilla DarkInk con código propio (`docs/referencia-diseno.md`).
 
 ## Cómo está hecho
-- Stack: HTML/CSS estático + JavaScript propio, Cloudflare Pages, Supabase (datos, cuentas y fotos) y Brevo (avisos por correo).
-- Páginas públicas: `index.html`, `sobre-mi.html`, `servicios.html`, `galeria.html`, `blog.html`, `entrada.html`, `cita.html`, `precios.html`, `preguntas.html`, `contacto.html`, `privacidad.html`, `404.html`. Privada: `panel.html` (`/panel`, con sesión + RLS).
-- Código propio: `public/js/` · Estilos: `public/css/` · Fuentes: `public/fonts/` · Imágenes: `public/img/` · Datos públicos: `public/data/`.
-- Archivos que no se editan a mano: `dist/`, las migraciones ya aplicadas, `codigo plantilla.md` y las fuentes de `public/fonts/` (los mismos de `.claude/hooks/proteger.py`).
+- Stack: HTML/CSS estático + JavaScript propio, Cloudflare Pages, Supabase (datos, cuentas y fotos) y Brevo (avisos por correo, enviados desde una función de Supabase; nunca desde el navegador).
+- Páginas públicas (raíz): `index.html`, `sobre-mi.html`, `servicios.html`, `galeria.html`, `blog.html`, `entrada.html`, `cita.html`, `precios.html`, `preguntas.html`, `contacto.html`, `privacidad.html`, `404.html`. Hoy existe solo `index.html` (en construcción).
+- Páginas privadas (carpeta `panel/`, con sesión + RLS; `_headers` les pone `noindex` y `no-store`): `login.html`, `dashboard.html`, `citas.html`, `galeria.html`, `blog.html`, `personalizar.html`, `medios.html`.
+- Estilos: `public/css/design-system.css` (variables, fuentes, base), `public/css/components.css` (encabezado, menú, botones, pie) y `public/css/pages/<página>.css`. Código: `public/js/app.js` (menú, volver arriba). Fuentes: `public/fonts/` (con `LICENCIAS.md`). Imágenes: `public/img/` (las provisionales en `public/img/provisional/`).
+- Archivos que no se editan a mano: `dist/`, las migraciones ya aplicadas, `codigo plantilla.md`, los archivos de fuentes y `originales/` (los mismos de `.claude/hooks/proteger.py`).
 
 ## Publicación
-`bash scripts/build-site.sh` arma `dist/`; Cloudflare Pages publica solo cada envío a `main`. GitHub Actions: `mantenimiento.yml` (revisiones automáticas, ver `docs/mantenimiento.md`).
+`bash scripts/build-site.sh` arma `dist/` (páginas de la raíz, `panel/`, `public/`, `_headers`, `robots.txt`, `.well-known/`); Cloudflare Pages publica solo cada envío a `main`. GitHub Actions: `mantenimiento.yml` (revisiones automáticas, ver `docs/mantenimiento.md`). No debe haber `package.json` en la raíz sin un comando `build`: el mantenimiento lo usaría en lugar de `build-site.sh`.
 
-## Datos (Supabase)
-- Tablas principales (se crean en la Fase 3): `citas` (pedidos de cita; el visitante solo puede enviar), `mensajes` (contacto; el visitante solo puede enviar), `galeria` (fotos publicadas; lectura pública), `blog` (entradas publicadas; lectura pública), `registro_cambios` (qué hizo quién en el panel). Fotos de referencia de clientes en un depósito **privado**; fotos de la galería y del blog en uno público.
-- Roles de usuario: visitante (sin sesión) y artista/administradora (cuenta creada a mano en Supabase, sin registro libre).
+## Datos (Supabase) — se crean en la Fase 3
+- Tablas: `citas` y `mensajes` (el visitante solo puede enviar), `galeria` y `blog` (lectura pública solo de lo publicado), `configuracion` (textos, colores, fondos y datos generales del panel «Personalizar sitio»), `admins` (quién puede escribir desde el panel), `registro_cambios`.
+- Almacenamiento: fotos de referencia de clientes en un depósito **privado** (enlaces temporales firmados); fotos de galería, blog y fondos en uno público. JPG/PNG/WebP, máx. 5 MB, validado en el navegador y en Supabase.
+- Roles: visitante (sin sesión) y artista/administradora (entra solo por enlace mágico, `shouldCreateUser: false`, registro público desactivado). La escritura exige que `auth.uid()` esté en `admins`.
 - Seguridad: RLS en todas las tablas; pruebas en `supabase/tests/permisos.sql`.
 - Migraciones en `supabase/migrations/` (una nueva por cada cambio; las aplicadas no se tocan).

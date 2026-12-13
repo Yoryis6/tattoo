@@ -38,21 +38,52 @@ Una vez que yo responda, propone cómo quedaría la **Sección 2** y espera mi c
   - Páginas HTML/CSS estáticas + JavaScript propio en `public/js/`, estilos en `public/css/`, fuentes en `public/fonts/`; publicación en Cloudflare Pages (cada envío a `main` se publica solo; comando `bash scripts/build-site.sh`, salida `dist`); base de datos, cuentas y fotos en Supabase; correos con Brevo.
   - **Diseño visual:** igual a la plantilla **DarkInk** (TemplateMonster #70625, HTML5 de pago; demo en https://livedemo00.template-help.com/wt_prod-16368/): misma estructura, proporciones, colores, tipografías y efectos, reconstruidos con **código propio** y sin librerías externas. No se copian su código, imágenes, íconos ni textos. Ficha completa con medidas y efectos: `docs/referencia-diseno.md`.
   - **Mantenimiento automático** (`.github/workflows/mantenimiento.yml`, guía en `docs/mantenimiento.md`): en cada envío a `main` revisa el HTML compilado, enlaces, pruebas de Python, seguridad del código (Semgrep), claves filtradas (Gitleaks) y librerías (Retire.js); cada lunes y a mano, además, el sitio en vivo (Lighthouse con mínimos en `lighthouserc.json`, cabeceras, TLS, OWASP ZAP), `supabase/tests/permisos.sql` contra la base real y un respaldo cifrado. El ataque activo de ZAP solo corre a mano. Necesita en GitHub las variables `SITIO_URL`, `DOMINIO_RAIZ` y `PAGINAS_PRIVADAS`, y los secretos `SUPABASE_DB_URL` (cadena «Session pooler») y `RESPALDO_CLAVE`.
-- **Páginas** (las de la plantilla que aplican): Inicio, Sobre la artista, Servicios, Galería (mosaico con filtros y visor), Blog y entrada del blog, Pide tu cita, Precios, Preguntas frecuentes y cuidados, Contacto, Política de privacidad y 404. **Privada:** `/panel` (la artista ve y gestiona los pedidos de cita, sube fotos a la galería y escribe en el blog sin tocar código).
+- **Páginas públicas** (nombres en español, sin mayúsculas en archivo):
+  - `index.html` — Inicio
+  - `sobre-mi.html` — Sobre la artista
+  - `servicios.html` — Servicios
+  - `galeria.html` — Galería (mosaico con filtros y visor)
+  - `blog.html` — Blog (lista de entradas)
+  - `entrada.html` — Entrada del blog
+  - `cita.html` — Pide tu cita (formulario cotización + WhatsApp)
+  - `precios.html` — Precios
+  - `preguntas.html` — Preguntas frecuentes y cuidados
+  - `contacto.html` — Contacto
+  - `privacidad.html` — Política de privacidad (Ley 1581/2012)
+  - `404.html` — Página no encontrada
+- **Páginas privadas** (`/panel/`, acceso solo por **enlace mágico** al email de la artista, **registro público desactivado** en Supabase Auth, `shouldCreateUser: false`):
+  - `/panel/login.html` — solicita email, envía magic link (Supabase Auth)
+  - `/panel/dashboard.html` — resumen: citas pendientes, últimas fotos galería, últimos posts blog
+  - `/panel/citas.html` — lista citas, filtrar, ver detalle, cambiar estado (pendiente/confirmada/cancelada), responder por WhatsApp/email
+  - `/panel/galeria.html` — subir fotos (JPG/PNG/WebP, máx. 5 MB, validado en cliente y en Supabase Storage), editar título/categoría/orden, eliminar
+  - `/panel/blog.html` — crear/editar/eliminar entradas, subir imagen destacada (mismas reglas), previsualizar
+  - `/panel/personalizar.html` — **Personalizar sitio** (pestañas): Textos, Colores (HEX válido + check contraste en BD + vista previa), Fondos (imágenes portada/secciones, JPG/PNG/WebP máx. 5 MB), General (nombre, logo, WhatsApp, barrio, horario, redes, SEO)
+  - `/panel/medios.html` — biblioteca de medios (ver, borrar, copiar URL temporal firmada de Supabase Storage)
 - **Servicios** (decisión del usuario, 2026-12-11): tatuaje, maquillaje permanente, cubrir tatuajes (cover up), diseño a medida y borrado de tatuajes. **No** se ofrece piercing.
 - **Reglas de Negocio Críticas:**
   1. **Solo mayores de 18 años** (decisión del usuario, 2026-12-11). El formulario de cita pide fecha de nacimiento y una casilla «Confirmo que soy mayor de 18 años»; el servidor rechaza a menores.
   2. **El estudio está en la casa de la artista: la dirección exacta nunca se publica** (ni en páginas, ni en el código, ni en mapas). Solo se nombra el barrio o la zona; la dirección se entrega por WhatsApp al confirmar la cita. No hay mapa de Google.
-  3. El formulario de cita exige aceptar la política de tratamiento de datos (Ley 1581 de 2012, Colombia).
-  4. Las fotos de referencia que suben los clientes son **privadas** (solo las ve la artista en el panel, con enlaces temporales).
+  3. El formulario de cita exige **dos casillas obligatorias**: (a) «Confirmo que soy mayor de 18 años» y (b) «Autorizo el tratamiento de mis datos según la Ley 1581 de 2012 y la Política de Privacidad»; el servidor rechaza si falta alguna.
+  4. Las fotos de referencia que suben los clientes son **privadas** (solo las ve la artista en el panel, con enlaces temporales firmados, bucket privado en Supabase Storage).
   5. Consentimiento informado antes de tatuar (texto por definir con el usuario).
   6. Precios en pesos colombianos y presentados como «desde»; el valor final se cotiza.
+  7. **Seguridad del panel:** registro público desactivado en Supabase Auth; magic link con `shouldCreateUser: false`; RLS de escritura verifica que `auth.uid()` está en tabla `admins` (no basta `authenticated`).
+  8. **Contraste AA (WCAG 2.1):** textos y botones cumplen 4.5:1. El rojo `#f13f3f` se mantiene como acento decorativo; botones usan rojo ajustado; etiquetas gris ajustado.
+  9. **CSP en `_headers`:** `img-src` y `connect-src` incluyen dominio del proyecto Supabase (placeholder `TU-PROYECTO.supabase.co` hasta crear el proyecto).
   - Acción principal (CTA) del visitante: **«Pide tu cita»**: formulario de cotización (idea, zona del cuerpo, tamaño aproximado, fecha preferida, foto de referencia opcional) y, como segunda opción, botón de **WhatsApp** (número por definir con el usuario).
 - **Estilo Visual:**
-  - Paleta (la de DarkInk, aprobada por el usuario el 2026-12-11; si la artista pide otra, se cambia con permiso del usuario): fondo con textura oscura `#1b1b1b`, bloques `#202020` / `#1d1d1d` / `#151515`, texto `#9b9b9b`, títulos `#ffffff`, **acento rojo `#f13f3f`**, líneas `rgba(255,255,255,0.06)`. (cuando se defina, no cambiarla sin permiso del usuario).
-  - Tipografías: **Montserrat** (400–700, títulos en MAYÚSCULAS, menú y botones) y **Lato** (300 cursiva, 400, 700, texto), como DarkInk. Licencia OFL. (con licencia libre, alojadas en el propio sitio).
+  - Paleta (base DarkInk aprobada 2026-12-11; ajustes de contraste 2026-12-13; si la artista pide otra, se cambia con permiso del usuario):
+    - Fondos: `#1b1b1b` (base), `#202020` / `#1d1d1d` / `#151515` (bloques)
+    - Textos: `#ffffff` (títulos), `#9b9b9b` (cuerpo), `#a1a1a1` (muted), **`#8a8a8a`** (subtle — ajustado para 4.5:1 sobre `#1b1b1b`)
+    - **Acento decorativo:** `#f13f3f` (rojo DarkInk original, solo elementos no textuales: barras, líneas, iconos decorativos)
+    - **Rojo de botones (fondo con texto blanco, AA):** `#dc3131` (4,64:1); al pasar el cursor `#c82d2d` (5,43:1).
+    - **Rojo de texto sobre fondo oscuro (AA):** `#f25050` (4,95:1 sobre `#1b1b1b`, 4,69:1 sobre `#202020`) — enlaces activos, «Ver detalles», etiquetas y contorno de foco.
+    - Líneas guía: `rgba(255,255,255,0.06)`
+    - Bordes campos: `rgba(255,255,255,0.3)`
+  - Tipografías: **Montserrat** (400, 500, 600, 700; títulos MAYÚSCULAS peso 700, menú y botones) y **Lato** (300 cursiva, 400, 400 cursiva, 700; texto). Licencia OFL, alojadas en `public/fonts/`.
   - Sitios de referencia: plantilla DarkInk (ver Stack y `docs/referencia-diseno.md`).
-  - Fotos: mientras la artista no envíe las suyas, fotos libres de bancos (Unsplash/Pexels) **marcadas como provisionales**. Testimonios y equipo ocultos hasta tener datos reales.
+  - Fotos: mientras la artista no envíe las suyas, fotos libres (Unsplash/Pexels) **marcadas como provisionales**. Testimonios y equipo ocultos hasta tener datos reales.
+  - **Puntos de quiebre (breakpoints) documentados como valores fijos** (no variables CSS en @media): 576, 768, 992, 1200, 1400, 1800 px.
 - **Nivel de Guía:** paso a paso, sin asumir conocimientos previos, en este y en todo proyecto nuevo (decisión del usuario, 2026-12-11; ver sección 3).
 
 ---
@@ -84,11 +115,22 @@ Una vez que yo responda, propone cómo quedaría la **Sección 2** y espera mi c
 
 ## 2.2 REGLAS PARA NO ROMPER LO QUE YA FUNCIONA (aprendido en la iglesia)
 - Antes de cambiar algo, revisar qué más lo usa (`git grep`) y qué de la **lista de regresión** podría afectar.
-- **Lista de regresión** (llenar a medida que el proyecto crece; todo esto debe seguir funcionando después de cada cambio): el menú lateral abre y cierra en celular y computador; «Pide tu cita» no envía sin la casilla de mayor de edad y la de datos, y con ellas envía y confirma; el formulario de contacto envía y confirma; la galería filtra y abre el visor; el blog lista y abre entradas; el ingreso al panel y su lista de citas; **la dirección exacta no aparece en ninguna página pública**; todo respeta «reducir movimiento».
+- **Lista de regresión** (llenar a medida que el proyecto crece; todo esto debe seguir funcionando después de cada cambio): el menú lateral abre y cierra en celular y computador; **el menú lateral muestra todo su contenido en celular**; «Pide tu cita» no envía sin la casilla de mayor de edad y la de datos, y con ellas envía y confirma; el formulario de contacto envía y confirma; la galería filtra y abre el visor; el blog lista y abre entradas; el ingreso al panel y su lista de citas; **la dirección exacta no aparece en ninguna página pública**; todo respeta «reducir movimiento».
 - **Decisiones del usuario:** se anotan aquí con fecha y no se revierten sin su permiso.
   - 2026-12-11: proyecto «tatoo» (nombre provisional) para el estudio en casa de una amiga del usuario en Barranquilla; se mantiene el stack de la plantilla.
   - 2026-12-11: el diseño será igual a la plantilla DarkInk (TemplateMonster #70625), reconstruido con código propio; ficha en `docs/referencia-diseno.md`. El archivo `codigo plantilla.md` es solo el marco de la página de TemplateMonster (no trae el diseño) y no se sube al repositorio.
   - 2026-12-11: solo mayores de 18 años; servicios: tatuaje, maquillaje permanente, cubrir tatuajes, diseño a medida y borrado (sin piercing); se incluye blog; paleta negra y roja de DarkInk.
+  - 2026-12-13: formulario de cita con **doble casilla obligatoria**: mayoría de edad (18+) y autorización tratamiento de datos (Ley 1581/2012).
+  - 2026-12-13: panel de administración **solo por enlace mágico** (magic link) al email de la artista; **registro público desactivado** en Supabase Auth; `shouldCreateUser: false`.
+  - 2026-12-13: **RLS de escritura en panel** verifica que `auth.uid()` está en tabla `admins` (no basta role `authenticated`); su prueba se escribe en `supabase/tests/permisos.sql` cuando se cree la tabla en la Fase 3 (corrección 2026-12-13: aún no existe).
+  - 2026-12-13: páginas públicas renombradas en español: `index.html`, `sobre-mi.html`, `servicios.html`, `galeria.html`, `blog.html`, `entrada.html`, `cita.html`, `precios.html`, `preguntas.html`, `contacto.html`, `privacidad.html`, `404.html`.
+  - 2026-12-13: página única **«Personalizar sitio» (`/panel/personalizar.html`)** con pestañas: Textos, Colores (HEX válido + check contraste en BD + vista previa), Fondos (JPG/PNG/WebP máx. 5 MB), General.
+  - 2026-12-13: validación de imágenes en **cliente y en Supabase Storage** (tipo MIME + tamaño máx. 5 MB); bucket fotos referencia clientes = **privado**.
+  - 2026-12-13: **Contraste AA (WCAG 2.1 4.5:1):** rojo botones ajustado a `#dc3131` (corrección 2026-12-13: `#e03434` daba 4,46:1 y no cumplía), rojo de texto `#f25050`, gris subtle ajustado a `#8a8a8a`; `#f13f3f` permanece como acento decorativo (barras, iconos, líneas).
+  - 2026-12-13: **CSP en `_headers`** actualizada: `img-src` y `connect-src` incluyen dominio Supabase (`TU-PROYECTO.supabase.co`).
+  - 2026-12-13: **Breakpoints** documentados como valores fijos (576, 768, 992, 1200, 1400, 1800); no variables CSS `--bp-*` dentro de `@media`.
+  - 2026-12-13: panel colores: validación HEX en cliente + check contraste en BD (función SQL) + aviso si ratio < 4.5:1.
+  - 2026-12-13: **encabezados de rol obligatorios en todas las respuestas** (sección 5 actualizada): cada respuesta empieza con el rol correspondiente (Dueño del producto, Líder técnico, Desarrollador, Diseñador y redactor, Probador de calidad, Publicación y buscadores); al final de cada archivo el Probador de calidad revisa 3–5 líneas contra `docs/referencia-diseno.md`, sin datos inventados, sin dirección, sin inglés visible, funcional en celular.
 
 ---
 
@@ -133,12 +175,16 @@ Cuando se te pida ejecutar una fase o se invoque un rol con `@rol` (ej. `@archit
 
 ---
 
-## 5. FORMATO DE RESPUESTA MULTI-AGENTE
-Cuando trabajen múltiples roles en una misma tarea, separa la respuesta por encabezados claros indicando qué agente habla, validando siempre la coherencia con el agente anterior:
-- `### 🎯 [Product Owner]`
-- `### 🎨 [Diseñador UI/UX]`
-- `### 💻 [Desarrollador Full-Stack]`
-- `### 🧪 [QA Engineer]`
+## 5. FORMATO DE RESPUESTA MULTI-AGENTE (OBLIGATORIO EN TODAS LAS RESPUESTAS)
+Toda respuesta debe empezar con el encabezado del rol que trabaja, aunque sea un solo archivo. Si intervienen varios, cada parte lleva el suyo:
+- `### 🎯 [Dueño del producto]` — requisitos, reglas de negocio, criterios de aceptación
+- `### 🏗️ [Líder técnico]` — estructura de carpetas, base de datos, plan de pasos
+- `### 💻 [Desarrollador]` — código
+- `### 🎨 [Diseñador y redactor]` — diseño visual, textos y botones
+- `### 🧪 [Probador de calidad]` — revisión de errores, celular, seguridad
+- `### 🚀 [Publicación y buscadores]` — publicación, SEO, mantenimiento
+
+Al terminar cada archivo, el **🧪 [Probador de calidad]** revisa en 3 a 5 líneas: que cumpla `docs/referencia-diseno.md`, que no haya datos inventados ni la dirección, que no haya inglés visible y que funcione en celular.
 
 ---
 
