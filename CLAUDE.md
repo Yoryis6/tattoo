@@ -35,7 +35,7 @@ Una vez que yo responda, propone cómo quedaría la **Sección 2** y espera mi c
 - **Propósito:** sitio web del estudio de tatuajes de una amiga del usuario, que trabaja **en su casa en Barranquilla (Colombia)**. Muestra sus trabajos, explica los servicios y precios, publica un blog y recibe pedidos de cita y cotización.
 - **Público:** todo tipo de público **mayor de 18 años** de Barranquilla y alrededores que quiera tatuarse, maquillarse de forma permanente, cubrir o borrar un tatuaje.
 - **Dominio:** por definir con el usuario.
-- **Repositorio:** por definir con el usuario (propuesta: `tattoo` en la cuenta de GitHub del usuario) (GitHub, rama `main` = producción)
+- **Repositorio:** https://github.com/Yoryis6/tattoo (privado; rama `main` = producción; creado por el usuario el 2026-12-14)
 - **Stack:** HTML/CSS estático + JavaScript propio, Cloudflare Pages, Supabase y Brevo (el de la plantilla; aprobado por el usuario el 2026-12-11).
   - Páginas HTML/CSS estáticas + JavaScript propio en `public/js/`, estilos en `public/css/`, fuentes en `public/fonts/`; publicación en Cloudflare Pages (cada envío a `main` se publica solo; comando `bash scripts/build-site.sh`, salida `dist`); base de datos, cuentas y fotos en Supabase; correos con Brevo.
   - **Diseño visual:** igual a la plantilla **DarkInk** (TemplateMonster #70625, HTML5 de pago; demo en https://livedemo00.template-help.com/wt_prod-16368/): misma estructura, proporciones, colores, tipografías y efectos, reconstruidos con **código propio** y sin librerías externas. No se copian su código, imágenes, íconos ni textos. Ficha completa con medidas y efectos: `docs/referencia-diseno.md`.
@@ -113,7 +113,7 @@ Una vez que yo responda, propone cómo quedaría la **Sección 2** y espera mi c
 - **No subir ajustes personales:** `.vscode/` y `.claude/settings.local.json` están en `.gitignore`; si aparecen en `git status`, no entran al commit.
 - **Antes del commit:** mostrar al usuario la lista de archivos cambiados y lo que hace cada cambio; trabajar en una rama aparte cuando el cambio es grande.
 - **Archivos del mantenimiento (`.github/workflows/`):** se entregan completos y ya corregidos (no fragmentos para pegar a mano), y se validan antes.
-- **Pendientes:** confirmación del nombre y logo del estudio; dominio; repositorio en GitHub; proyecto de Supabase; correo de la artista (para los avisos del formulario de contacto y la política de privacidad) y su documento de identidad para la política; fotos reales de los trabajos y de la artista; textos de maquillaje permanente, borrado (técnica) y cuidados; texto «Sobre mí» confirmado por la artista; revisión del consentimiento por un abogado; correo para `.well-known/security.txt`.
+- **Pendientes:** confirmación del nombre y logo del estudio; dominio; proyecto de Supabase; correo de la artista (para los avisos del formulario de contacto y la política de privacidad) y su documento de identidad para la política; fotos reales de los trabajos y de la artista; textos de maquillaje permanente, borrado (técnica) y cuidados; texto «Sobre mí» confirmado por la artista; revisión del consentimiento por un abogado; correo para `.well-known/security.txt`.
 
 ---
 
@@ -137,6 +137,7 @@ Una vez que yo responda, propone cómo quedaría la **Sección 2** y espera mi c
   - 2026-12-13: **encabezados de rol obligatorios en todas las respuestas** (sección 5 actualizada): cada respuesta empieza con el rol correspondiente (Dueño del producto, Líder técnico, Desarrollador, Diseñador y redactor, Probador de calidad, Publicación y buscadores); al final de cada archivo el Probador de calidad revisa 3–5 líneas contra `docs/referencia-diseno.md`, sin datos inventados, sin dirección, sin inglés visible, funcional en celular.
   - 2026-12-13: claves de Supabase: en el navegador se usará la nueva clave **publishable** (`sb_publishable_...`, reemplaza a `anon`); la `service_role` y las nuevas claves secretas (`sb_secret_...`) van solo en los secretos (confirmado con la documentación actual de Supabase).
   - 2026-12-14: el proyecto se llama **«tattoo»** (antes «tatoo»): textos, código (`window.tattooFormularios`) y, cuando se cree, el repositorio de GitHub. La carpeta la renombra el usuario con VS Code cerrado.
+  - 2026-12-14: repositorio de GitHub **`Yoryis6/tattoo`**, privado, creado por el usuario; se suben `main` y `fase-1-correcciones` sin unirlas.
   - 2026-12-14: **datos de la artista** (tomados de su Instagram y confirmados por el usuario): estudio «Ink by Mery» con «Tattoo» debajo, artista Merylaura Galán, WhatsApp, barrio San José, horario, precios bajo cotización, texto «Sobre mí» de ejemplo hasta que ella lo confirme, consentimiento informado modelo según la ley colombiana; dominio y correo de `security.txt` siguen pendientes.
   - 2026-12-14: se mantiene el **formulario de contacto** además del WhatsApp; el mensaje le llegará por correo a la artista (Fase 3, Supabase + Brevo).
   - 2026-12-14: **términos del cliente tal cual**: si el cliente usa palabras en inglés (marca, estilos), en el sitio se escriben como él las tiene; la regla de «todo en español» es para las respuestas del asistente.
