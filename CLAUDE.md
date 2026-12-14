@@ -132,7 +132,7 @@ Una vez que yo responda, propone cómo quedaría la **Sección 2** y espera mi c
   - 2026-12-13: panel colores: validación HEX en cliente + check contraste en BD (función SQL) + aviso si ratio < 4.5:1.
   - 2026-12-13: **encabezados de rol obligatorios en todas las respuestas** (sección 5 actualizada): cada respuesta empieza con el rol correspondiente (Dueño del producto, Líder técnico, Desarrollador, Diseñador y redactor, Probador de calidad, Publicación y buscadores); al final de cada archivo el Probador de calidad revisa 3–5 líneas contra `docs/referencia-diseno.md`, sin datos inventados, sin dirección, sin inglés visible, funcional en celular.
   - 2026-12-13: claves de Supabase: en el navegador se usará la nueva clave **publishable** (`sb_publishable_...`, reemplaza a `anon`); la `service_role` y las nuevas claves secretas (`sb_secret_...`) van solo en los secretos (confirmado con la documentación actual de Supabase).
-  - 2026-12-13: **herramientas del kit** (sección 7): context7 antes de escribir código con librerías externas, serena para buscar funciones y referencias, playwright para probar las páginas y revisar la consola, y `/code-review` antes de cada commit; si una herramienta no está disponible, se usa Grep, Read o búsqueda web y se avisa en la respuesta.
+  - 2026-12-13: **herramientas del kit** (sección 7): context7 antes de escribir código con librerías externas, serena para buscar funciones y referencias, playwright para probar las páginas y revisar la consola, y la habilidad `revision-codigo` antes de cada commit, con `/code-review` como segunda revisión opcional; si una herramienta no está disponible, se usa Grep, Read o búsqueda web y se avisa en la respuesta.
 
 ---
 

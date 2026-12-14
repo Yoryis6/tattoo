@@ -34,4 +34,4 @@ uv tool install -p 3.13 serena-agent==2.1.0
 uv tool update-shell
 ```
 
-Si en `/mcp` aparecen como fallidos `serena` o `git`, cierra VS Code por completo y ábrelo otra vez (recargar la ventana (comando «Developer: Reload Window») no basta): así toma la carpeta nueva del PATH.
+Si en `/mcp` aparecen como fallidos `serena` o `git`, cierra VS Code por completo y ábrelo otra vez; no basta con recargar la ventana (comando «Developer: Reload Window»). Así toma la carpeta nueva del PATH.
