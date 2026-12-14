@@ -13,6 +13,10 @@
 # No se usa Google Maps (el estudio es en una casa): no se agrega a la CSP.
 # Brevo NO va aquí: los correos los envía una función de Supabase (Edge Function) con la clave
 # guardada en los secretos de Supabase; el navegador nunca habla con Brevo ni ve su clave.
+# Vercel (temporal, 2026-12-14): mientras no haya dominio, el sitio de pruebas se publica en
+# Vercel, que no lee este archivo sino vercel.json. Todo cambio aquí se copia igual en
+# vercel.json. Allá además va «X-Robots-Tag: noindex» en todo el sitio, para que los
+# buscadores no guarden la dirección de pruebas.
 
 /*
   X-Content-Type-Options: nosniff
