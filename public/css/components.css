@@ -89,9 +89,11 @@ main,
 }
 
 /* Logo de dos tonos: primera parte blanca con un corte diagonal rojo abajo, segunda parte
-   roja (misma lógica que DarkInk). Nombre PROVISIONAL «tatoo» hasta tener el definitivo. */
+   roja (misma lógica que DarkInk). Nombre del estudio «Ink by Mery» con «Tattoo» debajo
+   (2026-12-14, mientras la artista confirma el definitivo). */
 .logo {
   display: inline-flex;
+  flex-direction: column; /* «Tattoo» va en una segunda línea, debajo del nombre */
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: 26px;
@@ -114,6 +116,16 @@ main,
 
 .logo__b {
   color: var(--color-accent);
+}
+
+/* Segunda línea del logo: «Tattoo» pequeño, espaciado y en gris claro, para que el nombre
+   siga siendo lo principal (pedido del usuario, 2026-12-14). */
+.logo__sub {
+  margin-top: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.6em;
+  color: var(--color-text-muted);
 }
 
 /* Botón del menú: tres rayas rojas de distinto largo (DarkInk). */
@@ -569,6 +581,34 @@ textarea.campo__control {
 
 .scroll-top:hover {
   background: var(--color-btn-bg-hover);
+}
+
+/* Botón fijo de WhatsApp (2026-12-14): siempre visible, encima de «Volver arriba» (15 px de
+   margen + 50 px del botón + 10 px de separación). Usa el rojo de botones y no el verde de
+   WhatsApp para respetar la paleta; el ícono y su nombre accesible lo identifican. */
+.whatsapp-flotante {
+  position: fixed;
+  right: 15px;
+  bottom: 75px;
+  z-index: var(--z-sticky);
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background: var(--color-btn-bg);
+}
+
+.whatsapp-flotante:hover,
+.whatsapp-flotante:focus-visible {
+  color: #ffffff;
+  background: var(--color-btn-bg-hover);
+}
+
+.whatsapp-flotante svg {
+  width: 26px;
+  height: 26px;
 }
 
 /* -------- 10. ENCABEZADO DE PÁGINAS INTERNAS (ficha 5.2) --------

@@ -29,7 +29,9 @@ Una vez que yo responda, propone cómo quedaría la **Sección 2** y espera mi c
 ---
 
 ## 2. CONTEXTO DEL PROYECTO ACTUAL
-- **Nombre del Proyecto:** «tatoo» (provisional; el nombre definitivo del estudio y su logo quedan por definir con el usuario).
+- **Nombre del Proyecto:** «tatoo» (carpeta y repositorio; el usuario pidió cambiarlo a «tattoo», ver decisiones del 2026-12-14).
+- **Estudio y artista:** el estudio se llama **«Ink by Mery»** y el logo lleva **«Tattoo»** debajo (provisional mientras la artista confirma el nombre definitivo). La artista es **Merylaura Galán** (Instagram `@_inkbymery_`, https://www.instagram.com/_inkbymery_/). Estilos según su Instagram: Fine line, Blackwork y diseños personalizados.
+- **Datos de contacto públicos:** WhatsApp **+57 320 564 6081** (ya es público en su Instagram); barrio **San José**, Barranquilla (nunca la dirección); horario **lunes a viernes de 9:00 a. m. a 6:00 p. m. y sábados de 10:00 a. m. a 4:00 p. m.**
 - **Propósito:** sitio web del estudio de tatuajes de una amiga del usuario, que trabaja **en su casa en Barranquilla (Colombia)**. Muestra sus trabajos, explica los servicios y precios, publica un blog y recibe pedidos de cita y cotización.
 - **Público:** todo tipo de público **mayor de 18 años** de Barranquilla y alrededores que quiera tatuarse, maquillarse de forma permanente, cubrir o borrar un tatuaje.
 - **Dominio:** por definir con el usuario.
@@ -50,6 +52,7 @@ Una vez que yo responda, propone cómo quedaría la **Sección 2** y espera mi c
   - `preguntas.html` — Preguntas frecuentes y cuidados
   - `contacto.html` — Contacto
   - `privacidad.html` — Política de privacidad (Ley 1581/2012)
+  - `consentimiento.html` — Consentimiento informado (texto modelo, pendiente de revisión)
   - `404.html` — Página no encontrada
 - **Páginas privadas** (`/panel/`, acceso solo por **enlace mágico** al email de la artista, **registro público desactivado** en Supabase Auth, `shouldCreateUser: false`):
   - `/panel/login.html` — solicita email, envía magic link (Supabase Auth)
@@ -65,12 +68,13 @@ Una vez que yo responda, propone cómo quedaría la **Sección 2** y espera mi c
   2. **El estudio está en la casa de la artista: la dirección exacta nunca se publica** (ni en páginas, ni en el código, ni en mapas). Solo se nombra el barrio o la zona; la dirección se entrega por WhatsApp al confirmar la cita. No hay mapa de Google.
   3. El formulario de cita exige **dos casillas obligatorias**: (a) «Confirmo que soy mayor de 18 años» y (b) «Autorizo el tratamiento de mis datos según la Ley 1581 de 2012 y la Política de Privacidad»; el servidor rechaza si falta alguna.
   4. Las fotos de referencia que suben los clientes son **privadas** (solo las ve la artista en el panel, con enlaces temporales firmados, bucket privado en Supabase Storage).
-  5. Consentimiento informado antes de tatuar (texto por definir con el usuario).
-  6. Precios en pesos colombianos y presentados como «desde»; el valor final se cotiza.
+  5. Consentimiento informado antes de tatuar: texto modelo en `consentimiento.html`, hecho con la Ley 1581 de 2012 (datos sensibles de salud) y la Resolución 2263 de 2004 (establecimientos de estética y similares); lo revisan la artista y un abogado antes de usarlo.
+  6. Precios en pesos colombianos y **bajo cotización** (no se publican valores; decisión del usuario, 2026-12-14).
   7. **Seguridad del panel:** registro público desactivado en Supabase Auth; magic link con `shouldCreateUser: false`; RLS de escritura verifica que `auth.uid()` está en tabla `admins` (no basta `authenticated`).
   8. **Contraste AA (WCAG 2.1):** textos y botones cumplen 4.5:1. El rojo `#f13f3f` se mantiene como acento decorativo; botones usan rojo ajustado; etiquetas gris ajustado.
   9. **CSP en `_headers`:** `img-src` y `connect-src` incluyen dominio del proyecto Supabase (placeholder `TU-PROYECTO.supabase.co` hasta crear el proyecto).
-  - Acción principal (CTA) del visitante: **«Pide tu cita»**: formulario de cotización (idea, zona del cuerpo, tamaño aproximado, fecha preferida, foto de referencia opcional) y, como segunda opción, botón de **WhatsApp** (número por definir con el usuario).
+  - Acción principal (CTA) del visitante: **«Pide tu cita»**: formulario de cotización (idea, zona del cuerpo, tamaño aproximado, fecha preferida, foto de referencia opcional) y, como segunda opción, botón de **WhatsApp** (fijo en todas las páginas y en la franja de datos).
+  - Formulario de contacto (inicio y `contacto.html`): se mantiene junto al WhatsApp. En la Fase 3 guarda el mensaje en la tabla `mensajes` de Supabase y le avisa por correo a la artista con Brevo (igual que la inscripción del proyecto tyguas).
 - **Estilo Visual:**
   - Paleta (base DarkInk aprobada 2026-12-11; ajustes de contraste 2026-12-13; si la artista pide otra, se cambia con permiso del usuario):
     - Fondos: `#1b1b1b` (base), `#202020` / `#1d1d1d` / `#151515` (bloques)
@@ -89,7 +93,7 @@ Una vez que yo responda, propone cómo quedaría la **Sección 2** y espera mi c
 ---
 
 ## 2.1 REGLAS FIJAS (aprendidas en Infinity Systems y en la Iglesia Roca de Salvación; valen para todo proyecto)
-- **Idioma:** todo lo que ve el usuario final y todas las respuestas, en español y sin palabras en inglés (los comandos y palabras clave de programación se dejan tal cual).
+- **Idioma:** todas las respuestas del asistente van en español (los comandos y palabras clave de programación se dejan tal cual). Los textos del sitio van en español, pero los nombres y términos que usa el cliente (su marca, estilos como «Fine line» o «Blackwork») se escriben tal cual los tiene él, sin traducirlos (regla del usuario, 2026-12-14).
 - **Decisiones del usuario:** cada decisión del usuario se anota en este archivo con su fecha (sección 2.2).
 - **Flujo de trabajo:** el asistente también sube cambios al repositorio, así que siempre se ejecuta `git pull` antes de modificar algo en el PC. Cada commit dice en español qué cambió y por qué.
 - **Archivo de cuentas:** el usuario guarda sus cuentas y contraseñas en `CUENTAS*.md` (está en `.gitignore`). Claude **nunca** lo abre, lo lee, lo copia ni lo cambia; la protección de `.claude/` lo bloquea. Tampoco se piden ni se escriben contraseñas en el chat.
@@ -109,13 +113,13 @@ Una vez que yo responda, propone cómo quedaría la **Sección 2** y espera mi c
 - **No subir ajustes personales:** `.vscode/` y `.claude/settings.local.json` están en `.gitignore`; si aparecen en `git status`, no entran al commit.
 - **Antes del commit:** mostrar al usuario la lista de archivos cambiados y lo que hace cada cambio; trabajar en una rama aparte cuando el cambio es grande.
 - **Archivos del mantenimiento (`.github/workflows/`):** se entregan completos y ya corregidos (no fragmentos para pegar a mano), y se validan antes.
-- **Pendientes:** nombre y logo del estudio; dominio; repositorio en GitHub; proyecto de Supabase; número de WhatsApp, barrio, horario y redes sociales; fotos reales de los trabajos y de la artista; precios reales; texto del consentimiento informado; correo para `.well-known/security.txt`.
+- **Pendientes:** confirmación del nombre y logo del estudio; dominio; repositorio en GitHub; proyecto de Supabase; correo de la artista (para los avisos del formulario de contacto y la política de privacidad) y su documento de identidad para la política; fotos reales de los trabajos y de la artista; textos de maquillaje permanente, borrado (técnica) y cuidados; texto «Sobre mí» confirmado por la artista; revisión del consentimiento por un abogado; correo para `.well-known/security.txt`.
 
 ---
 
 ## 2.2 REGLAS PARA NO ROMPER LO QUE YA FUNCIONA (aprendido en la iglesia)
 - Antes de cambiar algo, revisar qué más lo usa (`git grep`) y qué de la **lista de regresión** podría afectar.
-- **Lista de regresión** (llenar a medida que el proyecto crece; todo esto debe seguir funcionando después de cada cambio): el menú lateral abre y cierra en celular y computador; **el menú lateral muestra todo su contenido en celular**; «Pide tu cita» no envía sin la casilla de mayor de edad y la de datos, y con ellas envía y confirma; el formulario de contacto envía y confirma; la galería filtra y abre el visor; el blog lista y abre entradas; el ingreso al panel y su lista de citas; **la dirección exacta no aparece en ninguna página pública**; todo respeta «reducir movimiento».
+- **Lista de regresión** (llenar a medida que el proyecto crece; todo esto debe seguir funcionando después de cada cambio): el menú lateral abre y cierra en celular y computador; **el menú lateral muestra todo su contenido en celular**; «Pide tu cita» no envía sin la casilla de mayor de edad y la de datos, y con ellas envía y confirma; el formulario de contacto envía y confirma; el botón de WhatsApp abre el chat con el número de la artista; la galería filtra y abre el visor; el blog lista y abre entradas; el ingreso al panel y su lista de citas; **la dirección exacta no aparece en ninguna página pública**; todo respeta «reducir movimiento».
 - **Decisiones del usuario:** se anotan aquí con fecha y no se revierten sin su permiso.
   - 2026-12-11: proyecto «tatoo» (nombre provisional) para el estudio en casa de una amiga del usuario en Barranquilla; se mantiene el stack de la plantilla.
   - 2026-12-11: el diseño será igual a la plantilla DarkInk (TemplateMonster #70625), reconstruido con código propio; ficha en `docs/referencia-diseno.md`. El archivo `codigo plantilla.md` es solo el marco de la página de TemplateMonster (no trae el diseño) y no se sube al repositorio.
@@ -132,6 +136,9 @@ Una vez que yo responda, propone cómo quedaría la **Sección 2** y espera mi c
   - 2026-12-13: panel colores: validación HEX en cliente + check contraste en BD (función SQL) + aviso si ratio < 4.5:1.
   - 2026-12-13: **encabezados de rol obligatorios en todas las respuestas** (sección 5 actualizada): cada respuesta empieza con el rol correspondiente (Dueño del producto, Líder técnico, Desarrollador, Diseñador y redactor, Probador de calidad, Publicación y buscadores); al final de cada archivo el Probador de calidad revisa 3–5 líneas contra `docs/referencia-diseno.md`, sin datos inventados, sin dirección, sin inglés visible, funcional en celular.
   - 2026-12-13: claves de Supabase: en el navegador se usará la nueva clave **publishable** (`sb_publishable_...`, reemplaza a `anon`); la `service_role` y las nuevas claves secretas (`sb_secret_...`) van solo en los secretos (confirmado con la documentación actual de Supabase).
+  - 2026-12-14: **datos de la artista** (tomados de su Instagram y confirmados por el usuario): estudio «Ink by Mery» con «Tattoo» debajo, artista Merylaura Galán, WhatsApp, barrio San José, horario, precios bajo cotización, texto «Sobre mí» de ejemplo hasta que ella lo confirme, consentimiento informado modelo según la ley colombiana; dominio y correo de `security.txt` siguen pendientes.
+  - 2026-12-14: se mantiene el **formulario de contacto** además del WhatsApp; el mensaje le llegará por correo a la artista (Fase 3, Supabase + Brevo).
+  - 2026-12-14: **términos del cliente tal cual**: si el cliente usa palabras en inglés (marca, estilos), en el sitio se escriben como él las tiene; la regla de «todo en español» es para las respuestas del asistente.
   - 2026-12-14: **solo Claude Code**: el usuario no trabaja con Codex. Se quitaron `AGENTS.md`, `scripts/sincronizar-agentes.sh` y `.ps1`, las carpetas `.agents/` y `.codex/` y sus menciones; `.agents/` y `.codex/` quedan en `.gitignore` para que no vuelvan a aparecer.
   - 2026-12-13: **herramientas del kit** (sección 7): context7 antes de escribir código con librerías externas, serena para buscar funciones y referencias, playwright para probar las páginas y revisar la consola, y la habilidad `revision-codigo` antes de cada commit, con `/code-review` como segunda revisión opcional; si una herramienta no está disponible, se usa Grep, Read o búsqueda web y se avisa en la respuesta.
 
@@ -187,7 +194,7 @@ Toda respuesta debe empezar con el encabezado del rol que trabaja, aunque sea un
 - `### 🧪 [Probador de calidad]` — revisión de errores, celular, seguridad
 - `### 🚀 [Publicación y buscadores]` — publicación, SEO, mantenimiento
 
-Al terminar cada archivo, el **🧪 [Probador de calidad]** revisa en 3 a 5 líneas: que cumpla `docs/referencia-diseno.md`, que no haya datos inventados ni la dirección, que no haya inglés visible y que funcione en celular.
+Al terminar cada archivo, el **🧪 [Probador de calidad]** revisa en 3 a 5 líneas: que cumpla `docs/referencia-diseno.md`, que no haya datos inventados ni la dirección, que no haya inglés visible (salvo los términos que usa el cliente) y que funcione en celular.
 
 ---
 

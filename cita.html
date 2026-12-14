@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Pide tu cita en el estudio de tatuajes en Barranquilla: cuéntanos tu idea, la zona del cuerpo y el tamaño, y te enviamos la cotización. Solo mayores de 18 años.">
   <meta name="theme-color" content="#1b1b1b">
-  <title>Pide tu cita — Estudio de tatuajes en Barranquilla</title>
+  <title>Pide tu cita — Ink by Mery Tattoo, Barranquilla</title>
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Pide tu cita — Estudio de tatuajes en Barranquilla">
+  <meta property="og:title" content="Pide tu cita — Ink by Mery Tattoo, Barranquilla">
   <meta property="og:description" content="Cuéntanos tu idea y te enviamos la cotización. Solo mayores de 18 años.">
 
   <link rel="icon" type="image/svg+xml" href="/public/img/favicon.svg">
 
   <link rel="preload" href="/public/fonts/montserrat/Montserrat-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/public/css/design-system.css?v=3">
-  <link rel="stylesheet" href="/public/css/components.css?v=6">
+  <link rel="stylesheet" href="/public/css/components.css?v=7">
   <link rel="stylesheet" href="/public/css/pages/cita.css?v=1">
 </head>
 <body>
@@ -52,7 +52,7 @@
 
   <!-- Pantalla de carga (solo CSS; se oculta sola) -->
   <div class="cargador" aria-hidden="true">
-    <span class="logo"><span class="logo__a">tat</span><span class="logo__b">oo</span></span>
+    <span class="logo"><span class="logo__nombre"><span class="logo__a">Ink</span> <span class="logo__b">by Mery</span></span><span class="logo__sub">Tattoo</span></span>
     <span class="cargador__barra"></span>
   </div>
 
@@ -62,9 +62,9 @@
   <!-- Encabezado fijo: solo logo y botón del menú (DarkInk) -->
   <header class="header">
     <div class="container header__inner">
-      <!-- Nombre PROVISIONAL del proyecto; se cambia por el del estudio cuando exista -->
-      <a href="/index.html" class="logo" aria-label="tatoo, ir al inicio">
-        <span class="logo__a">tat</span><span class="logo__b">oo</span>
+      <!-- Nombre del estudio mientras la artista confirma el definitivo (2026-12-14) -->
+      <a href="/index.html" class="logo" aria-label="Ink by Mery Tattoo, ir al inicio">
+        <span class="logo__nombre"><span class="logo__a">Ink</span> <span class="logo__b">by Mery</span></span><span class="logo__sub">Tattoo</span>
       </a>
       <button class="menu-boton" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="side-menu">
         <span></span><span></span><span></span>
@@ -98,8 +98,8 @@
     <section class="cabecera-interna" aria-labelledby="pagina-titulo">
       <div class="container">
         <dl class="franja-datos">
-          <div><dt>WhatsApp:</dt><dd>[PROVISIONAL] número por definir</dd></div>
-          <div><dt>Horario:</dt><dd>[PROVISIONAL] por definir</dd></div>
+          <div><dt>WhatsApp:</dt><dd><a href="https://wa.me/573205646081?text=Hola%20Mery%2C%20vengo%20de%20la%20p%C3%A1gina%20web" target="_blank" rel="noopener">320 564 6081</a></dd></div>
+          <div><dt>Horario:</dt><dd>Lun. a vie. 9 a. m. a 6 p. m. · Sáb. 10 a. m. a 4 p. m.</dd></div>
         </dl>
         <div class="cabecera-interna__rejilla">
           <div>
@@ -134,6 +134,8 @@
             <li><strong>Te escribimos por WhatsApp</strong> con la cotización y las fechas disponibles.</li>
             <li><strong>Confirmamos la cita</strong> y ahí te damos la dirección del estudio, que no publicamos por seguridad.</li>
           </ol>
+
+          <p>¿Prefieres escribir directo? <a href="https://wa.me/573205646081?text=Hola%20Mery%2C%20vengo%20de%20la%20p%C3%A1gina%20web" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>. Antes de tu sesión puedes leer el <a href="/consentimiento.html">consentimiento informado</a>.</p>
 
           <!-- El envío se conecta a Supabase en la Fase 3; mientras tanto cita.js valida y avisa. -->
           <form class="formulario formulario--dos" id="form-cita" method="post" enctype="multipart/form-data" novalidate>
@@ -221,7 +223,7 @@
   <footer class="footer">
     <div class="container">
       <div class="footer__fila">
-        <a href="/index.html" class="logo" aria-label="tatoo, ir al inicio"><span class="logo__a">tat</span><span class="logo__b">oo</span></a>
+        <a href="/index.html" class="logo" aria-label="Ink by Mery Tattoo, ir al inicio"><span class="logo__nombre"><span class="logo__a">Ink</span> <span class="logo__b">by Mery</span></span><span class="logo__sub">Tattoo</span></a>
         <nav aria-label="Enlaces del pie">
           <ul class="footer__menu">
             <li><a href="/index.html">Inicio</a></li>
@@ -234,13 +236,18 @@
           </ul>
         </nav>
       </div>
-      <p class="footer__abajo">© <span id="anio">2026</span> tatoo · Barranquilla, Colombia · <a href="/privacidad.html">Política de privacidad</a></p>
+      <p class="footer__abajo">© <span id="anio">2026</span> Ink by Mery Tattoo · Barranquilla, Colombia · <a href="/privacidad.html">Política de privacidad</a> · <a href="/consentimiento.html">Consentimiento informado</a></p>
     </div>
   </footer>
 
+  <!-- Botón fijo de WhatsApp (segunda opción para pedir cita; número del Instagram de la artista) -->
+  <a class="whatsapp-flotante" href="https://wa.me/573205646081?text=Hola%20Mery%2C%20vengo%20de%20la%20p%C3%A1gina%20web" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8.3 19z"></path><path d="M9.2 8.6c0 3.4 2.8 6.2 6.2 6.2l.9-1.5-1.9-1-.9.8a4.8 4.8 0 0 1-2.6-2.6l.8-.9-1-1.9z"></path></svg>
+  </a>
+
   <button class="scroll-top" type="button" aria-label="Volver arriba">↑</button>
 
-  <script src="/public/js/app.js?v=7" defer></script>
+  <script src="/public/js/app.js?v=8" defer></script>
   <script src="/public/js/cita.js?v=1" defer></script>
 </body>
 </html>

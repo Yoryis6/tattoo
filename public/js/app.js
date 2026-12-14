@@ -384,7 +384,7 @@
       }
       boton.disabled = true;
       // Todavía no hay base de datos: el envío real se conecta en la Fase 3 (Supabase).
-      estado.textContent = 'Gracias. El envío de mensajes aún no está activo; por ahora usa «Pide tu cita» para escribirnos.';
+      estado.textContent = 'Gracias. El envío de mensajes aún no está activo; mientras tanto escríbenos por WhatsApp al 320 564 6081.';
       setTimeout(function () { boton.disabled = false; }, 1500);
     });
   }
