@@ -1,0 +1,21 @@
+#!/bin/sh
+# Protección local de la rama main (decisión del usuario, 2026-12-14).
+# El repositorio es privado y la cuenta gratis de GitHub no permite proteger ramas,
+# así que este bloqueo corre en el PC antes de cada «git push».
+# Si alguien intenta subir directo a main, se cancela: los cambios van en una rama
+# aparte y entran a main con un pull request en GitHub.
+# Se activa una vez por PC, dentro de la carpeta del proyecto:
+#   git config core.hooksPath .githooks
+# No protege las ediciones hechas desde la página de GitHub.
+
+while read -r rama_local sha_local rama_remota sha_remoto; do
+  if [ "$rama_remota" = "refs/heads/main" ]; then
+    echo "" >&2
+    echo "BLOQUEADO: no se sube directo a main." >&2
+    echo "Crea una rama (git switch -c nombre-del-cambio), súbela y abre un pull request." >&2
+    echo "" >&2
+    exit 1
+  fi
+done
+
+exit 0
