@@ -95,7 +95,7 @@ Una vez que yo responda, propone cómo quedaría la **Sección 2** y espera mi c
 - **Archivo de cuentas:** el usuario guarda sus cuentas y contraseñas en `CUENTAS*.md` (está en `.gitignore`). Claude **nunca** lo abre, lo lee, lo copia ni lo cambia; la protección de `.claude/` lo bloquea. Tampoco se piden ni se escriben contraseñas en el chat.
 - **Archivos que no se editan a mano:** los exportados por herramientas (Wix u otras), los que genera un script y `dist/`. Se cambia el origen (el script o el archivo de ajustes) y se vuelve a generar. `.claude/hooks/proteger.py` lo hace cumplir.
 - **Ajustes de diseño:** en un CSS propio, cada regla con un comentario que diga qué corrige y por qué. Los nombres de archivo van en minúsculas (Cloudflare usa Linux y distingue mayúsculas).
-- **Seguridad — claves:** en el navegador solo la clave pública de Supabase («anon» o «publishable»). La `service_role`, las claves de Brevo, SMTP u otros servicios van solo en los secretos de Supabase o GitHub, nunca en el código, en GitHub ni en el chat. `.env` nunca se sube.
+- **Seguridad — claves:** en el navegador solo la clave pública de Supabase («anon» o «publishable»). La `service_role` y las nuevas claves secretas (`sb_secret_...`), las claves de Brevo, SMTP u otros servicios van solo en los secretos de Supabase o GitHub, nunca en el código, en GitHub ni en el chat. `.env` nunca se sube.
 - **Seguridad — base de datos:** toda tabla lleva RLS y su prueba en `supabase/tests/permisos.sql` (ataques simulados que se deshacen solos). Las fechas de creación, el autor y los estados los pone el servidor, no el navegador. Las funciones «security definer» validan dentro quién las llama. Las migraciones ya aplicadas no se cambian: se crea una nueva.
   - **Tablas nuevas con `supabase/MODELO-TABLA-SEGURA.sql`:** Supabase le da por defecto TODOS los permisos de cada tabla nueva al visitante (`anon`) y a los usuarios (`authenticated`), incluido vaciarla (`TRUNCATE`, que se salta RLS). Siempre `revoke all … from anon, authenticated` y luego conceder solo lo necesario (pasó en la iglesia con la tabla `textos`; lo detectó `permisos.sql`).
   - **Nunca aplicar el «GRANT» que sugiere Supabase** cuando aparece «permission denied»: casi siempre el bloqueo es la protección funcionando. Se corrige la prueba (con `pg_temp.sin_lectura()` / `sin_escritura()`), no la base.
@@ -131,6 +131,8 @@ Una vez que yo responda, propone cómo quedaría la **Sección 2** y espera mi c
   - 2026-12-13: **Breakpoints** documentados como valores fijos (576, 768, 992, 1200, 1400, 1800); no variables CSS `--bp-*` dentro de `@media`.
   - 2026-12-13: panel colores: validación HEX en cliente + check contraste en BD (función SQL) + aviso si ratio < 4.5:1.
   - 2026-12-13: **encabezados de rol obligatorios en todas las respuestas** (sección 5 actualizada): cada respuesta empieza con el rol correspondiente (Dueño del producto, Líder técnico, Desarrollador, Diseñador y redactor, Probador de calidad, Publicación y buscadores); al final de cada archivo el Probador de calidad revisa 3–5 líneas contra `docs/referencia-diseno.md`, sin datos inventados, sin dirección, sin inglés visible, funcional en celular.
+  - 2026-12-13: claves de Supabase: en el navegador se usará la nueva clave **publishable** (`sb_publishable_...`, reemplaza a `anon`); la `service_role` y las nuevas claves secretas (`sb_secret_...`) van solo en los secretos (confirmado con la documentación actual de Supabase).
+  - 2026-12-13: **herramientas del kit** (sección 7): context7 antes de escribir código con librerías externas, serena para buscar funciones y referencias, playwright para probar las páginas y revisar la consola, y `/code-review` antes de cada commit; si una herramienta no está disponible, se usa Grep, Read o búsqueda web y se avisa en la respuesta.
 
 ---
 
@@ -194,3 +196,13 @@ Al terminar cada archivo, el **🧪 [Probador de calidad]** revisa en 3 a 5 lín
 - **Fase 3 (Implementación):** `@techlead` + `@dev` crean la estructura de carpetas y escriben el código completo paso a paso.
 - **Fase 4 (Auditoría Móvil y QA):** `@qa` + `@ux` revisan el código en vista móvil y corrigen errores de flujo o diseño.
 - **Fase 5 (SEO y Lanzamiento):** `@devops` + `@po` configuran SEO técnico, el mantenimiento automático (`docs/mantenimiento.md`) y el checklist de salida a producción.
+
+---
+
+## 7. HERRAMIENTAS DEL KIT
+- **context7:** consultarlo antes de escribir código que use cualquier librería externa, para trabajar con su documentación actual.
+- **serena:** usarlo para buscar funciones y referencias en vez de leer archivos completos.
+- **playwright:** usarlo para probar las páginas en el navegador y revisar la consola.
+- **Revisión antes de cada commit:** se usa la habilidad `revision-codigo` del proyecto; `/code-review` es una segunda revisión opcional.
+- Si una herramienta no está disponible, usa Grep, Read o búsqueda web y avísalo en la respuesta.
+- Si tu agente no tiene estas herramientas (por ejemplo Codex), usa las equivalentes que tengas.
