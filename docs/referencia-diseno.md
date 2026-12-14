@@ -2,13 +2,13 @@
 
 Ficha técnica de la plantilla que el usuario eligió como modelo, levantada el 2026-12-11 recorriendo la demo en vivo (`livedemo00.template-help.com/wt_prod-16368`) con el navegador: medidas y colores tomados de sus estilos calculados.
 
-**Cómo se usa esta ficha:** el sitio de «tatoo» reproduce la **misma estructura, proporciones, colores, tipografías y efectos**, escritos con **código propio** (como se hizo en tyguas con la plantilla Bmxmou). **No se copian** su código, sus imágenes, sus íconos ni sus textos: la plantilla es de pago y esos archivos son de su autor. El nombre y el logo «DarkInk» se reemplazan por la identidad del estudio.
+**Cómo se usa esta ficha:** el sitio de «tattoo» reproduce la **misma estructura, proporciones, colores, tipografías y efectos**, escritos con **código propio** (como se hizo en tyguas con la plantilla Bmxmou). **No se copian** su código, sus imágenes, sus íconos ni sus textos: la plantilla es de pago y esos archivos son de su autor. El nombre y el logo «DarkInk» se reemplazan por la identidad del estudio.
 
 ---
 
-## 1. Tecnología original y su equivalente en «tatoo»
+## 1. Tecnología original y su equivalente en «tattoo»
 
-| En la plantilla | En «tatoo» (por qué) |
+| En la plantilla | En «tattoo» (por qué) |
 |---|---|
 | HTML5 estático + Bootstrap 4 (rejilla) | HTML estático + CSS propio con rejilla `grid`/`flex` (sin dependencias). |
 | jQuery + `core.min.js` con complementos | JavaScript propio en `public/js/` (la CSP solo permite scripts propios). |
@@ -79,13 +79,13 @@ Ficha técnica de la plantilla que el usuario eligió como modelo, levantada el 
 ## 3. Componentes
 
 ### 3.1 Logo
-Palabra en Montserrat 700 MAYÚSCULAS: primera mitad **blanca**, segunda mitad **roja**, cruzadas por una franja diagonal que «corta» las letras. Tamaño en encabezado ≈ 181 × 26 px. **En «tatoo» se diseña un logo propio** con la misma lógica de dos tonos (cuando exista el nombre definitivo).
+Palabra en Montserrat 700 MAYÚSCULAS: primera mitad **blanca**, segunda mitad **roja**, cruzadas por una franja diagonal que «corta» las letras. Tamaño en encabezado ≈ 181 × 26 px. **En «tattoo» se diseña un logo propio** con la misma lógica de dos tonos (cuando exista el nombre definitivo).
 
 ### 3.2 Pantalla de carga
 - Fondo de la textura oscura a pantalla completa.
 - Logo centrado y debajo una **barra de progreso** (≈ 160 × 6 px) que se llena de rojo sobre blanco.
 - Desaparece con fundido cuando la página terminó de cargar.
-- En «tatoo»: máximo ~0,8 s, se omite con «reducir movimiento» y nunca tapa el contenido si falla el JavaScript (cuida Lighthouse).
+- En «tattoo»: máximo ~0,8 s, se omite con «reducir movimiento» y nunca tapa el contenido si falla el JavaScript (cuida Lighthouse).
 
 ### 3.3 Encabezado y menú
 - **Encabezado fijo** de 70 px de alto, fondo transparente sobre la portada y `#202020` (sombra suave) al bajar. Contiene **solo el logo (izquierda) y el botón de tres rayas rojas (derecha)**. Las rayas son de distinto largo (efecto escalonado).
@@ -135,7 +135,7 @@ Comillas grandes **grises translúcidas** arriba, texto en blanco/gris claro, y 
 
 ## 4. Efectos y animaciones
 
-| Efecto | Detalle | En «tatoo» |
+| Efecto | Detalle | En «tattoo» |
 |---|---|---|
 | Pantalla de carga | Logo + barra roja | Igual, breve |
 | Portada | Carrusel con **fundido + acercamiento** de la imagen; los textos suben con «fadeInUp» escalonado (100, 250 y 450 ms) | Igual (con una o varias diapositivas) |
@@ -161,7 +161,7 @@ Comillas grandes **grises translúcidas** arriba, texto en blanco/gris claro, y 
 5. **Testimonios:** 2 testimonios por fila.
 6. **Galería:** título + enlace «VER TODA LA GALERÍA →»; **carrusel a todo el ancho de la pantalla** con 3 fotos visibles y flechas blancas.
 7. **Escríbenos:** a la izquierda un retrato en blanco y negro (aparece con fundido); a la derecha título, texto y formulario (nombre, correo, teléfono, mensaje) con íconos.
-8. Mapa a todo el ancho → **se elimina** en «tatoo».
+8. Mapa a todo el ancho → **se elimina** en «tattoo».
 9. Pie de página.
 
 ### 5.2 Nosotros (`about-us.html`)
@@ -187,7 +187,7 @@ Comillas grandes **grises translúcidas** arriba, texto en blanco/gris claro, y 
 ### 5.5 Blog (`blog-classic.html`) y entrada (`blog-post.html`)
 - Lista de entradas: foto, título, fecha/autor y resumen; columna lateral con buscador.
 - Entrada: contenido, datos de la entrada, botones para compartir y recuadro «Sobre el autor».
-- *(Pendiente decidir si «tatoo» tendrá blog.)*
+- *(Pendiente decidir si «tattoo» tendrá blog.)*
 
 ### 5.6 Pide tu cita (`appointment.html`)
 - Retrato grande a la izquierda que se funde con el fondo.
@@ -210,7 +210,7 @@ Comillas grandes **grises translúcidas** arriba, texto en blanco/gris claro, y 
 
 ## 6. Celular (por debajo de 992 px)
 
-Comportamiento de la plantilla, que «tatoo» conserva:
+Comportamiento de la plantilla, que «tattoo» conserva:
 - Títulos bajan a 30 px (`h1`) y 28 px (`h2`); la palabra gigante de la portada se reduce proporcionalmente.
 - Las rayitas rojas horizontales y parte de las decoraciones se ocultan (`block-line-primary-horizontal` solo desde 992 px).
 - Columnas pasan a una sola; las fotos escalonadas se apilan.
@@ -219,9 +219,9 @@ Comportamiento de la plantilla, que «tatoo» conserva:
 
 ---
 
-## 7. Qué cambia en «tatoo» y por qué
+## 7. Qué cambia en «tattoo» y por qué
 
-| En la plantilla | En «tatoo» |
+| En la plantilla | En «tattoo» |
 |---|---|
 | Nombre y logo «DarkInk» | Nombre y logo propios del estudio (por definir). |
 | Textos en inglés de ejemplo | Textos en español escritos para el estudio (Fase 2). |

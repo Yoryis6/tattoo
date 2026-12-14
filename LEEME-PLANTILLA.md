@@ -16,7 +16,7 @@ seguridad y mantenimiento que ya funcionan en Infinity Systems y en la Iglesia R
 | `.github/dependabot.yml` | Propone cada mes versiones nuevas de las acciones de GitHub |
 | `.gitleaks.toml`, `.htmlvalidate.json`, `lighthouserc.json`, `.zap/reglas.tsv` | Configuración de esas revisiones |
 | `_headers` | Seguridad del navegador en Cloudflare Pages (CSP, HSTS, marcos, páginas privadas) |
-| `opcional/vercel.json` | Lo mismo para Vercel (se mueve a la raíz y se borra `_headers`). En tatoo se borró: se publica en Cloudflare Pages |
+| `opcional/vercel.json` | Lo mismo para Vercel (se mueve a la raíz y se borra `_headers`). En tattoo se borró: se publica en Cloudflare Pages |
 | `robots.txt`, `.well-known/security.txt` | Buscadores y contacto para reportar fallas de seguridad |
 | `.gitignore`, `.env.example` | Lo que nunca se sube (`.env`, `CUENTAS*.md`, `.vscode/`…) y el modelo de variables |
 | `scripts/build-site.sh` | Arma `dist/` en sitios HTML sin `package.json` |

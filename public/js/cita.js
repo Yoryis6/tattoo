@@ -7,14 +7,14 @@
    - Foto de referencia opcional: JPG, PNG o WebP, máximo 5 MB.
    Esto es la primera revisión, en el navegador. El servidor (Supabase, Fase 3)
    vuelve a revisar todo y rechaza a menores o envíos sin las casillas.
-   Necesita app.js (window.tatooFormularios), que se carga antes.
+   Necesita app.js (window.tattooFormularios), que se carga antes.
    ============================================================ */
 
 (function () {
   'use strict';
 
   const form = document.getElementById('form-cita');
-  const ayuda = window.tatooFormularios;
+  const ayuda = window.tattooFormularios;
   if (!form || !ayuda) return;
 
   const ponerError = ayuda.ponerError;

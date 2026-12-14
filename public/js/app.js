@@ -330,7 +330,7 @@
     }
   }
 
-  window.tatooFormularios = Object.freeze({
+  window.tattooFormularios = Object.freeze({
     ponerError: ponerError,
     correoValido: correoValido,
     telefonoValido: telefonoValido

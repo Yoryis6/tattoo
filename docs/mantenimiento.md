@@ -8,7 +8,7 @@ GitHub Actions con `.github/workflows/mantenimiento.yml`; lo manual se anota en 
 | Parte | Dónde está |
 |---|---|
 | Dominio | Por definir con el usuario (registrador y renovación automática) |
-| Código | Repositorio en GitHub por definir con el usuario (propuesta: `tatoo`). Rama `main` = producción |
+| Código | Repositorio en GitHub por definir con el usuario (propuesta: `tattoo`). Rama `main` = producción |
 | Publicación | Cloudflare Pages con `bash scripts/build-site.sh` → carpeta `dist` |
 | Base de datos y cuentas | Supabase (proyecto por crear; región más cercana a Colombia) |
 | Correos | Brevo (avisos de citas nuevas a la artista) |

@@ -1,4 +1,4 @@
-# tatoo (nombre provisional)
+# tattoo
 
 Sitio web de un estudio de tatuajes en casa en Barranquilla (Colombia): galería de trabajos, servicios (tatuaje, maquillaje permanente, cubrir tatuajes, diseño a medida y borrado), precios, blog y pedidos de cita para mayores de 18 años. Diseño basado en la plantilla DarkInk, reconstruido con código propio (ver `docs/referencia-diseno.md`).
 
