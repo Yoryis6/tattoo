@@ -1,6 +1,6 @@
 # Arquitectura del sistema — «tatoo» (nombre provisional)
 
-Resumen corto para orientarse. La fuente completa y obligatoria es `CLAUDE.md` (y su copia `AGENTS.md`); si algo de aquí no coincide, manda `CLAUDE.md`.
+Resumen corto para orientarse. La fuente completa y obligatoria es `CLAUDE.md`; si algo de aquí no coincide, manda `CLAUDE.md`.
 
 ## Qué es
 Sitio web del estudio de tatuajes en casa de una artista de Barranquilla: muestra sus trabajos, servicios, precios y blog, y recibe pedidos de cita de personas mayores de 18 años. El diseño reproduce la plantilla DarkInk con código propio (`docs/referencia-diseno.md`).

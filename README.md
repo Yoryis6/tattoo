@@ -14,7 +14,7 @@ Sitio web de un estudio de tatuajes en casa en Barranquilla (Colombia): galería
 | `tests/` | Pruebas automáticas de Python |
 | `docs/` | Mantenimiento, pruebas de seguridad y ficha del diseño (`referencia-diseno.md`) |
 | `_headers`, `_redirects`, `robots.txt` | Seguridad, redirecciones y buscadores |
-| `CLAUDE.md` / `AGENTS.md` | Reglas para Claude Code y Codex |
+| `CLAUDE.md` | Reglas para Claude Code |
 | `.claude/` | Protecciones y habilidades de Claude Code |
 | `.github/` | Mantenimiento automático y Dependabot |
 

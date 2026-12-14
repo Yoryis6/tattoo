@@ -24,7 +24,7 @@ Una vez que yo responda, propone cómo quedaría la **Sección 2** y espera mi c
 3. Completa `.claude/hooks/proteger.py` (listas `ARCHIVOS` y `PATRONES`) con lo que no se edita a mano en este proyecto (exportados, generados por scripts, documentos internos, logos originales, decisiones del usuario). Los secretos (`.env`, `CUENTAS*.md`) ya están protegidos hasta para leer.
 4. En `supabase/tests/permisos.sql` llena la lista de formularios públicos y de políticas abiertas permitidas, y escribe las pruebas de cada tabla (hay un ejemplo).
 5. Llena `.claude/arquitectura.md`, `README.md`, la ficha de `docs/mantenimiento.md` y `.well-known/security.txt`.
-6. Sincroniza `AGENTS.md` (sección 2.1, «Sincronizar AGENTS.md») y muéstrame la lista de archivos cambiados **antes** del commit.
+6. Muéstrame la lista de archivos cambiados **antes** del commit.
 
 ---
 
@@ -90,7 +90,7 @@ Una vez que yo responda, propone cómo quedaría la **Sección 2** y espera mi c
 
 ## 2.1 REGLAS FIJAS (aprendidas en Infinity Systems y en la Iglesia Roca de Salvación; valen para todo proyecto)
 - **Idioma:** todo lo que ve el usuario final y todas las respuestas, en español y sin palabras en inglés (los comandos y palabras clave de programación se dejan tal cual).
-- **Sincronizar AGENTS.md:** `AGENTS.md` es copia de este archivo para Codex. Después de cada cambio aquí, ejecutar `bash scripts/sincronizar-agentes.sh` (o `powershell -File scripts/sincronizar-agentes.ps1` en Windows). Cada decisión del usuario se anota en este archivo con su fecha.
+- **Decisiones del usuario:** cada decisión del usuario se anota en este archivo con su fecha (sección 2.2).
 - **Flujo de trabajo:** el asistente también sube cambios al repositorio, así que siempre se ejecuta `git pull` antes de modificar algo en el PC. Cada commit dice en español qué cambió y por qué.
 - **Archivo de cuentas:** el usuario guarda sus cuentas y contraseñas en `CUENTAS*.md` (está en `.gitignore`). Claude **nunca** lo abre, lo lee, lo copia ni lo cambia; la protección de `.claude/` lo bloquea. Tampoco se piden ni se escriben contraseñas en el chat.
 - **Archivos que no se editan a mano:** los exportados por herramientas (Wix u otras), los que genera un script y `dist/`. Se cambia el origen (el script o el archivo de ajustes) y se vuelve a generar. `.claude/hooks/proteger.py` lo hace cumplir.
@@ -132,6 +132,7 @@ Una vez que yo responda, propone cómo quedaría la **Sección 2** y espera mi c
   - 2026-12-13: panel colores: validación HEX en cliente + check contraste en BD (función SQL) + aviso si ratio < 4.5:1.
   - 2026-12-13: **encabezados de rol obligatorios en todas las respuestas** (sección 5 actualizada): cada respuesta empieza con el rol correspondiente (Dueño del producto, Líder técnico, Desarrollador, Diseñador y redactor, Probador de calidad, Publicación y buscadores); al final de cada archivo el Probador de calidad revisa 3–5 líneas contra `docs/referencia-diseno.md`, sin datos inventados, sin dirección, sin inglés visible, funcional en celular.
   - 2026-12-13: claves de Supabase: en el navegador se usará la nueva clave **publishable** (`sb_publishable_...`, reemplaza a `anon`); la `service_role` y las nuevas claves secretas (`sb_secret_...`) van solo en los secretos (confirmado con la documentación actual de Supabase).
+  - 2026-12-14: **solo Claude Code**: el usuario no trabaja con Codex. Se quitaron `AGENTS.md`, `scripts/sincronizar-agentes.sh` y `.ps1`, las carpetas `.agents/` y `.codex/` y sus menciones; `.agents/` y `.codex/` quedan en `.gitignore` para que no vuelvan a aparecer.
   - 2026-12-13: **herramientas del kit** (sección 7): context7 antes de escribir código con librerías externas, serena para buscar funciones y referencias, playwright para probar las páginas y revisar la consola, y la habilidad `revision-codigo` antes de cada commit, con `/code-review` como segunda revisión opcional; si una herramienta no está disponible, se usa Grep, Read o búsqueda web y se avisa en la respuesta.
 
 ---
@@ -205,4 +206,3 @@ Al terminar cada archivo, el **🧪 [Probador de calidad]** revisa en 3 a 5 lín
 - **playwright:** usarlo para probar las páginas en el navegador y revisar la consola.
 - **Revisión antes de cada commit:** se usa la habilidad `revision-codigo` del proyecto; `/code-review` es una segunda revisión opcional.
 - Si una herramienta no está disponible, usa Grep, Read o búsqueda web y avísalo en la respuesta.
-- Si tu agente no tiene estas herramientas (por ejemplo Codex), usa las equivalentes que tengas.
