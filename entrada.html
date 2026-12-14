@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Entrada del blog del estudio de tatuajes en Barranquilla.">
+  <meta name="theme-color" content="#1b1b1b">
+  <meta name="robots" content="noindex">
+  <title>Entrada del blog — Ink by Mery Tattoo, Barranquilla</title>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Entrada del blog — Ink by Mery Tattoo, Barranquilla">
+  <meta property="og:description" content="Entrada del blog del estudio de tatuajes en Barranquilla.">
+
+  <link rel="icon" type="image/svg+xml" href="/public/img/favicon.svg">
+
+  <link rel="preload" href="/public/fonts/montserrat/Montserrat-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/public/css/design-system.css?v=3">
+  <link rel="stylesheet" href="/public/css/components.css?v=7">
+  <link rel="stylesheet" href="/public/css/pages/interiores.css?v=2">
+</head>
+<body>
+
+  <!-- Pantalla de carga (solo CSS; se oculta sola) -->
+  <div class="cargador" aria-hidden="true">
+    <span class="logo"><span class="logo__nombre"><span class="logo__a">Ink</span> <span class="logo__b">by Mery</span></span><span class="logo__sub">Tattoo</span></span>
+    <span class="cargador__barra"></span>
+  </div>
+
+  <!-- Líneas guía verticales de toda la página -->
+  <div class="guias" aria-hidden="true"><div class="container"></div></div>
+
+  <!-- Encabezado fijo: solo logo y botón del menú (DarkInk) -->
+  <header class="header">
+    <div class="container header__inner">
+      <!-- Nombre del estudio mientras la artista confirma el definitivo (2026-12-14) -->
+      <a href="/index.html" class="logo" aria-label="Ink by Mery Tattoo, ir al inicio"><span class="logo__nombre"><span class="logo__a">Ink</span> <span class="logo__b">by Mery</span></span><span class="logo__sub">Tattoo</span></a>
+      <button class="menu-boton" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="side-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Menú lateral -->
+  <div id="side-menu" class="side-menu" role="dialog" aria-modal="true" aria-label="Menú" hidden>
+    <div class="side-menu__fondo"></div>
+    <div class="side-menu__panel">
+      <button class="side-menu__cerrar" type="button" aria-label="Cerrar menú">✕</button>
+      <nav aria-label="Navegación principal">
+        <ul class="side-menu__lista">
+          <li><a class="side-menu__enlace" href="/index.html">Inicio</a></li>
+          <li><a class="side-menu__enlace" href="/sobre-mi.html">Sobre mí</a></li>
+          <li><a class="side-menu__enlace" href="/servicios.html">Servicios</a></li>
+          <li><a class="side-menu__enlace" href="/galeria.html">Galería</a></li>
+          <li><a class="side-menu__enlace" href="/precios.html">Precios</a></li>
+          <li><a class="side-menu__enlace" href="/blog.html" aria-current="page">Blog</a></li>
+          <li><a class="side-menu__enlace" href="/preguntas.html">Preguntas y cuidados</a></li>
+          <li><a class="side-menu__enlace" href="/cita.html">Pide tu cita</a></li>
+          <li><a class="side-menu__enlace" href="/contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <main id="contenido">
+    <!-- Encabezado interno (ficha 5.2): franja de datos, título, foto y ruta -->
+    <section class="cabecera-interna" aria-labelledby="pagina-titulo">
+      <div class="container">
+        <dl class="franja-datos">
+          <div><dt>WhatsApp:</dt><dd><a href="https://wa.me/573205646081?text=Hola%20Mery%2C%20vengo%20de%20la%20p%C3%A1gina%20web" target="_blank" rel="noopener">320 564 6081</a></dd></div>
+          <div><dt>Horario:</dt><dd>Lun. a vie. 9 a. m. a 6 p. m. · Sáb. 10 a. m. a 4 p. m.</dd></div>
+        </dl>
+        <div class="cabecera-interna__rejilla">
+          <div>
+            <h1 id="pagina-titulo" class="cabecera-interna__titulo">Blog</h1>
+            <nav class="ruta" aria-label="Ruta de navegación">
+              <ol>
+                <li><a href="/index.html">Inicio</a></li>
+                <li><a href="/blog.html">Blog</a></li>
+                <li><span aria-current="page">Entrada</span></li>
+              </ol>
+            </nav>
+          </div>
+          <div class="cabecera-interna__foto" aria-hidden="true">
+            <img src="/public/img/provisional/estudio-1.jpg" alt="" width="440" height="640">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Entrada (ficha 5.5). En la Fase 3 se carga desde Supabase según la dirección. -->
+    <section class="seccion" aria-labelledby="entrada-titulo">
+      <div class="container">
+        <h2 id="entrada-titulo" class="section__title">Entrada no disponible</h2>
+        <div class="blog-vacio">
+          <p>Esta entrada todavía no existe o ya no está publicada.</p>
+          <a class="enlace-flecha" href="/blog.html">Volver al blog</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página (DarkInk: logo y menú en una fila; debajo los derechos) -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__fila">
+        <a href="/index.html" class="logo" aria-label="Ink by Mery Tattoo, ir al inicio"><span class="logo__nombre"><span class="logo__a">Ink</span> <span class="logo__b">by Mery</span></span><span class="logo__sub">Tattoo</span></a>
+        <nav aria-label="Enlaces del pie">
+          <ul class="footer__menu">
+            <li><a href="/index.html">Inicio</a></li>
+            <li><a href="/sobre-mi.html">Sobre mí</a></li>
+            <li><a href="/servicios.html">Servicios</a></li>
+            <li><a href="/galeria.html">Galería</a></li>
+            <li><a href="/blog.html" aria-current="page">Blog</a></li>
+            <li><a href="/cita.html">Pide tu cita</a></li>
+            <li><a href="/contacto.html">Contacto</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer__abajo">© <span id="anio">2026</span> Ink by Mery Tattoo · Barranquilla, Colombia · <a href="/privacidad.html">Política de privacidad</a> · <a href="/consentimiento.html">Consentimiento informado</a></p>
+    </div>
+  </footer>
+
+  <!-- Botón fijo de WhatsApp (segunda opción para pedir cita; número del Instagram de la artista) -->
+  <a class="whatsapp-flotante" href="https://wa.me/573205646081?text=Hola%20Mery%2C%20vengo%20de%20la%20p%C3%A1gina%20web" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8.3 19z"></path><path d="M9.2 8.6c0 3.4 2.8 6.2 6.2 6.2l.9-1.5-1.9-1-.9.8a4.8 4.8 0 0 1-2.6-2.6l.8-.9-1-1.9z"></path></svg>
+  </a>
+
+  <button class="scroll-top" type="button" aria-label="Volver arriba">↑</button>
+
+  <script src="/public/js/app.js?v=9" defer></script>
+</body>
+</html>

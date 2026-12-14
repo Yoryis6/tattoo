@@ -23,10 +23,10 @@ Revisa los archivos nuevos o cambiados (`git diff` y `git status`) en este orden
    - Se cumplen las «Reglas de Negocio Críticas» de `CLAUDE.md` (sección 2).
    - Los formularios validan en el navegador y en el servidor y evitan el doble clic.
 4. **Interfaz**
-   - Todos los textos visibles en español, sin palabras en inglés.
+   - Todos los textos visibles en español; las palabras en inglés solo si son términos que usa el cliente (su marca o estilos como «Fine line»), escritos tal cual.
    - Se respeta la paleta y las tipografías de `CLAUDE.md`.
    - Se ve bien en computador y en celular (por debajo de 1024px).
 5. **Documentación**
-   - `CLAUDE.md` describe el cambio y `AGENTS.md` quedó sincronizado (`scripts/sincronizar-agentes`).
+   - `CLAUDE.md` describe el cambio (y anota con fecha las decisiones del usuario).
 6. **Reporte final**
    - Primero los errores graves, luego las mejoras, cada uno con ruta del archivo y número de línea, en español sencillo.

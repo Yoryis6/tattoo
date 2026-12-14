@@ -8,7 +8,7 @@ GitHub Actions con `.github/workflows/mantenimiento.yml`; lo manual se anota en 
 | Parte | Dónde está |
 |---|---|
 | Dominio | Por definir con el usuario (registrador y renovación automática) |
-| Código | Repositorio en GitHub por definir con el usuario (propuesta: `tatoo`). Rama `main` = producción |
+| Código | Repositorio en GitHub: https://github.com/Yoryis6/tattoo (privado). Rama `main` = producción |
 | Publicación | Cloudflare Pages con `bash scripts/build-site.sh` → carpeta `dist` |
 | Base de datos y cuentas | Supabase (proyecto por crear; región más cercana a Colombia) |
 | Correos | Brevo (avisos de citas nuevas a la artista) |
@@ -23,7 +23,7 @@ GitHub Actions con `.github/workflows/mantenimiento.yml`; lo manual se anota en 
 5. Toda tabla nueva lleva RLS y se agrega su prueba en `supabase/tests/permisos.sql`.
 6. Si se agrega un servicio externo, se suma a la CSP de `_headers`.
 7. Si una publicación falla, se vuelve a la anterior: Cloudflare Pages (Deployments → la anterior → Rollback) o Vercel (Deployments → la anterior → Promote to Production).
-8. Todo cambio respeta `CLAUDE.md` y `AGENTS.md`.
+8. Todo cambio respeta `CLAUDE.md`.
 
 ## 3. Qué hace el proceso automático
 

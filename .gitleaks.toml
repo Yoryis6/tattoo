@@ -1,7 +1,7 @@
 # Configuración de Gitleaks (búsqueda de claves filtradas en el historial de git).
 # Usa todas las reglas normales y solo excluye falsos positivos ya revisados.
 # Cada excepción nueva se revisa a mano y se anota en docs/mantenimiento.md («Falsos positivos»).
-title = "tatoo"
+title = "tattoo"
 
 [extend]
 useDefault = true

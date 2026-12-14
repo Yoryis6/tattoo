@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Ícono PROVISIONAL (2026-12-13): cuadrado oscuro con una «T» blanca y una franja roja
+       diagonal, siguiendo el logo de dos tonos de DarkInk. Se reemplaza cuando exista el logo. -->
+  <rect width="64" height="64" fill="#1b1b1b"/>
+  <path d="M14 14h36v9H37v27h-10V23H14z" fill="#ffffff"/>
+  <path d="M8 46 56 30v7L8 53z" fill="#f13f3f"/>
+</svg>

@@ -1,0 +1,498 @@
+/* ============================================================
+   INTERIORES.CSS — Páginas internas: Sobre mí, Servicios, Galería, Precios,
+   Blog, Entrada, Preguntas, Contacto, Privacidad y 404.
+   Sigue docs/referencia-diseno.md, secciones 5.2 a 5.9 (DarkInk). Un solo archivo
+   para todas porque comparten casi todo y así el navegador lo descarga una vez.
+   El encabezado interno, formularios, servicios y galería están en components.css.
+   ============================================================ */
+
+/* -------- 1. BASE DE SECCIÓN -------- */
+.seccion {
+  position: relative;
+  padding: var(--space-section-lg) 0;
+}
+
+/* Sección con fondo de bloque (#202020) para separar, como las franjas de DarkInk. */
+.seccion--bloque {
+  background: var(--color-bg-block-1);
+}
+
+.seccion .section__title {
+  margin-bottom: 24px;
+}
+
+/* Dos columnas desde 992 px (ficha 5.2 «Quiénes somos», 5.3 «Por qué elegirnos»). */
+.dos-columnas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+@media (min-width: 992px) {
+  .dos-columnas {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.foto-bn {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  filter: grayscale(1); /* fotos en blanco y negro, como DarkInk */
+}
+
+.texto-columna > p {
+  max-width: 540px;
+}
+
+.texto-columna .big {
+  margin-bottom: 18px;
+}
+
+.texto-columna .boton {
+  margin-top: 16px;
+}
+
+/* -------- 2. DATOS CON ÍCONO (ficha 5.2: «Horario» y «Ubicación») -------- */
+.datos-icono {
+  display: grid;
+  gap: 24px;
+  margin: 30px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.datos-icono li {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 4px 16px;
+}
+
+.datos-icono__icono {
+  grid-row: span 2;
+  width: 32px;
+  height: 32px;
+  color: var(--color-accent); /* ícono decorativo */
+}
+
+.datos-icono__titulo {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-text-primary);
+}
+
+.datos-icono__texto {
+  margin: 0;
+  font-size: 15px;
+}
+
+/* -------- 3. FRANJA «PIDE TU CITA» al final de varias páginas -------- */
+.franja-cita {
+  text-align: center;
+}
+
+.franja-cita h2 {
+  margin-bottom: 14px;
+}
+
+.franja-cita p {
+  max-width: 560px;
+  margin: 0 auto 28px;
+}
+
+/* -------- 4. SERVICIOS EN 3 COLUMNAS (ficha 5.3) -------- */
+.servicios-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 44px 40px;
+  margin: 20px 0 0;
+  padding: 0 0 0 25px;
+  list-style: none;
+}
+
+.servicios-3__ultimo {
+  display: flex;
+  align-items: center;
+}
+
+@media (min-width: 576px) {
+  .servicios-3 { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 992px) {
+  .servicios-3 { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 991px) {
+  .servicios-3 { padding-left: 0; }
+}
+
+/* -------- 5. BLOQUE «VISÍTANOS / PRECIOS» (ficha 3.10) --------
+   Recuadro con borde rojo fino a la izquierda, foto vertical en B/N que sobresale
+   y bloque rojo macizo con los precios «desde» a la derecha. */
+.visitanos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px;
+  align-items: center;
+}
+
+.visitanos__horario {
+  padding: 40px 36px;
+  border: 1px solid var(--color-accent); /* borde decorativo */
+}
+
+.visitanos__horario h2,
+.visitanos__precios h2 {
+  margin: 0 0 22px;
+  font-size: 28px;
+}
+
+.visitanos__horario dl {
+  margin: 0 0 26px;
+}
+
+.visitanos__horario dt {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  color: var(--color-text-primary);
+}
+
+.visitanos__horario dd {
+  margin: 2px 0 14px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-text-muted);
+}
+
+.visitanos__foto img {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  margin: 0 auto;
+  filter: grayscale(1);
+}
+
+/* Bloque rojo macizo: fondo del rojo de botones (#dc3131) para que el texto blanco
+   cumpla 4,64:1; el #f13f3f original con blanco solo daba 3,8:1. */
+.visitanos__precios {
+  padding: 40px 36px;
+  color: #ffffff;
+  background: var(--color-btn-bg);
+}
+
+.visitanos__precios ul {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.visitanos__precios li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  padding-bottom: 10px;
+}
+
+.visitanos__precios strong {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (min-width: 992px) {
+  .visitanos {
+    grid-template-columns: 1fr 0.8fr 1fr;
+    gap: 0;
+  }
+  .visitanos__foto img {
+    max-width: none;
+    margin: -40px 0; /* sobresale por arriba y por abajo, como DarkInk */
+    position: relative;
+    z-index: 1;
+  }
+}
+
+/* -------- 6. GALERÍA EN MOSAICO CON FILTROS (ficha 5.4) -------- */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin: 0 0 30px;
+  padding: 0 0 0 25px;
+  list-style: none;
+}
+
+.filtros__boton {
+  padding: 6px 0;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: var(--ls-menu);
+  color: var(--color-text-primary);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  cursor: pointer;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.filtros__boton:hover,
+.filtros__boton[aria-pressed="true"] {
+  color: var(--color-text-accent);
+  border-bottom-color: var(--color-accent);
+}
+
+.filtros__aviso {
+  min-height: 1.5em;
+  margin: 0 0 20px;
+  padding-left: 25px;
+  font-size: 14px;
+}
+
+/* Mosaico a todo el ancho sin espacios entre fotos; algunas ocupan dos filas
+   para dar las alturas distintas de DarkInk («adoquines»). */
+.mosaico {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: 200px;
+  grid-auto-flow: dense;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mosaico__elemento--alto {
+  grid-row: span 2;
+}
+
+.mosaico .foto-galeria,
+.mosaico .foto-galeria img {
+  height: 100%;
+}
+
+.mosaico .foto-galeria img {
+  aspect-ratio: auto;
+}
+
+/* 2 columnas hasta 1200 px y 5 desde ahí: con 4 fotos altas y 2 bajas (10 celdas) la rejilla
+   queda completa en ambos casos; con 3 columnas sobraban huecos. */
+@media (min-width: 768px) {
+  .mosaico { grid-auto-rows: 260px; }
+}
+
+@media (min-width: 1200px) {
+  .mosaico { grid-template-columns: repeat(5, 1fr); grid-auto-rows: 260px; }
+}
+
+@media (max-width: 991px) {
+  .filtros,
+  .filtros__aviso { padding-left: 0; }
+}
+
+/* -------- 7. LISTA CLÁSICA DE PRECIOS (ficha 3.10 y 5.7) -------- */
+.precios-lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.precios-lista li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.precios-lista__nombre {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-text-primary);
+}
+
+.precios-lista__detalle {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--color-text-subtle);
+}
+
+/* Precio en rojo grande a la derecha: rojo de texto AA (#f25050). */
+.precios-lista__valor {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  text-align: right;
+  color: var(--color-text-accent);
+}
+
+.precios-nota {
+  margin: 24px 0 0;
+  font-size: 14px;
+}
+
+/* -------- 8. BLOG (ficha 5.5) -------- */
+.blog-vacio {
+  max-width: 640px;
+  padding: 40px 36px;
+  border: 1px solid var(--color-divider);
+}
+
+.blog-vacio p:last-child {
+  margin-bottom: 0;
+}
+
+/* -------- 9. PREGUNTAS FRECUENTES (acordeón nativo <details>, sin JavaScript) -------- */
+.preguntas {
+  max-width: 860px;
+  margin: 0;
+  padding: 0 0 0 25px;
+  list-style: none;
+}
+
+.pregunta {
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.pregunta summary {
+  position: relative;
+  padding: 20px 40px 20px 0;
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  list-style: none;
+}
+
+.pregunta summary::-webkit-details-marker {
+  display: none;
+}
+
+/* «+» rojo a la derecha que gira a «×» al abrir. */
+.pregunta summary::after {
+  content: '+';
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--color-accent);
+  transform: translateY(-50%);
+  transition: transform 0.3s ease;
+}
+
+.pregunta[open] summary::after {
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.pregunta summary:hover {
+  color: var(--color-text-accent);
+}
+
+.pregunta__respuesta {
+  padding: 0 40px 22px 0;
+}
+
+.pregunta__respuesta p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 991px) {
+  .preguntas { padding-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pregunta summary::after { transition: none; }
+}
+
+/* -------- 10. CONTACTO (ficha 5.8, sin mapa) -------- */
+.contacto__formulario .formulario {
+  max-width: 520px;
+}
+
+/* -------- 11. TEXTO LEGAL (Política de privacidad, ficha 5.9) -------- */
+.texto-legal {
+  max-width: 820px;
+  padding-left: 25px;
+}
+
+.texto-legal h2 {
+  margin: 44px 0 14px;
+  font-size: 22px;
+}
+
+.texto-legal h2:first-child {
+  margin-top: 0;
+}
+
+.texto-legal ul {
+  margin: 0 0 16px;
+  padding-left: 22px;
+}
+
+.texto-legal li {
+  margin-bottom: 8px;
+}
+
+.texto-legal strong {
+  color: var(--color-text-primary);
+}
+
+@media (max-width: 991px) {
+  .texto-legal { padding-left: 0; }
+}
+
+/* -------- 12. PÁGINA 404 (ficha 5.9) -------- */
+.error-404 {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 15px;
+  text-align: center;
+}
+
+.error-404__logo {
+  margin-bottom: 50px;
+}
+
+.error-404__subtitulo {
+  margin: 0 0 10px;
+  font-size: 22px;
+}
+
+/* «404» rojo gigantesco: texto enorme, el acento cumple 3:1 para texto grande. */
+.error-404__numero {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(120px, 28vw, 300px);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-accent);
+}
+
+.error-404__texto {
+  max-width: 460px;
+  margin: 10px 0 30px;
+}

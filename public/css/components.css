@@ -1,0 +1,1003 @@
+/* ============================================================
+   COMPONENTS.CSS — Piezas compartidas por todas las páginas
+   Reescrito el 2026-12-13 para seguir docs/referencia-diseno.md (DarkInk), sección 3.
+   1. Pantalla de carga        6. Formularios
+   2. Encabezado y logo        7. Visor de fotos
+   3. Menú lateral             8. Pie de página
+   4. Botones y enlaces        9. Volver arriba
+   5. Apariciones al bajar
+   ============================================================ */
+
+/* El contenido va encima de las líneas guía (.guias, z-index 0). */
+main,
+.footer {
+  position: relative;
+  z-index: var(--z-base);
+}
+
+/* -------- 1. PANTALLA DE CARGA (ficha 3.2) --------
+   Logo centrado y barra que se llena de rojo sobre blanco. Funciona SOLO con CSS: se oculta
+   sola a los 1,1 s aunque el JavaScript falle, así nunca tapa la página (cuida Lighthouse). */
+.cargador {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-loader);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: var(--color-bg-base);
+  pointer-events: none;
+  animation: cargador-salir 0.4s ease 1.1s forwards;
+}
+
+.cargador__barra {
+  width: 160px;
+  height: 6px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.cargador__barra::before {
+  content: '';
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--color-accent);
+  animation: cargador-llenar 0.9s ease-out forwards;
+}
+
+@keyframes cargador-llenar {
+  to { width: 100%; }
+}
+
+@keyframes cargador-salir {
+  to { opacity: 0; visibility: hidden; }
+}
+
+/* «Reducir movimiento»: sin pantalla de carga. */
+@media (prefers-reduced-motion: reduce) {
+  .cargador { display: none; }
+}
+
+/* -------- 2. ENCABEZADO FIJO Y LOGO (ficha 3.1 y 3.3) -------- */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-header);
+  height: 70px;
+  display: flex;
+  align-items: center;
+  background: transparent; /* transparente sobre la portada */
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Al bajar, app.js pone .header--solido: fondo #202020 y sombra suave (DarkInk). */
+.header--solido {
+  background: var(--color-bg-block-1);
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+/* Logo de dos tonos: primera parte blanca con un corte diagonal rojo abajo, segunda parte
+   roja (misma lógica que DarkInk). Nombre del estudio «Ink by Mery» con «Tattoo» debajo
+   (2026-12-14, mientras la artista confirma el definitivo). */
+.logo {
+  display: inline-flex;
+  flex-direction: column; /* «Tattoo» va en una segunda línea, debajo del nombre */
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+}
+
+.logo:hover {
+  color: var(--color-text-primary);
+}
+
+.logo__a {
+  background: linear-gradient(168deg, #ffffff 0 66%, var(--color-accent) 66% 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.logo__b {
+  color: var(--color-accent);
+}
+
+/* Segunda línea del logo: «Tattoo» pequeño, espaciado y en gris claro, para que el nombre
+   siga siendo lo principal (pedido del usuario, 2026-12-14). */
+.logo__sub {
+  margin-top: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.6em;
+  color: var(--color-text-muted);
+}
+
+/* Botón del menú: tres rayas rojas de distinto largo (DarkInk). */
+.menu-boton {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  justify-content: center;
+  padding: 0 4px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.menu-boton span {
+  display: block;
+  height: 2px;
+  background: var(--color-accent);
+  transition: width 0.3s ease;
+}
+
+.menu-boton span:nth-child(1) { width: 32px; }
+.menu-boton span:nth-child(2) { width: 22px; }
+.menu-boton span:nth-child(3) { width: 28px; }
+
+.menu-boton:hover span { width: 32px; }
+
+/* -------- 3. MENÚ LATERAL (ficha 3.3) --------
+   Panel de 330 px que entra desde la derecha (0,5 s, cubic-bezier(0.4,0,0.2,1), 0,1 s de
+   retraso), fondo #202020, 125 px arriba. El estado abierto es la clase .is-open que pone
+   app.js después de quitar «hidden» (si no, no hay animación). */
+.side-menu {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-menu);
+}
+
+.side-menu[hidden] {
+  display: none;
+}
+
+.side-menu__fondo {
+  position: absolute;
+  inset: 0;
+  background: var(--color-overlay);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.side-menu__panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 330px;
+  max-width: 100%;
+  padding: 125px 0 40px;
+  overflow-y: auto;  /* en celulares bajitos se puede desplazar y se ve todo */
+  background: var(--color-bg-block-1);
+  transform: translateX(100%);
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.1s;
+}
+
+.side-menu.is-open .side-menu__fondo { opacity: 1; }
+.side-menu.is-open .side-menu__panel { transform: translateX(0); }
+
+.side-menu__cerrar {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 0;
+  color: var(--color-accent);
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.side-menu__lista {
+  list-style: none;
+  border-top: 1px solid var(--color-divider);
+}
+
+.side-menu__lista li {
+  border-bottom: 1px solid var(--color-divider); /* separador de 1 px entre opciones */
+}
+
+.side-menu__enlace {
+  display: block;
+  padding: 19px 30px 19px 40px;
+  font-family: var(--font-heading);
+  font-size: var(--fs-menu);
+  letter-spacing: var(--ls-menu);
+  color: var(--color-text-primary);
+  transition: color 0.3s ease-in-out;
+}
+
+/* Opción activa y al pasar el cursor: roja (rojo de texto, cumple AA sobre #202020). */
+.side-menu__enlace:hover,
+.side-menu__enlace[aria-current="page"] {
+  color: var(--color-text-accent);
+}
+
+@media (max-height: 640px) {
+  .side-menu__panel { padding-top: 80px; }
+  .side-menu__enlace { padding-top: 13px; padding-bottom: 13px; }
+}
+
+/* -------- 4. BOTONES Y ENLACES (ficha 3.4) --------
+   Botón principal de DarkInk: el bloque rojo cubre el 64 % del ancho; al pasar el cursor
+   se estira al 100 % (250 ms). El texto blanco cumple contraste sobre el rojo (#dc3131,
+   4,64:1) y sobre el fondo oscuro (17:1). */
+.boton {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 32px;
+  font-family: var(--font-heading);
+  font-size: var(--fs-btn);
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: var(--ls-btn);
+  text-transform: uppercase;
+  color: #ffffff;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.boton::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 64%;
+  height: 100%;
+  background: var(--color-btn-bg);
+  transition: width 250ms ease-in-out;
+}
+
+.boton:hover,
+.boton:focus-visible {
+  color: #ffffff;
+}
+
+.boton:hover::before,
+.boton:focus-visible::before {
+  width: 100%;
+}
+
+.boton--lg { padding: 16px 50px; }
+.boton--sm { padding: 6px 25px; font-size: var(--fs-btn-sm); }
+
+.boton[disabled] {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Enlace con flecha roja: «VER TODA LA GALERÍA →» */
+.enlace-flecha {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: var(--ls-btn);
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+}
+
+.enlace-flecha::after {
+  content: '→';
+  color: var(--color-text-accent);
+  font-size: 18px;
+  transition: transform 0.3s ease;
+}
+
+.enlace-flecha:hover {
+  color: var(--color-text-primary);
+}
+
+.enlace-flecha:hover::after {
+  transform: translateX(4px);
+}
+
+/* -------- 5. APARICIONES AL BAJAR (ficha 4) --------
+   Solo se esconden si app.js está activo (clase .con-js en <html>); sin JavaScript todo se ve. */
+.con-js .aparecer {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.con-js .aparecer--fundido {
+  transform: none; /* DarkInk: las fotos grandes solo se funden (fadeIn) */
+}
+
+.con-js .aparecer.visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .con-js .aparecer {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* -------- 6. FORMULARIOS (ficha 3.5) -------- */
+.formulario {
+  display: grid;
+  gap: 16px;
+}
+
+.campo {
+  position: relative;
+}
+
+.campo__icono {
+  position: absolute;
+  top: 15px;
+  left: 16px;
+  width: 20px;
+  height: 20px;
+  color: var(--color-accent);
+  pointer-events: none;
+}
+
+.campo__control {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 19px 12px 48px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 24px;
+  color: var(--color-text-primary);
+  background: transparent;
+  border: 1px solid var(--color-border-field);
+  border-radius: 0;
+  transition: border-color 0.3s ease;
+}
+
+.campo__control::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+textarea.campo__control {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.campo__control:focus {
+  outline: none;
+  border-color: var(--color-text-accent);
+}
+
+.campo__control[aria-invalid="true"] {
+  border-color: var(--color-text-accent);
+}
+
+.campo__error {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--color-text-accent);
+}
+
+.casilla {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 14px;
+  color: var(--color-text-body);
+}
+
+.casilla input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: var(--color-btn-bg);
+}
+
+.casilla a {
+  color: var(--color-text-primary);
+  text-decoration: underline;
+}
+
+.formulario__estado {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-text-primary);
+}
+
+/* -------- 7. VISOR DE FOTOS (ficha 3.9) -------- */
+.visor {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  background: rgba(10, 10, 10, 0.95);
+  border: 0;
+}
+
+.visor::backdrop {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.visor__contenido {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 70px;
+}
+
+.visor__imagen {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.visor__titulo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18px;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-heading);
+  color: var(--color-text-primary);
+}
+
+.visor__boton {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: #ffffff;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.visor__boton:hover { color: var(--color-text-accent); }
+.visor__boton--cerrar { top: 12px; right: 12px; }
+.visor__boton--anterior { left: 10px; top: 50%; transform: translateY(-50%); }
+.visor__boton--siguiente { right: 10px; top: 50%; transform: translateY(-50%); }
+
+/* -------- 8. PIE DE PÁGINA (ficha 3.11) --------
+   Fila con logo y menú horizontal; debajo, centrado, los derechos y la privacidad. */
+.footer {
+  padding: 40px 0 30px;
+  background: var(--color-bg-block-2);
+}
+
+.footer__fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.footer__menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 44px;
+  list-style: none;
+}
+
+.footer__menu a {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  color: var(--color-text-primary);
+}
+
+.footer__menu a:hover,
+.footer__menu a[aria-current="page"] {
+  color: var(--color-text-accent);
+}
+
+.footer__abajo {
+  margin: 36px 0 0;
+  text-align: center;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  color: var(--color-text-subtle);
+}
+
+.footer__abajo a {
+  color: var(--color-text-body);
+}
+
+@media (max-width: 991px) {
+  .footer__fila {
+    flex-direction: column;
+    text-align: center;
+  }
+  .footer__menu {
+    justify-content: center;
+    gap: 10px 24px;
+  }
+}
+
+/* -------- 9. VOLVER ARRIBA (ficha 3.4) --------
+   Cuadrado rojo de 50 × 50 px a 15 px de la esquina; aparece al bajar (clase .visible). */
+.scroll-top {
+  position: fixed;
+  right: 15px;
+  bottom: 15px;
+  z-index: var(--z-sticky);
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: #ffffff;
+  background: var(--color-btn-bg);
+  border: 0;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden; /* oculto también para el teclado mientras no se ve */
+  transition: opacity 0.3s ease, visibility 0.3s ease, background-color 0.3s ease;
+}
+
+.scroll-top.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.scroll-top:hover {
+  background: var(--color-btn-bg-hover);
+}
+
+/* Botón fijo de WhatsApp (2026-12-14): siempre visible, encima de «Volver arriba» (15 px de
+   margen + 50 px del botón + 10 px de separación). Usa el rojo de botones y no el verde de
+   WhatsApp para respetar la paleta; el ícono y su nombre accesible lo identifican. */
+.whatsapp-flotante {
+  position: fixed;
+  right: 15px;
+  bottom: 75px;
+  z-index: var(--z-sticky);
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background: var(--color-btn-bg);
+}
+
+.whatsapp-flotante:hover,
+.whatsapp-flotante:focus-visible {
+  color: #ffffff;
+  background: var(--color-btn-bg-hover);
+}
+
+.whatsapp-flotante svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* -------- 10. ENCABEZADO DE PÁGINAS INTERNAS (ficha 5.2) --------
+   Franja de datos arriba, título grande a la izquierda, foto en blanco y negro a la derecha
+   y debajo la ruta «Inicio › Página» (la actual en rojo). Se repite en todas las internas. */
+.cabecera-interna {
+  position: relative;
+  z-index: 1;
+  padding: 70px 0 0; /* 70 px: alto del encabezado fijo, para que no tape la franja */
+  overflow: hidden;
+}
+
+/* Franja de datos (ficha 3.3): etiqueta en rojo y dato en blanco, 13 px. */
+.franja-datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 40px;
+  margin: 0;
+  padding: 12px 0 12px 25px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.franja-datos dt {
+  display: inline;
+  color: var(--color-text-accent);
+}
+
+.franja-datos dd {
+  display: inline;
+  margin-left: 6px;
+  color: var(--color-text-primary);
+}
+
+.cabecera-interna__rejilla {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: end;
+  gap: 30px;
+  padding: 60px 0 40px;
+}
+
+.cabecera-interna__titulo {
+  margin: 0;
+  padding-left: 25px; /* alineado con los títulos de sección */
+  font-size: var(--fs-h1);
+}
+
+/* Ruta de navegación: separador «›» gris y página actual en rojo de texto (AA). */
+.ruta {
+  margin-top: 18px;
+  padding-left: 25px;
+}
+
+.ruta ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: var(--ls-menu);
+}
+
+.ruta li + li::before {
+  content: '›';
+  margin-right: 6px;
+  color: var(--color-text-subtle);
+}
+
+.ruta a {
+  color: var(--color-text-primary);
+}
+
+.ruta a:hover {
+  color: var(--color-text-accent);
+}
+
+.ruta [aria-current="page"] {
+  color: var(--color-text-accent);
+}
+
+/* Foto a la derecha en blanco y negro; en celular se oculta para no empujar el contenido. */
+.cabecera-interna__foto img {
+  display: block;
+  width: 100%;
+  max-width: 470px;
+  height: 260px;
+  margin-left: auto;
+  object-fit: cover;
+  filter: grayscale(1);
+}
+
+@media (min-width: 992px) {
+  .cabecera-interna__rejilla {
+    grid-template-columns: 1fr 1fr;
+    padding: 80px 0 50px;
+  }
+}
+
+@media (max-width: 991px) {
+  .cabecera-interna__foto { display: none; }
+  .cabecera-interna__rejilla { padding: 40px 0 30px; }
+  .franja-datos { padding-left: 0; }
+  .cabecera-interna__titulo,
+  .ruta { padding-left: 16px; } /* igual que .section__title en celular */
+}
+
+/* -------- 11. CAMPOS EXTRA DEL FORMULARIO (ficha 3.5) --------
+   Listas desplegables con flecha a la derecha, fechas y archivo, con el mismo borde fino. */
+
+/* Formulario en 2 columnas desde 768 px (ficha 5.6); .campo--ancho ocupa la fila completa. */
+@media (min-width: 768px) {
+  .formulario--dos {
+    grid-template-columns: 1fr 1fr;
+  }
+  .formulario--dos .campo--ancho,
+  .formulario--dos .casilla,
+  .formulario--dos > .campo__error, /* aviso de una casilla: app.js lo pone justo después */
+  .formulario--dos > div:not(.campo),
+  .formulario--dos .formulario__estado,
+  .formulario--dos .formulario__nota {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Etiqueta visible pequeña sobre los campos que no se entienden solo con el texto guía
+   (fechas y archivo: el navegador no muestra el «placeholder» en ellos). */
+.campo__etiqueta {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: var(--ls-menu);
+  color: var(--color-text-muted);
+}
+
+.campo__etiqueta ~ .campo__icono {
+  top: calc(15px + 24px); /* baja el ícono lo que mide la etiqueta (6 + 18 px) */
+}
+
+/* Lista desplegable: se quita el estilo del sistema y se dibuja una flecha roja con dos bordes
+   girados (sin imagen extra), como la flecha a la derecha de DarkInk. */
+.campo--lista::after {
+  content: '';
+  position: absolute;
+  right: 20px;
+  top: 19px; /* centrada en el campo de 50 px aunque aparezca un aviso debajo */
+  width: 7px;
+  height: 7px;
+  border-right: 1px solid var(--color-accent);
+  border-bottom: 1px solid var(--color-accent);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+select.campo__control {
+  appearance: none;
+  padding-right: 44px;
+  cursor: pointer;
+}
+
+/* Mientras no se elige nada (opción vacía de una lista obligatoria) el texto se ve gris,
+   igual que el texto guía de los demás campos. */
+select.campo__control:invalid {
+  color: var(--color-text-muted);
+}
+
+/* Las opciones se pintan con los colores del sistema: fondo oscuro para que se lean. */
+select.campo__control option {
+  color: var(--color-text-primary);
+  background: var(--color-bg-block-1);
+}
+
+/* Fechas: «color-scheme: dark» pinta el calendario y su ícono en claro sobre el fondo oscuro. */
+input[type="date"].campo__control {
+  color-scheme: dark;
+}
+
+/* Archivo: el botón del sistema toma el estilo del botón pequeño DarkInk. */
+input[type="file"].campo__control {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+input[type="file"].campo__control::file-selector-button {
+  margin-right: 14px;
+  padding: 6px 16px;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: var(--ls-btn);
+  color: #ffffff;
+  background: var(--color-btn-bg);
+  border: 0;
+  cursor: pointer;
+}
+
+/* Nota pequeña bajo un campo o al final del formulario (formatos permitidos, avisos). */
+.formulario__nota {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--color-text-subtle);
+}
+
+/* -------- 12. RAYITA ROJA (ficha 2.4) --------
+   Pasó aquí desde pages/index.css porque la usan también las páginas internas. */
+/* Rayita roja horizontal de DarkInk (35 × 1 px) que une secciones sobre las líneas guía. */
+.rayita {
+  position: absolute;
+  width: 35px;
+  height: 1px;
+  background: var(--color-accent);
+  pointer-events: none;
+}
+
+@media (max-width: 991px) {
+  .rayita { display: none; }
+}
+
+/* -------- 13. FOTOS ESCALONADAS (ficha 5.1 punto 2 y 5.3) --------
+   Pasó aquí desde pages/index.css: la usan el inicio y Servicios. */
+/* Dos fotos verticales escalonadas (la segunda más abajo) y la palabra vertical en gris. */
+.estudio__fotos {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 25px;
+  align-items: start;
+}
+
+.estudio__fotos img {
+  width: 100%;
+  height: auto;
+}
+
+.estudio__fotos img:nth-child(2) {
+  margin-top: 35px;
+}
+
+.estudio__vertical {
+  align-self: end;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.estudio__vertical:hover {
+  color: var(--color-text-accent);
+}
+
+/* -------- 14. SERVICIO CON ÍCONO (ficha 3.7) --------
+   Pasó aquí desde pages/index.css: la usan el inicio y Servicios. */
+.servicio__cabeza {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+/* Ícono rojo de línea fina, sin caja (DarkInk). */
+.servicio__icono {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  color: var(--color-accent);
+}
+
+.servicio__titulo {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: 1px;
+  line-height: 1.3;
+}
+
+.servicio__texto {
+  margin: 0;
+  font-size: 15px;
+}
+
+/* -------- 15. ELEMENTO DE GALERÍA (ficha 3.9) --------
+   Pasó aquí desde pages/index.css: lo usan el carrusel del inicio y la página Galería. */
+/* Elemento de galería: al pasar el cursor la foto se aclara al 70 % y crece al 105 %;
+   aparece un marco blanco de 2 px a 20 px del borde, el título y el triángulo con «+». */
+.foto-galeria {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: #000000;
+  border: 0;
+  cursor: zoom-in;
+}
+
+.foto-galeria img {
+  width: 100%;
+  aspect-ratio: 25 / 16;
+  object-fit: cover;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.foto-galeria::before {
+  content: '';
+  position: absolute;
+  inset: 20px;
+  z-index: 2;
+  border: 2px solid #ffffff;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.foto-galeria__titulo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* Esquina: triángulo blanco cortado en diagonal con un «+» rojo. */
+.foto-galeria__mas {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2;
+  width: 66px;
+  height: 66px;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.foto-galeria__mas::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 33px;
+  right: -33px;
+  bottom: 0;
+  background: #ffffff;
+  transform: skewX(-45deg);
+}
+
+.foto-galeria__mas::before {
+  content: '+';
+  position: absolute;
+  right: 11px;
+  bottom: 7px;
+  z-index: 1;
+  font-size: 28px;
+  line-height: 28px;
+  color: var(--color-btn-bg);
+}
+
+.foto-galeria:hover img,
+.foto-galeria:focus-visible img {
+  opacity: 0.7;
+  transform: scale(1.05);
+}
+
+.foto-galeria:hover::before,
+.foto-galeria:hover .foto-galeria__titulo,
+.foto-galeria:hover .foto-galeria__mas,
+.foto-galeria:focus-visible::before,
+.foto-galeria:focus-visible .foto-galeria__titulo,
+.foto-galeria:focus-visible .foto-galeria__mas {
+  opacity: 1;
+}
+
+.foto-galeria:focus-visible {
+  outline-offset: -4px;
+}

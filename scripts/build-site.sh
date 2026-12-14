@@ -20,6 +20,10 @@ else
   cp "${paginas[@]}" dist/
 fi
 
+# Páginas privadas del panel (/panel/*.html). Sin esta línea el panel no se publicaría,
+# porque arriba solo se copian las páginas de la raíz (corrección del 2026-12-13).
+[ -d panel ] && cp -R panel dist/panel
+
 # Configuración web de Cloudflare Pages (solo las que existan).
 for f in _headers _redirects robots.txt sitemap.xml favicon.ico; do
   [ -f "$f" ] && cp "$f" dist/

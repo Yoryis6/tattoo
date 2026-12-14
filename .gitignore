@@ -38,3 +38,14 @@ venv/
 *.log
 .DS_Store
 Thumbs.db
+
+# Capturas de revisión (se generan en tests manuales)
+capturas/
+
+# Configuración de Codex (asistente de OpenAI): el proyecto solo trabaja con Claude Code
+# (decisión del usuario, 2026-12-14). Si alguna herramienta las vuelve a crear, no se suben.
+.agents/
+.codex/
+
+# Configuración local que crea serena (herramienta de búsqueda de código) al arrancar.
+.serena/

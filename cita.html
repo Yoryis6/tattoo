@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pide tu cita en el estudio de tatuajes en Barranquilla: cuéntanos tu idea, la zona del cuerpo y el tamaño, y te enviamos la cotización. Solo mayores de 18 años.">
+  <meta name="theme-color" content="#1b1b1b">
+  <title>Pide tu cita — Ink by Mery Tattoo, Barranquilla</title>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pide tu cita — Ink by Mery Tattoo, Barranquilla">
+  <meta property="og:description" content="Cuéntanos tu idea y te enviamos la cotización. Solo mayores de 18 años.">
+
+  <link rel="icon" type="image/svg+xml" href="/public/img/favicon.svg">
+
+  <link rel="preload" href="/public/fonts/montserrat/Montserrat-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/public/css/design-system.css?v=3">
+  <link rel="stylesheet" href="/public/css/components.css?v=7">
+  <link rel="stylesheet" href="/public/css/pages/cita.css?v=1">
+</head>
+<body>
+  <!-- Íconos de línea propios (se usan con <use href="#...">) -->
+  <svg class="svg-sprites" aria-hidden="true" focusable="false">
+    <symbol id="i-persona" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="7" r="4"></circle><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"></path>
+    </symbol>
+    <symbol id="i-sobre" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="5" width="20" height="14"></rect><path d="M2 6l10 7 10-7"></path>
+    </symbol>
+    <symbol id="i-telefono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"></path>
+    </symbol>
+    <symbol id="i-lapiz" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 3l5 5L8 21H3v-5z"></path><path d="M13 6l5 5"></path>
+    </symbol>
+    <symbol id="i-calendario" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="5" width="18" height="16"></rect><path d="M3 10h18M8 3v4M16 3v4"></path>
+    </symbol>
+    <symbol id="i-aguja" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 4l-9 9"></path><path d="M9 11l4 4"></path><path d="M10 14l-6 6"></path><path d="M17 3l4 4"></path>
+    </symbol>
+    <symbol id="i-cuerpo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="4" r="2"></circle><path d="M12 7v7M6 9h12M12 14l-4 7M12 14l4 7"></path>
+    </symbol>
+    <symbol id="i-regla" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="8" width="20" height="8"></rect><path d="M6 8v3M10 8v4M14 8v3M18 8v4"></path>
+    </symbol>
+    <symbol id="i-imagen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="16"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 17l-6-6-9 9"></path>
+    </symbol>
+  </svg>
+
+  <!-- Pantalla de carga (solo CSS; se oculta sola) -->
+  <div class="cargador" aria-hidden="true">
+    <span class="logo"><span class="logo__nombre"><span class="logo__a">Ink</span> <span class="logo__b">by Mery</span></span><span class="logo__sub">Tattoo</span></span>
+    <span class="cargador__barra"></span>
+  </div>
+
+  <!-- Líneas guía verticales de toda la página -->
+  <div class="guias" aria-hidden="true"><div class="container"></div></div>
+
+  <!-- Encabezado fijo: solo logo y botón del menú (DarkInk) -->
+  <header class="header">
+    <div class="container header__inner">
+      <!-- Nombre del estudio mientras la artista confirma el definitivo (2026-12-14) -->
+      <a href="/index.html" class="logo" aria-label="Ink by Mery Tattoo, ir al inicio">
+        <span class="logo__nombre"><span class="logo__a">Ink</span> <span class="logo__b">by Mery</span></span><span class="logo__sub">Tattoo</span>
+      </a>
+      <button class="menu-boton" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="side-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Menú lateral -->
+  <div id="side-menu" class="side-menu" role="dialog" aria-modal="true" aria-label="Menú" hidden>
+    <div class="side-menu__fondo"></div>
+    <div class="side-menu__panel">
+      <button class="side-menu__cerrar" type="button" aria-label="Cerrar menú">✕</button>
+      <nav aria-label="Navegación principal">
+        <ul class="side-menu__lista">
+          <li><a class="side-menu__enlace" href="/index.html">Inicio</a></li>
+          <li><a class="side-menu__enlace" href="/sobre-mi.html">Sobre mí</a></li>
+          <li><a class="side-menu__enlace" href="/servicios.html">Servicios</a></li>
+          <li><a class="side-menu__enlace" href="/galeria.html">Galería</a></li>
+          <li><a class="side-menu__enlace" href="/precios.html">Precios</a></li>
+          <li><a class="side-menu__enlace" href="/blog.html">Blog</a></li>
+          <li><a class="side-menu__enlace" href="/preguntas.html">Preguntas y cuidados</a></li>
+          <li><a class="side-menu__enlace" href="/cita.html" aria-current="page">Pide tu cita</a></li>
+          <li><a class="side-menu__enlace" href="/contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <main id="contenido">
+    <!-- Encabezado interno (ficha 5.2): franja de datos, título, foto y ruta -->
+    <section class="cabecera-interna" aria-labelledby="pagina-titulo">
+      <div class="container">
+        <dl class="franja-datos">
+          <div><dt>WhatsApp:</dt><dd><a href="https://wa.me/573205646081?text=Hola%20Mery%2C%20vengo%20de%20la%20p%C3%A1gina%20web" target="_blank" rel="noopener">320 564 6081</a></dd></div>
+          <div><dt>Horario:</dt><dd>Lun. a vie. 9 a. m. a 6 p. m. · Sáb. 10 a. m. a 4 p. m.</dd></div>
+        </dl>
+        <div class="cabecera-interna__rejilla">
+          <div>
+            <h1 id="pagina-titulo" class="cabecera-interna__titulo">Pide tu cita</h1>
+            <nav class="ruta" aria-label="Ruta de navegación">
+              <ol>
+                <li><a href="/index.html">Inicio</a></li>
+                <li><span aria-current="page">Pide tu cita</span></li>
+              </ol>
+            </nav>
+          </div>
+          <div class="cabecera-interna__foto" aria-hidden="true">
+            <img src="/public/img/provisional/estudio-2.jpg" alt="" width="440" height="640">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulario de cita (ficha 5.6) -->
+    <section class="cita" aria-labelledby="cita-titulo">
+      <div class="container cita__rejilla">
+        <div class="cita__foto aparecer aparecer--fundido" aria-hidden="true">
+          <img src="/public/img/provisional/contacto-retrato.jpg" alt="" width="560" height="760" loading="lazy">
+        </div>
+
+        <div class="cita__texto">
+          <h2 id="cita-titulo" class="section__title">Cuéntanos tu idea</h2>
+          <p>Llena el formulario y te escribimos para darte la cotización. El precio final depende del diseño, el tamaño y la zona del cuerpo. <strong>Solo atendemos a mayores de 18 años.</strong></p>
+
+          <ol class="cita__pasos">
+            <li><strong>Nos cuentas tu idea</strong> con este formulario; la foto de referencia es opcional.</li>
+            <li><strong>Te escribimos por WhatsApp</strong> con la cotización y las fechas disponibles.</li>
+            <li><strong>Confirmamos la cita</strong> y ahí te damos la dirección del estudio, que no publicamos por seguridad.</li>
+          </ol>
+
+          <p>¿Prefieres escribir directo? <a href="https://wa.me/573205646081?text=Hola%20Mery%2C%20vengo%20de%20la%20p%C3%A1gina%20web" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>. Antes de tu sesión puedes leer el <a href="/consentimiento.html">consentimiento informado</a>.</p>
+
+          <!-- El envío se conecta a Supabase en la Fase 3; mientras tanto cita.js valida y avisa. -->
+          <form class="formulario formulario--dos" id="form-cita" method="post" enctype="multipart/form-data" novalidate>
+            <div class="campo">
+              <svg class="campo__icono" aria-hidden="true"><use href="#i-persona"></use></svg>
+              <label class="visually-hidden" for="t-nombre">Tu nombre</label>
+              <input class="campo__control" id="t-nombre" name="nombre" type="text" placeholder="Tu nombre" autocomplete="name" maxlength="80" required>
+            </div>
+            <div class="campo">
+              <svg class="campo__icono" aria-hidden="true"><use href="#i-telefono"></use></svg>
+              <label class="visually-hidden" for="t-celular">Tu celular o WhatsApp</label>
+              <input class="campo__control" id="t-celular" name="celular" type="tel" placeholder="Tu celular o WhatsApp" autocomplete="tel" inputmode="tel" maxlength="20" required>
+            </div>
+            <div class="campo">
+              <svg class="campo__icono" aria-hidden="true"><use href="#i-sobre"></use></svg>
+              <label class="visually-hidden" for="t-correo">Tu correo</label>
+              <input class="campo__control" id="t-correo" name="correo" type="email" placeholder="Tu correo" autocomplete="email" maxlength="120" required>
+            </div>
+            <div class="campo">
+              <label class="campo__etiqueta" for="t-nacimiento">Fecha de nacimiento</label>
+              <svg class="campo__icono" aria-hidden="true"><use href="#i-calendario"></use></svg>
+              <input class="campo__control" id="t-nacimiento" name="nacimiento" type="date" autocomplete="bday" required>
+            </div>
+            <div class="campo campo--lista">
+              <svg class="campo__icono" aria-hidden="true"><use href="#i-aguja"></use></svg>
+              <label class="visually-hidden" for="t-servicio">Servicio</label>
+              <select class="campo__control" id="t-servicio" name="servicio" required>
+                <option value="">Elige el servicio</option>
+                <option value="tatuaje">Tatuaje</option>
+                <option value="maquillaje">Maquillaje permanente</option>
+                <option value="cubrir">Cubrir un tatuaje</option>
+                <option value="diseno">Diseño a medida</option>
+                <option value="borrado">Borrado de tatuaje</option>
+              </select>
+            </div>
+            <div class="campo">
+              <svg class="campo__icono" aria-hidden="true"><use href="#i-cuerpo"></use></svg>
+              <label class="visually-hidden" for="t-zona">Zona del cuerpo</label>
+              <input class="campo__control" id="t-zona" name="zona" type="text" placeholder="Zona del cuerpo (ej.: antebrazo)" maxlength="60" required>
+            </div>
+            <div class="campo campo--lista">
+              <svg class="campo__icono" aria-hidden="true"><use href="#i-regla"></use></svg>
+              <label class="visually-hidden" for="t-tamano">Tamaño aproximado</label>
+              <select class="campo__control" id="t-tamano" name="tamano" required>
+                <option value="">Tamaño aproximado</option>
+                <option value="pequeno">Pequeño (hasta 5 cm)</option>
+                <option value="mediano">Mediano (de 5 a 15 cm)</option>
+                <option value="grande">Grande (más de 15 cm)</option>
+                <option value="no-se">Todavía no lo sé</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label class="campo__etiqueta" for="t-preferida">Fecha preferida (opcional)</label>
+              <svg class="campo__icono" aria-hidden="true"><use href="#i-calendario"></use></svg>
+              <input class="campo__control" id="t-preferida" name="preferida" type="date">
+            </div>
+            <div class="campo campo--ancho">
+              <svg class="campo__icono" aria-hidden="true"><use href="#i-lapiz"></use></svg>
+              <label class="visually-hidden" for="t-idea">Tu idea</label>
+              <textarea class="campo__control" id="t-idea" name="idea" placeholder="Describe tu idea: estilo, colores, significado…" maxlength="1500" required></textarea>
+            </div>
+            <div class="campo campo--ancho">
+              <label class="campo__etiqueta" for="t-referencia">Foto de referencia (opcional)</label>
+              <svg class="campo__icono" aria-hidden="true"><use href="#i-imagen"></use></svg>
+              <input class="campo__control" id="t-referencia" name="referencia" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="t-referencia-nota">
+              <p class="formulario__nota" id="t-referencia-nota">JPG, PNG o WebP de máximo 5 MB. Solo la ve la artista.</p>
+            </div>
+            <label class="casilla">
+              <input type="checkbox" name="mayor" required>
+              <span>Confirmo que soy mayor de 18 años.</span>
+            </label>
+            <label class="casilla">
+              <input type="checkbox" name="datos" required>
+              <span>Autorizo el tratamiento de mis datos según la Ley 1581 de 2012 y la <a href="/privacidad.html">Política de privacidad</a>.</span>
+            </label>
+            <div><button class="boton boton--lg" type="submit">Enviar solicitud</button></div>
+            <p class="formulario__estado" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página (DarkInk: logo y menú en una fila; debajo los derechos) -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__fila">
+        <a href="/index.html" class="logo" aria-label="Ink by Mery Tattoo, ir al inicio"><span class="logo__nombre"><span class="logo__a">Ink</span> <span class="logo__b">by Mery</span></span><span class="logo__sub">Tattoo</span></a>
+        <nav aria-label="Enlaces del pie">
+          <ul class="footer__menu">
+            <li><a href="/index.html">Inicio</a></li>
+            <li><a href="/sobre-mi.html">Sobre mí</a></li>
+            <li><a href="/servicios.html">Servicios</a></li>
+            <li><a href="/galeria.html">Galería</a></li>
+            <li><a href="/blog.html">Blog</a></li>
+            <li><a href="/cita.html" aria-current="page">Pide tu cita</a></li>
+            <li><a href="/contacto.html">Contacto</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer__abajo">© <span id="anio">2026</span> Ink by Mery Tattoo · Barranquilla, Colombia · <a href="/privacidad.html">Política de privacidad</a> · <a href="/consentimiento.html">Consentimiento informado</a></p>
+    </div>
+  </footer>
+
+  <!-- Botón fijo de WhatsApp (segunda opción para pedir cita; número del Instagram de la artista) -->
+  <a class="whatsapp-flotante" href="https://wa.me/573205646081?text=Hola%20Mery%2C%20vengo%20de%20la%20p%C3%A1gina%20web" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8.3 19z"></path><path d="M9.2 8.6c0 3.4 2.8 6.2 6.2 6.2l.9-1.5-1.9-1-.9.8a4.8 4.8 0 0 1-2.6-2.6l.8-.9-1-1.9z"></path></svg>
+  </a>
+
+  <button class="scroll-top" type="button" aria-label="Volver arriba">↑</button>
+
+  <script src="/public/js/app.js?v=9" defer></script>
+  <script src="/public/js/cita.js?v=2" defer></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+/* ============================================================
+   CITA.CSS — Página «Pide tu cita» (cita.html)
+   Sigue docs/referencia-diseno.md, sección 5.6 (DarkInk): retrato grande a la
+   izquierda que se funde con el fondo y, a la derecha, título, texto y formulario
+   en 2 columnas. El encabezado interno está en components.css (sección 10).
+   ============================================================ */
+
+.cita {
+  position: relative;
+  padding: var(--space-section-lg) 0;
+}
+
+.cita__rejilla {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+/* Retrato que se funde con el fondo hacia la derecha y hacia abajo (ficha 5.6). */
+.cita__foto img {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 65%, transparent 100%);
+}
+
+.cita__texto > p {
+  max-width: 560px;
+  margin-bottom: 24px;
+}
+
+.cita .section__title {
+  margin-bottom: 18px;
+}
+
+/* Tres pasos de lo que pasa después de enviar: número rojo de texto y descripción gris. */
+.cita__pasos {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 36px;
+  padding: 0;
+  list-style: none;
+  counter-reset: paso;
+}
+
+.cita__pasos li {
+  position: relative;
+  padding-left: 36px;
+  font-size: 15px;
+  counter-increment: paso;
+}
+
+.cita__pasos li::before {
+  content: '0' counter(paso);
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--color-text-accent); /* texto rojo AA sobre el fondo */
+}
+
+.cita__pasos strong {
+  color: var(--color-text-primary);
+  font-weight: 700;
+}
+
+@media (min-width: 992px) {
+  .cita__rejilla {
+    grid-template-columns: 5fr 7fr; /* el formulario de 2 columnas necesita más ancho */
+    gap: 50px;
+  }
+  .cita__foto {
+    position: sticky; /* el retrato acompaña mientras se llena el formulario largo */
+    top: 100px;
+  }
+}
+
+/* En celular el retrato se oculta: el formulario es lo importante (ficha 6). */
+@media (max-width: 991px) {
+  .cita__foto { display: none; }
+}

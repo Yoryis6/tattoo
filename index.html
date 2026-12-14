@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Estudio de tatuajes en Barranquilla. Tatuajes, maquillaje permanente, cubrir tatuajes, diseño a medida y borrado. Pide tu cita.">
+  <meta name="theme-color" content="#1b1b1b">
+  <title>Ink by Mery Tattoo — Estudio de tatuajes en Barranquilla</title>
+
+  <!-- Redes sociales (og:image se agrega con dirección completa cuando haya dominio e imagen real) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ink by Mery Tattoo — Estudio de tatuajes en Barranquilla">
+  <meta property="og:description" content="Tatuajes, maquillaje permanente, cubrir tatuajes, diseño a medida y borrado en Barranquilla. Pide tu cita.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Ícono provisional (apple-touch-icon se agrega cuando exista el logo definitivo) -->
+  <link rel="icon" type="image/svg+xml" href="/public/img/favicon.svg">
+
+  <link rel="preload" href="/public/fonts/montserrat/Montserrat-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/public/css/design-system.css?v=3">
+  <link rel="stylesheet" href="/public/css/components.css?v=7">
+  <link rel="stylesheet" href="/public/css/pages/index.css?v=4">
+</head>
+<body>
+  <!-- Íconos de línea propios (se usan con <use href="#...">) -->
+  <svg class="svg-sprites" aria-hidden="true" focusable="false">
+    <symbol id="i-persona" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="7" r="4"></circle><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"></path>
+    </symbol>
+    <symbol id="i-sobre" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="5" width="20" height="14"></rect><path d="M2 6l10 7 10-7"></path>
+    </symbol>
+    <symbol id="i-telefono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"></path>
+    </symbol>
+    <symbol id="i-lapiz" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 3l5 5L8 21H3v-5z"></path><path d="M13 6l5 5"></path>
+    </symbol>
+    <!-- Servicios -->
+    <symbol id="i-maquina" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="22" y="6" width="16" height="12" rx="2"></rect><circle cx="27" cy="12" r="3"></circle><circle cx="34" cy="12" r="3"></circle>
+      <path d="M24 18l-8 8"></path><path d="M13 23l9 9"></path><path d="M14 30l-8 8"></path><path d="M6 38l-2 4 4-2"></path>
+    </symbol>
+    <symbol id="i-ceja" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 20c8-8 26-10 36-2"></path><path d="M10 30c4-5 10-7 14-7s10 2 14 7c-4 5-10 7-14 7s-10-2-14-7z"></path><circle cx="24" cy="30" r="4"></circle>
+    </symbol>
+    <symbol id="i-capas" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 6l18 9-18 9-18-9z"></path><path d="M6 24l18 9 18-9"></path><path d="M6 33l18 9 18-9"></path>
+    </symbol>
+    <symbol id="i-boceto" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M30 6l12 12-22 22H8V28z"></path><path d="M26 10l12 12"></path><path d="M8 40h32"></path>
+    </symbol>
+    <symbol id="i-borrado" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="24" cy="24" r="17"></circle><path d="M14 14l20 20"></path><path d="M24 7v4M24 37v4M7 24h4M37 24h4"></path>
+    </symbol>
+  </svg>
+
+  <!-- Pantalla de carga (solo CSS; se oculta sola) -->
+  <div class="cargador" aria-hidden="true">
+    <span class="logo"><span class="logo__nombre"><span class="logo__a">Ink</span> <span class="logo__b">by Mery</span></span><span class="logo__sub">Tattoo</span></span>
+    <span class="cargador__barra"></span>
+  </div>
+
+  <!-- Líneas guía verticales de toda la página -->
+  <div class="guias" aria-hidden="true"><div class="container"></div></div>
+
+  <!-- Encabezado fijo: solo logo y botón del menú (DarkInk) -->
+  <header class="header">
+    <div class="container header__inner">
+      <!-- Nombre del estudio mientras la artista confirma el definitivo (2026-12-14) -->
+      <a href="/index.html" class="logo" aria-label="Ink by Mery Tattoo, ir al inicio">
+        <span class="logo__nombre"><span class="logo__a">Ink</span> <span class="logo__b">by Mery</span></span><span class="logo__sub">Tattoo</span>
+      </a>
+      <button class="menu-boton" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="side-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Menú lateral -->
+  <div id="side-menu" class="side-menu" role="dialog" aria-modal="true" aria-label="Menú" hidden>
+    <div class="side-menu__fondo"></div>
+    <div class="side-menu__panel">
+      <button class="side-menu__cerrar" type="button" aria-label="Cerrar menú">✕</button>
+      <nav aria-label="Navegación principal">
+        <ul class="side-menu__lista">
+          <li><a class="side-menu__enlace" href="/index.html" aria-current="page">Inicio</a></li>
+          <li><a class="side-menu__enlace" href="/sobre-mi.html">Sobre mí</a></li>
+          <li><a class="side-menu__enlace" href="/servicios.html">Servicios</a></li>
+          <li><a class="side-menu__enlace" href="/galeria.html">Galería</a></li>
+          <li><a class="side-menu__enlace" href="/precios.html">Precios</a></li>
+          <li><a class="side-menu__enlace" href="/blog.html">Blog</a></li>
+          <li><a class="side-menu__enlace" href="/preguntas.html">Preguntas y cuidados</a></li>
+          <li><a class="side-menu__enlace" href="/cita.html">Pide tu cita</a></li>
+          <li><a class="side-menu__enlace" href="/contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <main id="contenido">
+    <!-- 1. PORTADA -->
+    <section class="portada" aria-labelledby="portada-titulo">
+      <div class="container portada__contenido">
+        <div class="portada__texto">
+          <p class="portada__marca entrada entrada--1" aria-hidden="true">
+            <span class="portada__gigante">Arte</span><span class="portada__girada">piel</span>
+          </p>
+          <h1 id="portada-titulo" class="portada__titulo entrada entrada--1">Estudio de tatuajes</h1>
+          <p class="portada__bajada entrada entrada--2">Estudio privado en Barranquilla. Tatuajes a medida, maquillaje permanente, cubrir y borrar tatuajes.</p>
+          <a href="/cita.html" class="boton entrada entrada--3">Pide tu cita</a>
+        </div>
+        <dl class="portada__datos entrada entrada--3">
+          <div><dt>WhatsApp:</dt><dd><a href="https://wa.me/573205646081?text=Hola%20Mery%2C%20vengo%20de%20la%20p%C3%A1gina%20web" target="_blank" rel="noopener">320 564 6081</a></dd></div>
+          <div><dt>Horario:</dt><dd>Lun. a vie. 9 a. m. a 6 p. m. · Sáb. 10 a. m. a 4 p. m.</dd></div>
+        </dl>
+      </div>
+      <div class="portada__retrato entrada" aria-hidden="true">
+        <img src="/public/img/provisional/portada-retrato.jpg" alt="" width="760" height="900" fetchpriority="high">
+      </div>
+    </section>
+
+    <!-- 2. SOBRE LA ARTISTA (dos fotos escalonadas + palabra vertical + texto) -->
+    <section class="estudio" aria-labelledby="estudio-titulo">
+      <span class="rayita" aria-hidden="true"></span>
+      <div class="container estudio__rejilla">
+        <div class="estudio__fotos aparecer">
+          <img src="/public/img/provisional/estudio-1.jpg" alt="Foto provisional del estudio" width="440" height="640" loading="lazy">
+          <img src="/public/img/provisional/estudio-2.jpg" alt="Foto provisional de la artista" width="440" height="640" loading="lazy">
+          <a class="estudio__vertical" href="/galeria.html">Nuestra galería</a>
+        </div>
+        <div class="estudio__texto aparecer">
+          <h2 id="estudio-titulo" class="section__title">Sobre<br>la artista</h2>
+          <p class="big">Soy Merylaura Galán, tatuadora en Barranquilla. Arte en la piel.</p>
+          <p>Un estudio privado en casa, en Barranquilla: trabajo con cita previa, para atenderte con calma y diseñar contigo lo que quieres llevar en la piel.</p>
+          <a class="enlace-flecha" href="/sobre-mi.html">Conóceme</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. QUÉ HAGO (5 servicios con ícono de línea + foto que se funde) -->
+    <section class="servicios" aria-labelledby="servicios-titulo">
+      <div class="container servicios__rejilla">
+        <div>
+          <h2 id="servicios-titulo" class="section__title aparecer">Qué hago</h2>
+          <ul class="servicios__lista">
+            <li class="aparecer">
+              <div class="servicio__cabeza">
+                <svg class="servicio__icono" aria-hidden="true"><use href="#i-maquina"></use></svg>
+                <h3 class="servicio__titulo">Tatuajes</h3>
+              </div>
+              <p class="servicio__texto">Fine line, Blackwork y diseños personalizados, desde el boceto hasta la sesión final.</p>
+            </li>
+            <li class="aparecer">
+              <div class="servicio__cabeza">
+                <svg class="servicio__icono" aria-hidden="true"><use href="#i-ceja"></use></svg>
+                <h3 class="servicio__titulo">Maquillaje permanente</h3>
+              </div>
+              <p class="servicio__texto">[PROVISIONAL] Micropigmentación con resultado natural. Técnicas por confirmar con la artista.</p>
+            </li>
+            <li class="aparecer">
+              <div class="servicio__cabeza">
+                <svg class="servicio__icono" aria-hidden="true"><use href="#i-capas"></use></svg>
+                <h3 class="servicio__titulo">Cubrir tatuajes</h3>
+              </div>
+              <p class="servicio__texto">[PROVISIONAL] ¿Un tatuaje que ya no te gusta? Lo cubrimos o lo integramos en un diseño nuevo.</p>
+            </li>
+            <li class="aparecer">
+              <div class="servicio__cabeza">
+                <svg class="servicio__icono" aria-hidden="true"><use href="#i-boceto"></use></svg>
+                <h3 class="servicio__titulo">Diseño a medida</h3>
+              </div>
+              <p class="servicio__texto">Diseños personalizados: creamos un diseño único a partir de tu idea, con bocetos y ajustes.</p>
+            </li>
+            <li class="aparecer">
+              <div class="servicio__cabeza">
+                <svg class="servicio__icono" aria-hidden="true"><use href="#i-borrado"></use></svg>
+                <h3 class="servicio__titulo">Borrado de tatuajes</h3>
+              </div>
+              <p class="servicio__texto">[PROVISIONAL] Técnica, sesiones y cuidados por confirmar con la artista.</p>
+            </li>
+            <li class="servicios__todos aparecer">
+              <a class="enlace-flecha" href="/servicios.html">Ver todos los servicios</a>
+            </li>
+          </ul>
+        </div>
+        <div class="servicios__foto aparecer aparecer--fundido" aria-hidden="true">
+          <img src="/public/img/provisional/servicios-torso.jpg" alt="" width="620" height="820" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. GALERÍA (carrusel a todo el ancho, visor al hacer clic) -->
+    <section class="galeria-inicio" aria-labelledby="galeria-titulo">
+      <div class="container galeria-inicio__cabeza">
+        <h2 id="galeria-titulo" class="section__title">Galería</h2>
+        <a class="enlace-flecha" href="/galeria.html">Ver toda la galería</a>
+      </div>
+      <div class="carrusel" role="region" aria-roledescription="carrusel" aria-label="Trabajos recientes">
+        <button class="carrusel__flecha carrusel__flecha--anterior" type="button" aria-label="Fotos anteriores">←</button>
+        <ul class="carrusel__pista">
+          <li class="carrusel__elemento"><button class="foto-galeria" type="button" data-titulo="Imagen provisional 1"><img src="/public/img/provisional/galeria-1.jpg" alt="Imagen provisional 1 de la galería" width="1000" height="640" loading="lazy"><span class="foto-galeria__titulo" aria-hidden="true">Imagen provisional 1</span><span class="foto-galeria__mas" aria-hidden="true"></span></button></li>
+          <li class="carrusel__elemento"><button class="foto-galeria" type="button" data-titulo="Imagen provisional 2"><img src="/public/img/provisional/galeria-2.jpg" alt="Imagen provisional 2 de la galería" width="1000" height="640" loading="lazy"><span class="foto-galeria__titulo" aria-hidden="true">Imagen provisional 2</span><span class="foto-galeria__mas" aria-hidden="true"></span></button></li>
+          <li class="carrusel__elemento"><button class="foto-galeria" type="button" data-titulo="Imagen provisional 3"><img src="/public/img/provisional/galeria-3.jpg" alt="Imagen provisional 3 de la galería" width="1000" height="640" loading="lazy"><span class="foto-galeria__titulo" aria-hidden="true">Imagen provisional 3</span><span class="foto-galeria__mas" aria-hidden="true"></span></button></li>
+          <li class="carrusel__elemento"><button class="foto-galeria" type="button" data-titulo="Imagen provisional 4"><img src="/public/img/provisional/galeria-4.jpg" alt="Imagen provisional 4 de la galería" width="1000" height="640" loading="lazy"><span class="foto-galeria__titulo" aria-hidden="true">Imagen provisional 4</span><span class="foto-galeria__mas" aria-hidden="true"></span></button></li>
+          <li class="carrusel__elemento"><button class="foto-galeria" type="button" data-titulo="Imagen provisional 5"><img src="/public/img/provisional/galeria-5.jpg" alt="Imagen provisional 5 de la galería" width="1000" height="640" loading="lazy"><span class="foto-galeria__titulo" aria-hidden="true">Imagen provisional 5</span><span class="foto-galeria__mas" aria-hidden="true"></span></button></li>
+          <li class="carrusel__elemento"><button class="foto-galeria" type="button" data-titulo="Imagen provisional 6"><img src="/public/img/provisional/galeria-6.jpg" alt="Imagen provisional 6 de la galería" width="1000" height="640" loading="lazy"><span class="foto-galeria__titulo" aria-hidden="true">Imagen provisional 6</span><span class="foto-galeria__mas" aria-hidden="true"></span></button></li>
+        </ul>
+        <button class="carrusel__flecha carrusel__flecha--siguiente" type="button" aria-label="Fotos siguientes">→</button>
+      </div>
+    </section>
+
+    <!-- 5. ESCRÍBENOS (retrato + formulario con íconos) -->
+    <section class="contacto-inicio" aria-labelledby="contacto-titulo">
+      <span class="rayita" aria-hidden="true"></span>
+      <div class="container contacto-inicio__rejilla">
+        <div class="contacto-inicio__foto aparecer aparecer--fundido" aria-hidden="true">
+          <img src="/public/img/provisional/contacto-retrato.jpg" alt="" width="560" height="760" loading="lazy">
+        </div>
+        <div class="contacto-inicio__texto aparecer">
+          <h2 id="contacto-titulo" class="section__title">Escríbenos</h2>
+          <p>¿Tienes una idea o una pregunta? Escríbenos y te respondemos lo antes posible. Para cotizar un tatuaje usa <a href="/cita.html">Pide tu cita</a>.</p>
+          <!-- El envío se conecta a Supabase en la Fase 3; mientras tanto app.js valida y avisa. -->
+          <form class="formulario" id="form-contacto" method="post" novalidate>
+            <div class="campo">
+              <svg class="campo__icono" aria-hidden="true"><use href="#i-persona"></use></svg>
+              <label class="visually-hidden" for="c-nombre">Tu nombre</label>
+              <input class="campo__control" id="c-nombre" name="nombre" type="text" placeholder="Tu nombre" autocomplete="name" maxlength="80" required>
+            </div>
+            <div class="campo">
+              <svg class="campo__icono" aria-hidden="true"><use href="#i-sobre"></use></svg>
+              <label class="visually-hidden" for="c-correo">Tu correo</label>
+              <input class="campo__control" id="c-correo" name="correo" type="email" placeholder="Tu correo" autocomplete="email" maxlength="120" required>
+            </div>
+            <div class="campo">
+              <svg class="campo__icono" aria-hidden="true"><use href="#i-telefono"></use></svg>
+              <label class="visually-hidden" for="c-telefono">Tu celular (opcional)</label>
+              <input class="campo__control" id="c-telefono" name="telefono" type="tel" placeholder="Tu celular (opcional)" autocomplete="tel" maxlength="20" inputmode="tel">
+            </div>
+            <div class="campo">
+              <svg class="campo__icono" aria-hidden="true"><use href="#i-lapiz"></use></svg>
+              <label class="visually-hidden" for="c-mensaje">Tu mensaje</label>
+              <textarea class="campo__control" id="c-mensaje" name="mensaje" placeholder="Tu mensaje" maxlength="1500" required></textarea>
+            </div>
+            <label class="casilla">
+              <input type="checkbox" name="datos" required>
+              <span>Autorizo el tratamiento de mis datos según la Ley 1581 de 2012 y la <a href="/privacidad.html">Política de privacidad</a>.</span>
+            </label>
+            <div><button class="boton" type="submit">Enviar mensaje</button></div>
+            <p class="formulario__estado" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página (DarkInk: logo y menú en una fila; debajo los derechos) -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__fila">
+        <a href="/index.html" class="logo" aria-label="Ink by Mery Tattoo, ir al inicio"><span class="logo__nombre"><span class="logo__a">Ink</span> <span class="logo__b">by Mery</span></span><span class="logo__sub">Tattoo</span></a>
+        <nav aria-label="Enlaces del pie">
+          <ul class="footer__menu">
+            <li><a href="/index.html" aria-current="page">Inicio</a></li>
+            <li><a href="/sobre-mi.html">Sobre mí</a></li>
+            <li><a href="/servicios.html">Servicios</a></li>
+            <li><a href="/galeria.html">Galería</a></li>
+            <li><a href="/blog.html">Blog</a></li>
+            <li><a href="/cita.html">Pide tu cita</a></li>
+            <li><a href="/contacto.html">Contacto</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer__abajo">© <span id="anio">2026</span> Ink by Mery Tattoo · Barranquilla, Colombia · <a href="/privacidad.html">Política de privacidad</a> · <a href="/consentimiento.html">Consentimiento informado</a></p>
+    </div>
+  </footer>
+
+  <!-- Botón fijo de WhatsApp (segunda opción para pedir cita; número del Instagram de la artista) -->
+  <a class="whatsapp-flotante" href="https://wa.me/573205646081?text=Hola%20Mery%2C%20vengo%20de%20la%20p%C3%A1gina%20web" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8.3 19z"></path><path d="M9.2 8.6c0 3.4 2.8 6.2 6.2 6.2l.9-1.5-1.9-1-.9.8a4.8 4.8 0 0 1-2.6-2.6l.8-.9-1-1.9z"></path></svg>
+  </a>
+
+  <button class="scroll-top" type="button" aria-label="Volver arriba">↑</button>
+
+  <!-- Visor de fotos de la galería -->
+  <dialog class="visor" aria-label="Visor de fotos">
+    <div class="visor__contenido">
+      <img class="visor__imagen" src="/public/img/provisional/galeria-1.jpg" alt="">
+      <p class="visor__titulo"></p>
+      <button class="visor__boton visor__boton--cerrar" type="button" aria-label="Cerrar visor">✕</button>
+      <button class="visor__boton visor__boton--anterior" type="button" aria-label="Foto anterior">←</button>
+      <button class="visor__boton visor__boton--siguiente" type="button" aria-label="Foto siguiente">→</button>
+    </div>
+  </dialog>
+
+  <script src="/public/js/app.js?v=9" defer></script>
+</body>
+</html>
