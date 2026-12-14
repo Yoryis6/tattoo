@@ -8,7 +8,9 @@ haga por el camino correcto.
 
 Dos niveles de protección:
   1. SECRETOS: no se pueden ni LEER ni CAMBIAR. Son los .env (menos .env.example) y
-     CUENTAS*.md, el archivo personal del usuario con cuentas y contraseñas.
+     CUENTAS*.md, el archivo personal del usuario con cuentas y contraseñas. También se
+     bloquean las búsquedas (Grep) sobre ellos y los comandos de terminal (Bash o
+     PowerShell) que los nombran.
   2. PROTEGIDOS: se pueden leer, pero no cambiar a mano. Son dist/ y build/ (se generan al
      compilar), las migraciones ya existentes (se crea una nueva) y lo que se agregue en las
      listas ARCHIVOS y PATRONES de abajo.
@@ -22,7 +24,7 @@ import re
 import sys
 
 # Herramientas de solo lectura (las demás que disparan esta regla escriben el archivo).
-HERRAMIENTAS_LECTURA = {"Read"}
+HERRAMIENTAS_LECTURA = {"Read", "Grep"}
 
 # Carpetas de migraciones (en inglés o en español, según el proyecto).
 CARPETAS_MIGRACIONES = ("supabase/migrations/", "supabase/migraciones/")
@@ -85,18 +87,53 @@ def reason_for(rel_path, project_dir, es_lectura):
     return motivo_proteccion(rel_path, project_dir)
 
 
+# Comandos de terminal (Bash o PowerShell) que nombran un archivo secreto. Se bloquean porque
+# un «cat .env» o un «Get-Content CUENTAS.md» mostraría las claves aunque Read esté bloqueado
+# (corrección de la auditoría del 2026-12-14). .env.example sí se permite: no tiene claves.
+SECRETO_EN_COMANDO = re.compile(
+    r"(?<![\w.-])\.env(?!\.example\b)(?![\w-])"   # .env, .env.local, .env.production…
+    r"|cuentas[^\s'\"/\\]*\.md",                  # CUENTAS.md, cuentas-banco.md…
+    re.IGNORECASE,
+)
+
+
+def revisar_comando(comando):
+    """Devuelve el motivo si un comando de terminal toca un archivo secreto."""
+    if SECRETO_EN_COMANDO.search(comando or ""):
+        return ("El comando nombra un archivo secreto (.env o CUENTAS*.md). Claude no lo lee, "
+                "no lo copia ni lo cambia, tampoco desde la terminal.")
+    return None
+
+
 def main():
     try:
         # Se quita un posible BOM al inicio (algunos shells de Windows lo agregan).
         data = json.loads(sys.stdin.read().lstrip("﻿"))
     except ValueError:
         return 0
+    tool_name = data.get("tool_name") or ""
     tool_input = data.get("tool_input") or {}
-    path = tool_input.get("file_path") or tool_input.get("notebook_path")
+
+    # Terminal: se revisa el texto del comando.
+    if tool_name in ("Bash", "PowerShell"):
+        reason = revisar_comando(tool_input.get("command"))
+        if reason:
+            print("BLOQUEADO: " + reason, file=sys.stderr)
+            return 2
+        return 0
+
+    # Búsqueda (Grep): se revisa el filtro de archivos además de la ruta.
+    if tool_name == "Grep":
+        reason = revisar_comando(tool_input.get("glob"))
+        if reason:
+            print("BLOQUEADO: " + reason, file=sys.stderr)
+            return 2
+
+    path = tool_input.get("file_path") or tool_input.get("notebook_path") or tool_input.get("path")
     if not path:
         return 0
 
-    es_lectura = (data.get("tool_name") or "") in HERRAMIENTAS_LECTURA
+    es_lectura = tool_name in HERRAMIENTAS_LECTURA
 
     project_dir = os.environ.get("CLAUDE_PROJECT_DIR") or data.get("cwd") or os.getcwd()
     full = os.path.normpath(os.path.join(project_dir, path))

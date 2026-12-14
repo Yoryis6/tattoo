@@ -8,6 +8,8 @@
 # style-src sin 'unsafe-inline' (2026-12-13): la página no usa estilos dentro del HTML; los
 # cambios de estilo desde app.js (element.style) siguen permitidos. Si un archivo nuevo usa
 # style="…" o <style>, mover ese estilo a public/css/.
+# Marcos (2026-12-14): ninguna página se muestra dentro de otra, ni siquiera del mismo sitio;
+# por eso X-Frame-Options DENY y frame-ancestors 'none' (evita que otra web la disfrace).
 # No se usa Google Maps (el estudio es en una casa): no se agrega a la CSP.
 # Brevo NO va aquí: los correos los envía una función de Supabase (Edge Function) con la clave
 # guardada en los secretos de Supabase; el navegador nunca habla con Brevo ni ve su clave.
@@ -15,11 +17,11 @@
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  X-Frame-Options: SAMEORIGIN
+  X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Cross-Origin-Opener-Policy: same-origin-allow-popups
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://TU-PROYECTO.supabase.co; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://TU-PROYECTO.supabase.co wss://TU-PROYECTO.supabase.co; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://TU-PROYECTO.supabase.co; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://TU-PROYECTO.supabase.co wss://TU-PROYECTO.supabase.co; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
 
 # Archivos que no cambian de nombre: caché corta para que los cambios se vean pronto.
 /public/js/*

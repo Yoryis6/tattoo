@@ -136,7 +136,7 @@
           </ol>
 
           <!-- El envío se conecta a Supabase en la Fase 3; mientras tanto cita.js valida y avisa. -->
-          <form class="formulario formulario--dos" id="form-cita" novalidate>
+          <form class="formulario formulario--dos" id="form-cita" method="post" enctype="multipart/form-data" novalidate>
             <div class="campo">
               <svg class="campo__icono" aria-hidden="true"><use href="#i-persona"></use></svg>
               <label class="visually-hidden" for="t-nombre">Tu nombre</label>
