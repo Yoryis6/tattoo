@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Precios de referencia en pesos colombianos del estudio de tatuajes en Barranquilla. El valor final se cotiza según diseño, tamaño y zona.">
+  <meta name="theme-color" content="#1b1b1b">
+  <title>Precios — Estudio de tatuajes en Barranquilla</title>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Precios — Estudio de tatuajes en Barranquilla">
+  <meta property="og:description" content="Precios de referencia en pesos colombianos del estudio de tatuajes en Barranquilla. El valor final se cotiza según diseño, tamaño y zona.">
+
+  <link rel="icon" type="image/svg+xml" href="/public/img/favicon.svg">
+
+  <link rel="preload" href="/public/fonts/montserrat/Montserrat-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/public/css/design-system.css?v=3">
+  <link rel="stylesheet" href="/public/css/components.css?v=6">
+  <link rel="stylesheet" href="/public/css/pages/interiores.css?v=2">
+</head>
+<body>
+
+  <!-- Pantalla de carga (solo CSS; se oculta sola) -->
+  <div class="cargador" aria-hidden="true">
+    <span class="logo"><span class="logo__a">tat</span><span class="logo__b">oo</span></span>
+    <span class="cargador__barra"></span>
+  </div>
+
+  <!-- Líneas guía verticales de toda la página -->
+  <div class="guias" aria-hidden="true"><div class="container"></div></div>
+
+  <!-- Encabezado fijo: solo logo y botón del menú (DarkInk) -->
+  <header class="header">
+    <div class="container header__inner">
+      <!-- Nombre PROVISIONAL del proyecto; se cambia por el del estudio cuando exista -->
+      <a href="/index.html" class="logo" aria-label="tatoo, ir al inicio"><span class="logo__a">tat</span><span class="logo__b">oo</span></a>
+      <button class="menu-boton" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="side-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Menú lateral -->
+  <div id="side-menu" class="side-menu" role="dialog" aria-modal="true" aria-label="Menú" hidden>
+    <div class="side-menu__fondo"></div>
+    <div class="side-menu__panel">
+      <button class="side-menu__cerrar" type="button" aria-label="Cerrar menú">✕</button>
+      <nav aria-label="Navegación principal">
+        <ul class="side-menu__lista">
+          <li><a class="side-menu__enlace" href="/index.html">Inicio</a></li>
+          <li><a class="side-menu__enlace" href="/sobre-mi.html">Sobre mí</a></li>
+          <li><a class="side-menu__enlace" href="/servicios.html">Servicios</a></li>
+          <li><a class="side-menu__enlace" href="/galeria.html">Galería</a></li>
+          <li><a class="side-menu__enlace" href="/precios.html" aria-current="page">Precios</a></li>
+          <li><a class="side-menu__enlace" href="/blog.html">Blog</a></li>
+          <li><a class="side-menu__enlace" href="/preguntas.html">Preguntas y cuidados</a></li>
+          <li><a class="side-menu__enlace" href="/cita.html">Pide tu cita</a></li>
+          <li><a class="side-menu__enlace" href="/contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <main id="contenido">
+    <!-- Encabezado interno (ficha 5.2): franja de datos, título, foto y ruta -->
+    <section class="cabecera-interna" aria-labelledby="pagina-titulo">
+      <div class="container">
+        <dl class="franja-datos">
+          <div><dt>WhatsApp:</dt><dd>[PROVISIONAL] número por definir</dd></div>
+          <div><dt>Horario:</dt><dd>[PROVISIONAL] por definir</dd></div>
+        </dl>
+        <div class="cabecera-interna__rejilla">
+          <div>
+            <h1 id="pagina-titulo" class="cabecera-interna__titulo">Precios</h1>
+            <nav class="ruta" aria-label="Ruta de navegación">
+              <ol>
+                <li><a href="/index.html">Inicio</a></li>
+                <li><span aria-current="page">Precios</span></li>
+              </ol>
+            </nav>
+          </div>
+          <div class="cabecera-interna__foto" aria-hidden="true">
+            <img src="/public/img/provisional/portada-retrato.jpg" alt="" width="440" height="640">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lista clásica de precios (ficha 5.7) -->
+    <section class="seccion" aria-labelledby="lista-titulo">
+      <div class="container dos-columnas">
+        <div class="aparecer aparecer--fundido" aria-hidden="true">
+          <img class="foto-bn" src="/public/img/provisional/servicios-torso.jpg" alt="" width="620" height="820" loading="lazy">
+        </div>
+        <div class="texto-columna aparecer">
+          <h2 id="lista-titulo" class="section__title">Precios desde</h2>
+          <ul class="precios-lista">
+          <li>
+            <div>
+              <h3 class="precios-lista__nombre">Tatuajes</h3>
+              <p class="precios-lista__detalle">[PROVISIONAL] Duración aproximada por definir</p>
+            </div>
+            <p class="precios-lista__valor">Desde $ [PROVISIONAL]</p>
+          </li>
+          <li>
+            <div>
+              <h3 class="precios-lista__nombre">Maquillaje permanente</h3>
+              <p class="precios-lista__detalle">[PROVISIONAL] Duración aproximada por definir</p>
+            </div>
+            <p class="precios-lista__valor">Desde $ [PROVISIONAL]</p>
+          </li>
+          <li>
+            <div>
+              <h3 class="precios-lista__nombre">Cubrir tatuajes</h3>
+              <p class="precios-lista__detalle">[PROVISIONAL] Duración aproximada por definir</p>
+            </div>
+            <p class="precios-lista__valor">Desde $ [PROVISIONAL]</p>
+          </li>
+          <li>
+            <div>
+              <h3 class="precios-lista__nombre">Diseño a medida</h3>
+              <p class="precios-lista__detalle">[PROVISIONAL] Duración aproximada por definir</p>
+            </div>
+            <p class="precios-lista__valor">Desde $ [PROVISIONAL]</p>
+          </li>
+          <li>
+            <div>
+              <h3 class="precios-lista__nombre">Borrado de tatuajes</h3>
+              <p class="precios-lista__detalle">[PROVISIONAL] Duración aproximada por definir</p>
+            </div>
+            <p class="precios-lista__valor">Desde $ [PROVISIONAL]</p>
+          </li>
+          </ul>
+          <p class="precios-nota">Precios en pesos colombianos. Son valores de referencia «desde»: el valor final se cotiza según el diseño, el tamaño y la zona del cuerpo.</p>
+          <a href="/cita.html" class="boton">Pide tu cotización</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página (DarkInk: logo y menú en una fila; debajo los derechos) -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__fila">
+        <a href="/index.html" class="logo" aria-label="tatoo, ir al inicio"><span class="logo__a">tat</span><span class="logo__b">oo</span></a>
+        <nav aria-label="Enlaces del pie">
+          <ul class="footer__menu">
+            <li><a href="/index.html">Inicio</a></li>
+            <li><a href="/sobre-mi.html">Sobre mí</a></li>
+            <li><a href="/servicios.html">Servicios</a></li>
+            <li><a href="/galeria.html">Galería</a></li>
+            <li><a href="/blog.html">Blog</a></li>
+            <li><a href="/cita.html">Pide tu cita</a></li>
+            <li><a href="/contacto.html">Contacto</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer__abajo">© <span id="anio">2026</span> tatoo · Barranquilla, Colombia · <a href="/privacidad.html">Política de privacidad</a></p>
+    </div>
+  </footer>
+
+  <button class="scroll-top" type="button" aria-label="Volver arriba">↑</button>
+
+  <script src="/public/js/app.js?v=7" defer></script>
+</body>
+</html>

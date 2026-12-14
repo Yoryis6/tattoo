@@ -4,20 +4,8 @@
    1. Portada   2. El estudio   3. Qué hacemos   4. Galería   5. Escríbenos
    (Equipo y testimonios de DarkInk quedan fuera hasta tener datos reales; el mapa no va
    porque el estudio es en una casa.)
+   La rayita roja está en components.css, sección 12.
    ============================================================ */
-
-/* Rayita roja horizontal de DarkInk (35 × 1 px) que une secciones sobre las líneas guía. */
-.rayita {
-  position: absolute;
-  width: 35px;
-  height: 1px;
-  background: var(--color-accent);
-  pointer-events: none;
-}
-
-@media (max-width: 991px) {
-  .rayita { display: none; }
-}
 
 /* -------- 1. PORTADA (ficha 5.1 punto 1) -------- */
 .portada {
@@ -183,7 +171,8 @@
   to { opacity: 0.35; transform: none; }
 }
 
-/* -------- 2. EL ESTUDIO (ficha 5.1 punto 2) -------- */
+/* -------- 2. EL ESTUDIO (ficha 5.1 punto 2) --------
+   Las fotos escalonadas (.estudio__fotos) están en components.css, sección 13. */
 .estudio {
   position: relative;
   padding: var(--space-section-lg) 0;
@@ -196,39 +185,6 @@
   align-items: center;
 }
 
-/* Dos fotos verticales escalonadas (la segunda más abajo) y la palabra vertical en gris. */
-.estudio__fotos {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr 1fr auto;
-  gap: 25px;
-  align-items: start;
-}
-
-.estudio__fotos img {
-  width: 100%;
-  height: auto;
-}
-
-.estudio__fotos img:nth-child(2) {
-  margin-top: 35px;
-}
-
-.estudio__vertical {
-  align-self: end;
-  font-family: var(--font-heading);
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--color-text-subtle);
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-}
-
-.estudio__vertical:hover {
-  color: var(--color-text-accent);
-}
 
 .estudio__texto .section__title {
   margin-bottom: 30px;
@@ -252,7 +208,8 @@
   }
 }
 
-/* -------- 3. QUÉ HACEMOS (ficha 5.1 punto 3 y componente 3.7) -------- */
+/* -------- 3. QUÉ HACEMOS (ficha 5.1 punto 3) --------
+   La tarjeta de servicio (.servicio__*) está en components.css, sección 14. */
 .servicios {
   position: relative;
   padding: var(--space-section-lg) 0;
@@ -272,33 +229,6 @@
   margin-top: 20px;
   padding-left: 25px;
   list-style: none;
-}
-
-.servicio__cabeza {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 16px;
-}
-
-/* Ícono rojo de línea fina, sin caja (DarkInk). */
-.servicio__icono {
-  width: 46px;
-  height: 46px;
-  flex-shrink: 0;
-  color: var(--color-accent);
-}
-
-.servicio__titulo {
-  margin: 0;
-  font-size: 18px;
-  letter-spacing: 1px;
-  line-height: 1.3;
-}
-
-.servicio__texto {
-  margin: 0;
-  font-size: 15px;
 }
 
 /* La celda 6 (la lista tiene 5 servicios) lleva al detalle de todos. */
@@ -336,7 +266,8 @@
   .servicios__foto { display: none; } /* DarkInk la omite en pantallas chicas */
 }
 
-/* -------- 4. GALERÍA EN CARRUSEL A TODO EL ANCHO (ficha 5.1 punto 6 y 3.9) -------- */
+/* -------- 4. GALERÍA EN CARRUSEL A TODO EL ANCHO (ficha 5.1 punto 6) --------
+   El elemento de galería (.foto-galeria) está en components.css, sección 15. */
 .galeria-inicio {
   position: relative;
   padding: var(--space-section-lg) 0 0;
@@ -407,106 +338,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .carrusel__pista { scroll-behavior: auto; }
-}
-
-/* Elemento de galería: al pasar el cursor la foto se aclara al 70 % y crece al 105 %;
-   aparece un marco blanco de 2 px a 20 px del borde, el título y el triángulo con «+». */
-.foto-galeria {
-  position: relative;
-  display: block;
-  width: 100%;
-  padding: 0;
-  overflow: hidden;
-  background: #000000;
-  border: 0;
-  cursor: zoom-in;
-}
-
-.foto-galeria img {
-  width: 100%;
-  aspect-ratio: 25 / 16;
-  object-fit: cover;
-  transition: opacity 0.5s ease, transform 0.5s ease;
-}
-
-.foto-galeria::before {
-  content: '';
-  position: absolute;
-  inset: 20px;
-  z-index: 2;
-  border: 2px solid #ffffff;
-  opacity: 0;
-  transition: opacity 0.5s ease;
-}
-
-.foto-galeria__titulo {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 2;
-  transform: translate(-50%, -50%);
-  font-family: var(--font-heading);
-  font-size: 24px;
-  font-weight: 700;
-  color: #ffffff;
-  white-space: nowrap;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-/* Esquina: triángulo blanco cortado en diagonal con un «+» rojo. */
-.foto-galeria__mas {
-  position: absolute;
-  right: 20px;
-  bottom: 20px;
-  z-index: 2;
-  width: 66px;
-  height: 66px;
-  overflow: hidden;
-  opacity: 0;
-  transition: opacity 0.5s ease;
-}
-
-.foto-galeria__mas::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 33px;
-  right: -33px;
-  bottom: 0;
-  background: #ffffff;
-  transform: skewX(-45deg);
-}
-
-.foto-galeria__mas::before {
-  content: '+';
-  position: absolute;
-  right: 11px;
-  bottom: 7px;
-  z-index: 1;
-  font-size: 28px;
-  line-height: 28px;
-  color: var(--color-btn-bg);
-}
-
-.foto-galeria:hover img,
-.foto-galeria:focus-visible img {
-  opacity: 0.7;
-  transform: scale(1.05);
-}
-
-.foto-galeria:hover::before,
-.foto-galeria:hover .foto-galeria__titulo,
-.foto-galeria:hover .foto-galeria__mas,
-.foto-galeria:focus-visible::before,
-.foto-galeria:focus-visible .foto-galeria__titulo,
-.foto-galeria:focus-visible .foto-galeria__mas {
-  opacity: 1;
-}
-
-.foto-galeria:focus-visible {
-  outline-offset: -4px;
 }
 
 /* -------- 5. ESCRÍBENOS (ficha 5.1 punto 7) -------- */

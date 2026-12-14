@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Conoce a la artista detrás del estudio de tatuajes privado en Barranquilla: su estilo, su forma de trabajar y cómo pedir tu cita.">
+  <meta name="theme-color" content="#1b1b1b">
+  <title>Sobre mí — Estudio de tatuajes en Barranquilla</title>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sobre mí — Estudio de tatuajes en Barranquilla">
+  <meta property="og:description" content="Conoce a la artista detrás del estudio de tatuajes privado en Barranquilla: su estilo, su forma de trabajar y cómo pedir tu cita.">
+
+  <link rel="icon" type="image/svg+xml" href="/public/img/favicon.svg">
+
+  <link rel="preload" href="/public/fonts/montserrat/Montserrat-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/public/css/design-system.css?v=3">
+  <link rel="stylesheet" href="/public/css/components.css?v=6">
+  <link rel="stylesheet" href="/public/css/pages/interiores.css?v=2">
+</head>
+<body>
+  <!-- Íconos de línea propios (se usan con <use href="#...">) -->
+  <svg class="svg-sprites" aria-hidden="true" focusable="false">
+    <symbol id="i-reloj" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path>
+    </symbol>
+    <symbol id="i-lugar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"></path><circle cx="12" cy="9" r="2.5"></circle>
+    </symbol>
+    <symbol id="i-casa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-5h4v5"></path>
+    </symbol>
+    <symbol id="i-boceto" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M30 6l12 12-22 22H8V28z"></path><path d="M26 10l12 12"></path><path d="M8 40h32"></path>
+    </symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M9 12l2 2 4-4"></path>
+    </symbol>
+  </svg>
+
+  <!-- Pantalla de carga (solo CSS; se oculta sola) -->
+  <div class="cargador" aria-hidden="true">
+    <span class="logo"><span class="logo__a">tat</span><span class="logo__b">oo</span></span>
+    <span class="cargador__barra"></span>
+  </div>
+
+  <!-- Líneas guía verticales de toda la página -->
+  <div class="guias" aria-hidden="true"><div class="container"></div></div>
+
+  <!-- Encabezado fijo: solo logo y botón del menú (DarkInk) -->
+  <header class="header">
+    <div class="container header__inner">
+      <!-- Nombre PROVISIONAL del proyecto; se cambia por el del estudio cuando exista -->
+      <a href="/index.html" class="logo" aria-label="tatoo, ir al inicio"><span class="logo__a">tat</span><span class="logo__b">oo</span></a>
+      <button class="menu-boton" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="side-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Menú lateral -->
+  <div id="side-menu" class="side-menu" role="dialog" aria-modal="true" aria-label="Menú" hidden>
+    <div class="side-menu__fondo"></div>
+    <div class="side-menu__panel">
+      <button class="side-menu__cerrar" type="button" aria-label="Cerrar menú">✕</button>
+      <nav aria-label="Navegación principal">
+        <ul class="side-menu__lista">
+          <li><a class="side-menu__enlace" href="/index.html">Inicio</a></li>
+          <li><a class="side-menu__enlace" href="/sobre-mi.html" aria-current="page">Sobre mí</a></li>
+          <li><a class="side-menu__enlace" href="/servicios.html">Servicios</a></li>
+          <li><a class="side-menu__enlace" href="/galeria.html">Galería</a></li>
+          <li><a class="side-menu__enlace" href="/precios.html">Precios</a></li>
+          <li><a class="side-menu__enlace" href="/blog.html">Blog</a></li>
+          <li><a class="side-menu__enlace" href="/preguntas.html">Preguntas y cuidados</a></li>
+          <li><a class="side-menu__enlace" href="/cita.html">Pide tu cita</a></li>
+          <li><a class="side-menu__enlace" href="/contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <main id="contenido">
+    <!-- Encabezado interno (ficha 5.2): franja de datos, título, foto y ruta -->
+    <section class="cabecera-interna" aria-labelledby="pagina-titulo">
+      <div class="container">
+        <dl class="franja-datos">
+          <div><dt>WhatsApp:</dt><dd>[PROVISIONAL] número por definir</dd></div>
+          <div><dt>Horario:</dt><dd>[PROVISIONAL] por definir</dd></div>
+        </dl>
+        <div class="cabecera-interna__rejilla">
+          <div>
+            <h1 id="pagina-titulo" class="cabecera-interna__titulo">Sobre mí</h1>
+            <nav class="ruta" aria-label="Ruta de navegación">
+              <ol>
+                <li><a href="/index.html">Inicio</a></li>
+                <li><span aria-current="page">Sobre mí</span></li>
+              </ol>
+            </nav>
+          </div>
+          <div class="cabecera-interna__foto" aria-hidden="true">
+            <img src="/public/img/provisional/estudio-1.jpg" alt="" width="440" height="640">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quién soy (ficha 5.2): foto a la izquierda, texto y datos con ícono a la derecha -->
+    <section class="seccion" aria-labelledby="quien-titulo">
+      <div class="container dos-columnas">
+        <div class="aparecer aparecer--fundido">
+          <img class="foto-bn" src="/public/img/provisional/portada-retrato.jpg" alt="Foto provisional de la artista" width="760" height="900" loading="lazy">
+        </div>
+        <div class="texto-columna aparecer">
+          <h2 id="quien-titulo" class="section__title">Quién soy</h2>
+          <p class="big">[PROVISIONAL] Frase de presentación de la artista, por escribir con ella.</p>
+          <p>[PROVISIONAL] Su historia, cómo empezó a tatuar, su formación y los estilos que más disfruta. Este texto se escribe con la artista.</p>
+          <ul class="datos-icono">
+            <li>
+              <svg class="datos-icono__icono" aria-hidden="true"><use href="#i-reloj"></use></svg>
+              <h3 class="datos-icono__titulo">Horario</h3>
+              <p class="datos-icono__texto">[PROVISIONAL] Días y horas de atención, por definir. Solo con cita previa.</p>
+            </li>
+            <li>
+              <svg class="datos-icono__icono" aria-hidden="true"><use href="#i-lugar"></use></svg>
+              <h3 class="datos-icono__titulo">Ubicación</h3>
+              <p class="datos-icono__texto">Barranquilla, barrio [PROVISIONAL] por definir. La dirección exacta te la enviamos por WhatsApp cuando confirmamos tu cita.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cómo trabajo -->
+    <section class="seccion" aria-labelledby="como-titulo">
+      <div class="container">
+        <h2 id="como-titulo" class="section__title aparecer">Cómo trabajo</h2>
+        <ul class="servicios-3">
+            <li class="aparecer">
+              <div class="servicio__cabeza">
+                <svg class="servicio__icono" aria-hidden="true"><use href="#i-casa"></use></svg>
+                <h3 class="servicio__titulo">Estudio privado</h3>
+              </div>
+              <p class="servicio__texto">Atiendo en mi estudio en casa, solo con cita previa, para dedicarte el tiempo que necesitas.</p>
+            </li>
+            <li class="aparecer">
+              <div class="servicio__cabeza">
+                <svg class="servicio__icono" aria-hidden="true"><use href="#i-boceto"></use></svg>
+                <h3 class="servicio__titulo">Diseño contigo</h3>
+              </div>
+              <p class="servicio__texto">Partimos de tu idea y la ajustamos contigo hasta que el diseño sea el que quieres llevar.</p>
+            </li>
+            <li class="aparecer">
+              <div class="servicio__cabeza">
+                <svg class="servicio__icono" aria-hidden="true"><use href="#i-escudo"></use></svg>
+                <h3 class="servicio__titulo">Higiene y cuidado</h3>
+              </div>
+              <p class="servicio__texto">[PROVISIONAL] Medidas de higiene y material del estudio, por confirmar con la artista.</p>
+            </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Franja final hacia la acción principal -->
+    <section class="seccion seccion--bloque franja-cita" aria-labelledby="franja-titulo">
+      <div class="container">
+        <h2 id="franja-titulo">¿Tienes una idea?</h2>
+        <p>Cuéntanos qué quieres tatuarte y te enviamos la cotización por WhatsApp.</p>
+        <a href="/cita.html" class="boton boton--lg">Pide tu cita</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página (DarkInk: logo y menú en una fila; debajo los derechos) -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__fila">
+        <a href="/index.html" class="logo" aria-label="tatoo, ir al inicio"><span class="logo__a">tat</span><span class="logo__b">oo</span></a>
+        <nav aria-label="Enlaces del pie">
+          <ul class="footer__menu">
+            <li><a href="/index.html">Inicio</a></li>
+            <li><a href="/sobre-mi.html" aria-current="page">Sobre mí</a></li>
+            <li><a href="/servicios.html">Servicios</a></li>
+            <li><a href="/galeria.html">Galería</a></li>
+            <li><a href="/blog.html">Blog</a></li>
+            <li><a href="/cita.html">Pide tu cita</a></li>
+            <li><a href="/contacto.html">Contacto</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer__abajo">© <span id="anio">2026</span> tatoo · Barranquilla, Colombia · <a href="/privacidad.html">Política de privacidad</a></p>
+    </div>
+  </footer>
+
+  <button class="scroll-top" type="button" aria-label="Volver arriba">↑</button>
+
+  <script src="/public/js/app.js?v=7" defer></script>
+</body>
+</html>

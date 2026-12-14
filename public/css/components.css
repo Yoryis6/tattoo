@@ -570,3 +570,394 @@ textarea.campo__control {
 .scroll-top:hover {
   background: var(--color-btn-bg-hover);
 }
+
+/* -------- 10. ENCABEZADO DE PÁGINAS INTERNAS (ficha 5.2) --------
+   Franja de datos arriba, título grande a la izquierda, foto en blanco y negro a la derecha
+   y debajo la ruta «Inicio › Página» (la actual en rojo). Se repite en todas las internas. */
+.cabecera-interna {
+  position: relative;
+  z-index: 1;
+  padding: 70px 0 0; /* 70 px: alto del encabezado fijo, para que no tape la franja */
+  overflow: hidden;
+}
+
+/* Franja de datos (ficha 3.3): etiqueta en rojo y dato en blanco, 13 px. */
+.franja-datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 40px;
+  margin: 0;
+  padding: 12px 0 12px 25px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.franja-datos dt {
+  display: inline;
+  color: var(--color-text-accent);
+}
+
+.franja-datos dd {
+  display: inline;
+  margin-left: 6px;
+  color: var(--color-text-primary);
+}
+
+.cabecera-interna__rejilla {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: end;
+  gap: 30px;
+  padding: 60px 0 40px;
+}
+
+.cabecera-interna__titulo {
+  margin: 0;
+  padding-left: 25px; /* alineado con los títulos de sección */
+  font-size: var(--fs-h1);
+}
+
+/* Ruta de navegación: separador «›» gris y página actual en rojo de texto (AA). */
+.ruta {
+  margin-top: 18px;
+  padding-left: 25px;
+}
+
+.ruta ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: var(--ls-menu);
+}
+
+.ruta li + li::before {
+  content: '›';
+  margin-right: 6px;
+  color: var(--color-text-subtle);
+}
+
+.ruta a {
+  color: var(--color-text-primary);
+}
+
+.ruta a:hover {
+  color: var(--color-text-accent);
+}
+
+.ruta [aria-current="page"] {
+  color: var(--color-text-accent);
+}
+
+/* Foto a la derecha en blanco y negro; en celular se oculta para no empujar el contenido. */
+.cabecera-interna__foto img {
+  display: block;
+  width: 100%;
+  max-width: 470px;
+  height: 260px;
+  margin-left: auto;
+  object-fit: cover;
+  filter: grayscale(1);
+}
+
+@media (min-width: 992px) {
+  .cabecera-interna__rejilla {
+    grid-template-columns: 1fr 1fr;
+    padding: 80px 0 50px;
+  }
+}
+
+@media (max-width: 991px) {
+  .cabecera-interna__foto { display: none; }
+  .cabecera-interna__rejilla { padding: 40px 0 30px; }
+  .franja-datos { padding-left: 0; }
+  .cabecera-interna__titulo,
+  .ruta { padding-left: 16px; } /* igual que .section__title en celular */
+}
+
+/* -------- 11. CAMPOS EXTRA DEL FORMULARIO (ficha 3.5) --------
+   Listas desplegables con flecha a la derecha, fechas y archivo, con el mismo borde fino. */
+
+/* Formulario en 2 columnas desde 768 px (ficha 5.6); .campo--ancho ocupa la fila completa. */
+@media (min-width: 768px) {
+  .formulario--dos {
+    grid-template-columns: 1fr 1fr;
+  }
+  .formulario--dos .campo--ancho,
+  .formulario--dos .casilla,
+  .formulario--dos > .campo__error, /* aviso de una casilla: app.js lo pone justo después */
+  .formulario--dos > div:not(.campo),
+  .formulario--dos .formulario__estado,
+  .formulario--dos .formulario__nota {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Etiqueta visible pequeña sobre los campos que no se entienden solo con el texto guía
+   (fechas y archivo: el navegador no muestra el «placeholder» en ellos). */
+.campo__etiqueta {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: var(--ls-menu);
+  color: var(--color-text-muted);
+}
+
+.campo__etiqueta ~ .campo__icono {
+  top: calc(15px + 24px); /* baja el ícono lo que mide la etiqueta (6 + 18 px) */
+}
+
+/* Lista desplegable: se quita el estilo del sistema y se dibuja una flecha roja con dos bordes
+   girados (sin imagen extra), como la flecha a la derecha de DarkInk. */
+.campo--lista::after {
+  content: '';
+  position: absolute;
+  right: 20px;
+  top: 19px; /* centrada en el campo de 50 px aunque aparezca un aviso debajo */
+  width: 7px;
+  height: 7px;
+  border-right: 1px solid var(--color-accent);
+  border-bottom: 1px solid var(--color-accent);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+select.campo__control {
+  appearance: none;
+  padding-right: 44px;
+  cursor: pointer;
+}
+
+/* Mientras no se elige nada (opción vacía de una lista obligatoria) el texto se ve gris,
+   igual que el texto guía de los demás campos. */
+select.campo__control:invalid {
+  color: var(--color-text-muted);
+}
+
+/* Las opciones se pintan con los colores del sistema: fondo oscuro para que se lean. */
+select.campo__control option {
+  color: var(--color-text-primary);
+  background: var(--color-bg-block-1);
+}
+
+/* Fechas: «color-scheme: dark» pinta el calendario y su ícono en claro sobre el fondo oscuro. */
+input[type="date"].campo__control {
+  color-scheme: dark;
+}
+
+/* Archivo: el botón del sistema toma el estilo del botón pequeño DarkInk. */
+input[type="file"].campo__control {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+input[type="file"].campo__control::file-selector-button {
+  margin-right: 14px;
+  padding: 6px 16px;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: var(--ls-btn);
+  color: #ffffff;
+  background: var(--color-btn-bg);
+  border: 0;
+  cursor: pointer;
+}
+
+/* Nota pequeña bajo un campo o al final del formulario (formatos permitidos, avisos). */
+.formulario__nota {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--color-text-subtle);
+}
+
+/* -------- 12. RAYITA ROJA (ficha 2.4) --------
+   Pasó aquí desde pages/index.css porque la usan también las páginas internas. */
+/* Rayita roja horizontal de DarkInk (35 × 1 px) que une secciones sobre las líneas guía. */
+.rayita {
+  position: absolute;
+  width: 35px;
+  height: 1px;
+  background: var(--color-accent);
+  pointer-events: none;
+}
+
+@media (max-width: 991px) {
+  .rayita { display: none; }
+}
+
+/* -------- 13. FOTOS ESCALONADAS (ficha 5.1 punto 2 y 5.3) --------
+   Pasó aquí desde pages/index.css: la usan el inicio y Servicios. */
+/* Dos fotos verticales escalonadas (la segunda más abajo) y la palabra vertical en gris. */
+.estudio__fotos {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 25px;
+  align-items: start;
+}
+
+.estudio__fotos img {
+  width: 100%;
+  height: auto;
+}
+
+.estudio__fotos img:nth-child(2) {
+  margin-top: 35px;
+}
+
+.estudio__vertical {
+  align-self: end;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.estudio__vertical:hover {
+  color: var(--color-text-accent);
+}
+
+/* -------- 14. SERVICIO CON ÍCONO (ficha 3.7) --------
+   Pasó aquí desde pages/index.css: la usan el inicio y Servicios. */
+.servicio__cabeza {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+/* Ícono rojo de línea fina, sin caja (DarkInk). */
+.servicio__icono {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  color: var(--color-accent);
+}
+
+.servicio__titulo {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: 1px;
+  line-height: 1.3;
+}
+
+.servicio__texto {
+  margin: 0;
+  font-size: 15px;
+}
+
+/* -------- 15. ELEMENTO DE GALERÍA (ficha 3.9) --------
+   Pasó aquí desde pages/index.css: lo usan el carrusel del inicio y la página Galería. */
+/* Elemento de galería: al pasar el cursor la foto se aclara al 70 % y crece al 105 %;
+   aparece un marco blanco de 2 px a 20 px del borde, el título y el triángulo con «+». */
+.foto-galeria {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: #000000;
+  border: 0;
+  cursor: zoom-in;
+}
+
+.foto-galeria img {
+  width: 100%;
+  aspect-ratio: 25 / 16;
+  object-fit: cover;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.foto-galeria::before {
+  content: '';
+  position: absolute;
+  inset: 20px;
+  z-index: 2;
+  border: 2px solid #ffffff;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.foto-galeria__titulo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* Esquina: triángulo blanco cortado en diagonal con un «+» rojo. */
+.foto-galeria__mas {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2;
+  width: 66px;
+  height: 66px;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.foto-galeria__mas::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 33px;
+  right: -33px;
+  bottom: 0;
+  background: #ffffff;
+  transform: skewX(-45deg);
+}
+
+.foto-galeria__mas::before {
+  content: '+';
+  position: absolute;
+  right: 11px;
+  bottom: 7px;
+  z-index: 1;
+  font-size: 28px;
+  line-height: 28px;
+  color: var(--color-btn-bg);
+}
+
+.foto-galeria:hover img,
+.foto-galeria:focus-visible img {
+  opacity: 0.7;
+  transform: scale(1.05);
+}
+
+.foto-galeria:hover::before,
+.foto-galeria:hover .foto-galeria__titulo,
+.foto-galeria:hover .foto-galeria__mas,
+.foto-galeria:focus-visible::before,
+.foto-galeria:focus-visible .foto-galeria__titulo,
+.foto-galeria:focus-visible .foto-galeria__mas {
+  opacity: 1;
+}
+
+.foto-galeria:focus-visible {
+  outline-offset: -4px;
+}

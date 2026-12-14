@@ -5,8 +5,9 @@
    3. Encabezado sólido al bajar y botón «volver arriba»
    4. Apariciones al bajar
    5. Carrusel de la galería (flechas)
-   6. Visor de fotos
-   7. Formulario de contacto (validación en español)
+   6. Visor de fotos y filtros de la Galería
+   7. Utilidades de formularios (avisos de error en español)
+   8. Formulario de contacto
    Todo el texto que se pinta usa textContent, nunca innerHTML.
    ============================================================ */
 
@@ -220,10 +221,17 @@
     let indice = 0;
     let origen = null;
 
+    // Solo las fotos a la vista: en la Galería el filtro esconde las de otras categorías.
+    function fotosVisibles() {
+      return fotos.filter(function (foto) { return !foto.closest('[hidden]'); });
+    }
+
     function mostrar(i) {
-      indice = (i + fotos.length) % fotos.length;
-      const img = $('img', fotos[indice]);
-      const titulo = fotos[indice].getAttribute('data-titulo') || '';
+      const lista = fotosVisibles();
+      if (!lista.length) return;
+      indice = (i + lista.length) % lista.length;
+      const img = $('img', lista[indice]);
+      const titulo = lista[indice].getAttribute('data-titulo') || '';
       if (img) {
         visorImg.src = img.currentSrc || img.src;
         visorImg.alt = img.alt;
@@ -231,10 +239,10 @@
       visorTitulo.textContent = titulo;
     }
 
-    fotos.forEach(function (foto, i) {
+    fotos.forEach(function (foto) {
       foto.addEventListener('click', function () {
         origen = foto;
-        mostrar(i);
+        mostrar(fotosVisibles().indexOf(foto));
         visor.showModal();
       });
     });
@@ -260,39 +268,79 @@
     });
   }
 
-  // ---------- 7. Formulario de contacto ----------
+  // ---------- 6b. Filtros de la Galería ----------
+  // Cada botón tiene data-filtro ('todo' o una categoría); cada foto, data-categoria.
+  const filtros = $all('.filtros__boton');
+  if (filtros.length) {
+    const elementos = $all('.mosaico__elemento');
+    const aviso = $('.filtros__aviso');
+    filtros.forEach(function (boton) {
+      boton.addEventListener('click', function () {
+        const filtro = boton.getAttribute('data-filtro');
+        filtros.forEach(function (b) { b.setAttribute('aria-pressed', String(b === boton)); });
+        let visibles = 0;
+        elementos.forEach(function (el) {
+          const mostrarEl = filtro === 'todo' || el.getAttribute('data-categoria') === filtro;
+          el.hidden = !mostrarEl;
+          if (mostrarEl) visibles += 1;
+        });
+        // Aviso para lectores de pantalla (y a la vista si no hay fotos de esa categoría).
+        if (aviso) {
+          aviso.textContent = visibles
+            ? 'Mostrando ' + visibles + (visibles === 1 ? ' foto.' : ' fotos.')
+            : 'Todavía no hay fotos en esta categoría.';
+        }
+      });
+    });
+  }
+
+  // ---------- 7. Utilidades de formularios (las usan también los scripts de cada página) ----------
+  const correoValido = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const telefonoValido = /^[0-9 +()-]{7,20}$/;
+
+  // Muestra (o quita, si mensaje está vacío) el aviso de error de un campo.
+  function ponerError(control, mensaje) {
+    // En la casilla (etiqueta en fila) el aviso va debajo, después de la etiqueta.
+    const casilla = control.closest('.casilla');
+    const campo = control.closest('.campo') || control.parentElement;
+    let error = casilla
+      ? (casilla.nextElementSibling && casilla.nextElementSibling.classList.contains('campo__error') ? casilla.nextElementSibling : null)
+      : $('.campo__error', campo);
+    // Descripción propia del campo (por ejemplo, la nota de formatos), que se conserva.
+    if (!control.hasAttribute('data-descripcion')) {
+      control.setAttribute('data-descripcion', control.getAttribute('aria-describedby') || '');
+    }
+    const base = control.getAttribute('data-descripcion');
+    if (mensaje) {
+      if (!error) {
+        error = document.createElement('p');
+        error.className = 'campo__error';
+        error.id = (control.id || control.name) + '-error';
+        if (casilla) casilla.insertAdjacentElement('afterend', error);
+        else campo.appendChild(error);
+      }
+      error.textContent = mensaje;
+      control.setAttribute('aria-invalid', 'true');
+      control.setAttribute('aria-describedby', (base + ' ' + error.id).trim());
+    } else {
+      if (error) error.remove();
+      control.removeAttribute('aria-invalid');
+      if (base) control.setAttribute('aria-describedby', base);
+      else control.removeAttribute('aria-describedby');
+    }
+  }
+
+  window.tatooFormularios = Object.freeze({
+    ponerError: ponerError,
+    correoValido: correoValido,
+    telefonoValido: telefonoValido
+  });
+
+  // ---------- 8. Formulario de contacto ----------
   const form = $('#form-contacto');
   if (form) {
     const estado = $('.formulario__estado', form);
     const boton = $('button[type="submit"]', form);
-    const correoValido = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-    const telefonoValido = /^[0-9 +()-]{7,20}$/;
-
-    function ponerError(control, mensaje) {
-      // En la casilla (etiqueta en fila) el aviso va debajo, después de la etiqueta.
-      const casilla = control.closest('.casilla');
-      const campo = control.closest('.campo') || control.parentElement;
-      let error = casilla
-        ? (casilla.nextElementSibling && casilla.nextElementSibling.classList.contains('campo__error') ? casilla.nextElementSibling : null)
-        : $('.campo__error', campo);
-      if (mensaje) {
-        if (!error) {
-          error = document.createElement('p');
-          error.className = 'campo__error';
-          error.id = (control.id || control.name) + '-error';
-          if (casilla) casilla.insertAdjacentElement('afterend', error);
-          else campo.appendChild(error);
-        }
-        error.textContent = mensaje;
-        control.setAttribute('aria-invalid', 'true');
-        control.setAttribute('aria-describedby', error.id);
-      } else {
-        if (error) error.remove();
-        control.removeAttribute('aria-invalid');
-        control.removeAttribute('aria-describedby');
-      }
-    }
-
     function validar() {
       const nombre = form.elements.nombre;
       const correo = form.elements.correo;
