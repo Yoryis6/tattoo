@@ -55,7 +55,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
       - name: Compilar el sitio (igual que al publicar)
@@ -67,6 +67,8 @@ jobs:
           paginas=("${{ env.CARPETA_SITIO }}"/**/*.html)
           if [ ${#paginas[@]} -eq 0 ]; then echo "Todavía no hay páginas"; exit 0; fi
           npx --yes html-validate@11.29.0 "${paginas[@]}"
+      # --fallback-extensions html: Cloudflare Pages sirve /panel desde panel.html (direcciones
+      # sin «.html»); sin esto el revisor creía rotos esos enlaces (falló así el 2026-12-10).
       - name: Buscar enlaces rotos
         if: hashFiles('dist/**/*.html') != ''
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
@@ -75,6 +77,7 @@ jobs:
             --no-progress
             --max-retries 2
             --accept "200..=299,403,429"
+            --fallback-extensions html
             --root-dir "${{ github.workspace }}/${{ env.CARPETA_SITIO }}"
             "${{ env.CARPETA_SITIO }}/**/*.html"
 
@@ -124,7 +127,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
       - name: Compilar el sitio
