@@ -150,6 +150,13 @@ jobs:
           falta=0
           HOST=$(echo "$SITIO" | sed -E 's#https?://##; s#/.*##')
           RAIZ="${RAIZ_VAR:-${HOST#www.}}"
+          # Dirección provisional (vercel.app, pages.dev…): el dominio no es del proyecto, así que no se
+          # revisan su vencimiento ni sus registros de correo, CAA o DNSSEC (2026-12-20).
+          PROPIO=1
+          if echo "$RAIZ" | grep -qiE '\.(vercel\.app|pages\.dev|netlify\.app|github\.io)$'; then
+            PROPIO=0
+            echo "::notice::$RAIZ es una dirección provisional: se omiten vencimiento, SPF, DMARC, CAA y DNSSEC hasta tener dominio propio"
+          fi
           # Certificado: debe vencer en más de 21 días.
           fin=$(echo | openssl s_client -servername "$HOST" -connect "$HOST:443" 2>/dev/null | openssl x509 -noout -enddate | cut -d= -f2)
           if [ -z "$fin" ]; then echo "::error::No se pudo leer el certificado de $HOST"; falta=1
@@ -158,6 +165,7 @@ jobs:
             echo "Certificado vence en $dias días ($fin)"
             [ "$dias" -gt 21 ] || { echo "::error::El certificado vence en $dias días"; falta=1; }
           fi
+          if [ "$PROPIO" = 1 ]; then
           # Vencimiento del dominio (RDAP): aviso si faltan menos de 45 días.
           venc=$(curl -sL "https://rdap.org/domain/$RAIZ" | jq -r '.events[]? | select(.eventAction=="expiration") | .eventDate' 2>/dev/null | head -1)
           if [ -n "$venc" ]; then
@@ -174,6 +182,7 @@ jobs:
           # CAA y DNSSEC: recomendados (solo avisan).
           [ -n "$(dig +short CAA "$RAIZ")" ] || echo "::warning::Sin registro CAA en $RAIZ (recomendado)"
           [ -n "$(dig +short DS "$RAIZ")" ] || echo "::warning::DNSSEC no está activo en $RAIZ (recomendado)"
+          fi
           # Dirección provisional: debe redirigir a la oficial o no dejarse indexar.
           if [ -n "$PROVISIONAL" ]; then
             P=$(curl -sI "$PROVISIONAL" | tr -d '\r')
