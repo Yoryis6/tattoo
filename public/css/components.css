@@ -539,6 +539,10 @@ textarea.campo__control {
 
 .footer__abajo a {
   color: var(--color-text-body);
+  /* Subrayado: dentro de un texto el enlace no puede distinguirse solo por el color
+     (axe «link-in-text-block», WCAG 1.4.1; revisión del 2026-12-20). */
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 @media (max-width: 991px) {

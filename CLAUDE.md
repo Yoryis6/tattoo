@@ -218,3 +218,13 @@ Al terminar cada archivo, el **🧪 [Probador de calidad]** revisa en 3 a 5 lín
 - **playwright:** usarlo para probar las páginas en el navegador y revisar la consola.
 - **Revisión antes de cada commit:** se usa la habilidad `revision-codigo` del proyecto; `/code-review` es una segunda revisión opcional.
 - Si una herramienta no está disponible, usa Grep, Read o búsqueda web y avísalo en la respuesta.
+
+---
+
+## MANTENIMIENTO SEGÚN LA GUÍA DEL 2026-12-20 — ESTADO: ACTIVO
+Pedido del usuario (2026-12-20): todos los proyectos con las mismas reglas de seguridad y mantenimiento que TYGUAS (la versión de referencia está en `H:\PROYECTOS\plantilla`).
+- Dos flujos: `.github/workflows/mantenimiento.yml` y `.github/workflows/mantenimiento-complementario.yml` (accesibilidad con `scripts/accesibilidad.cjs` —axe-core, WCAG 2.2 AA, celular y computador—, buscadores, pruebas de JavaScript, dominio y vigilancia diaria). Guía: `docs/mantenimiento-complementario.md`.
+- Activado antes de publicar el sitio: lo que necesita la dirección (Lighthouse, cabeceras, TLS, ZAP, dominio y vigilancia) se salta solo hasta que exista la variable `SITIO_URL`. Al publicar: crear en GitHub `SITIO_URL`, `SITIO_PROVISIONAL` y, con Supabase, `SUPABASE_URL`, `SUPABASE_PUBLICA` y los secretos `SUPABASE_DB_URL` y `RESPALDO_CLAVE` (los pone el usuario); en el dominio SPF, DMARC, CAA y DNSSEC (sección 2.1 de la plantilla).
+- **Meta:** Lighthouse 100 en las cuatro categorías, cero errores de accesibilidad (WCAG 2.2 AA), cero vulnerabilidades altas, cabeceras y TLS en A o A+. Los mínimos de `lighthouserc.json` son un piso: nunca se bajan sin permiso del usuario.
+- Si un flujo sale en rojo, corregirlo es prioridad. Nunca se «arregla» una revisión quitándola, bajando un mínimo o agregando una excepción sin revisarla y anotarla en `docs/mantenimiento.md` («Falsos positivos»).
+- Primera revisión (2026-12-20): 0 violaciones de accesibilidad en 13 páginas tras subrayar los enlaces del pie (`link-in-text-block`) y quitar el `aria-label` del logo (`label-content-name-mismatch`; ahora su nombre es el texto visible «Ink by Mery Tattoo»). COOP pasó a `same-origin`.
