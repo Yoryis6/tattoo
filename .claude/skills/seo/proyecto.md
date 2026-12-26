@@ -18,7 +18,6 @@ Resumen de `CLAUDE.md` para la skill `seo`. Si algo no coincide, manda `CLAUDE.m
 - El nombre del estudio es provisional: confirmarlo antes de pedir enlaces o crear perfiles.
 - Fotos de clientes, solo autorizadas. Nada de promesas de salud sobre borrado de tatuajes o maquillaje permanente.
 - `_headers` y `vercel.json` se cambian siempre a la vez.
-- Solo Claude Code: no crear `AGENTS.md`, `.agents/` ni `.codex/`.
 
 ## Por dónde empezar
 - `/seo tecnico` antes del lanzamiento, con atención a las entradas del blog (`entrada.html`).
