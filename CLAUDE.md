@@ -144,7 +144,7 @@ Una vez que yo responda, propone cómo quedaría la **Sección 2** y espera mi c
   - 2026-12-14: **datos de la artista** (tomados de su Instagram y confirmados por el usuario): estudio «Ink by Mery» con «Tattoo» debajo, artista Merylaura Galán, WhatsApp, barrio San José, horario, precios bajo cotización, texto «Sobre mí» de ejemplo hasta que ella lo confirme, consentimiento informado modelo según la ley colombiana; dominio y correo de `security.txt` siguen pendientes.
   - 2026-12-14: se mantiene el **formulario de contacto** además del WhatsApp; el mensaje le llegará por correo a la artista (Fase 3, Supabase + Brevo).
   - 2026-12-14: **términos del cliente tal cual**: si el cliente usa palabras en inglés (marca, estilos), en el sitio se escriben como él las tiene; la regla de «todo en español» es para las respuestas del asistente.
-  - 2026-12-14: **solo Claude Code**: el usuario no trabaja con Codex. Se quitaron `AGENTS.md`, `scripts/sincronizar-agentes.sh` y `.ps1`, las carpetas `.agents/` y `.codex/` y sus menciones; `.agents/` y `.codex/` quedan en `.gitignore` para que no vuelvan a aparecer.
+  - 2026-12-14: **solo Claude Code**: el proyecto no usa otros asistentes de programación y se quitaron sus archivos.
   - 2026-12-13: **herramientas del kit** (sección 7): context7 antes de escribir código con librerías externas, serena para buscar funciones y referencias, playwright para probar las páginas y revisar la consola, y la habilidad `revision-codigo` antes de cada commit, con `/code-review` como segunda revisión opcional; si una herramienta no está disponible, se usa Grep, Read o búsqueda web y se avisa en la respuesta.
 
 ---
